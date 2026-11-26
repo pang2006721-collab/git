@@ -32,8 +32,10 @@ func _process(delta: float) -> void:
 	_apply_pose()
 	_wing=move_toward(_wing,0,delta*5)
 	_pulse=move_toward(_pulse,0,delta*4)
-	scale=Vector2(1+_pulse*0.18-_wing*0.06,1-_pulse*0.12+_wing*0.12)
+	_apply_scale()
 	rotation=lerp_angle(rotation,clampf(get_parent().velocity.y/2400.0,-0.18,0.22),1-exp(-10*delta))
+func _apply_scale() -> void:
+	scale=Vector2(1+_pulse*0.18-_wing*0.06,1-_pulse*0.12+_wing*0.12)
 func play_selection_pulse() -> void:
 	_pulse=1
 func play_possession_pulse() -> void:

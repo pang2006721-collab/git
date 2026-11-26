@@ -63,10 +63,49 @@
 [ext_resource type="Texture2D" uid="uid://druls3abs7vib" path="res://assets/art/hell/layers/wall_right/25.png" id="wall_right_25"]
 [ext_resource type="Texture2D" uid="uid://bgme0ckr31w40" path="res://assets/art/hell/new/zzz.png" id="zzz_art"]
 
+[ext_resource type="PackedScene" path="res://scenes/environment/hell_checkpoint.tscn" id="hell_checkpoint"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/ocean_checkpoint.tscn" id="ocean_checkpoint"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/jungle_checkpoint.tscn" id="jungle_checkpoint"]
+
+[ext_resource type="PackedScene" path="res://scenes/collectibles/hell_oranges.tscn" id="hell_oranges"]
+
+[ext_resource type="Script" path="res://modules/combat/fork_parry.gd" id="fork_parry"]
+
+[ext_resource type="Script" path="res://modules/camera/hell_lava_reveal.gd" id="lava_reveal"]
+
+[ext_resource type="Shader" path="res://shaders/hell_start_wall_outline.gdshader" id="wall_outline_restore"]
+[ext_resource type="Texture2D" path="res://assets/art/reference_map/25.png" id="wall_outline_original"]
+
+[ext_resource type="Script" path="res://modules/camera/hell_route_reveal.gd" id="route_reveal"]
+
+[ext_resource type="Shader" path="res://shaders/hell_left_rock_join.gdshader" id="wall_rock_join"]
+
+[ext_resource type="Shader" path="res://shaders/hell_tall_wall_join.gdshader" id="tall_wall_join"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/orange_pickup_counter.tscn" id="orange_counter"]
+
 [ext_resource type="Script" path="res://modules/audio/hell_gameplay_sounds.gd" id="sound_binding"]
 [ext_resource type="Script" path="res://modules/audio/ocean_gameplay_sounds.gd" id="ocean_sound_binding"]
+
 [ext_resource type="Script" path="res://modules/audio/jungle_gameplay_sounds.gd" id="jungle_sound_binding"]
 [ext_resource type="Script" path="res://modules/audio/sky_gameplay_sounds.gd" id="sky_sound_binding"]
+
+[sub_resource type="ShaderMaterial" id="tall_wall_join_material"]
+shader = ExtResource("tall_wall_join")
+
+[sub_resource type="ShaderMaterial" id="wall_rock_join_material"]
+shader = ExtResource("wall_rock_join")
+shader_parameter/rock_art = ExtResource("layer_rock2")
+shader_parameter/wall_origin = Vector2(-1, 49109)
+shader_parameter/rock_center = Vector2(368.5, 50072.506)
+shader_parameter/rock_scale = 0.66848814
+
+[sub_resource type="ShaderMaterial" id="wall_outline_material"]
+shader = ExtResource("wall_outline_restore")
+shader_parameter/original_art = ExtResource("wall_outline_original")
+
 [sub_resource type="ShaderMaterial" id="targetmaterial1"]
 shader = ExtResource("target_shader")
 shader_parameter/visibility_mask = ExtResource("targetmask1")
@@ -153,7 +192,7 @@ position = Vector2(469, 51896)
 polygon = PackedVector2Array(-330, -100, 330, -100, 330, 100, -330, 100)
 
 [node name="WallSpawn" type="Marker2D" parent="." unique_id=1504876538]
-position = Vector2(135, 51796)
+position = Vector2(100, 51796)
 
 [node name="LandingPoint" type="Marker2D" parent="." unique_id=59530825]
 position = Vector2(240, 51796)
@@ -194,6 +233,7 @@ texture = ExtResource("zzz_art")
 [node name="PossessionCamera" type="Node" parent="." unique_id=2013514400]
 script = ExtResource("shot")
 camera_path = NodePath("../Camera")
+close_up_zoom = 1.0
 
 [node name="Possession" type="Node" parent="." unique_id=1414302345]
 script = ExtResource("possession")
@@ -1340,12 +1380,14 @@ centered = false
 z_index = 18
 
 [node name="Left" type="Node2D" parent="WorldLayers/Walls" unique_id=2144131267]
+position = Vector2(-3, 0)
 
 [node name="Tile20" type="Sprite2D" parent="WorldLayers/Walls/Left" unique_id=1600777465]
 position = Vector2(0, 40960)
 texture = ExtResource("wall_left_20")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile21" type="Sprite2D" parent="WorldLayers/Walls/Left" unique_id=1830652356]
@@ -1353,13 +1395,16 @@ position = Vector2(0, 43008)
 texture = ExtResource("wall_left_21")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile22" type="Sprite2D" parent="WorldLayers/Walls/Left" unique_id=63995045]
+material = SubResource("tall_wall_join_material")
 position = Vector2(0, 45016)
 texture = ExtResource("wall_left_22")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile23" type="Sprite2D" parent="WorldLayers/Walls/Left" unique_id=11566730]
@@ -1367,20 +1412,25 @@ position = Vector2(0, 47061)
 texture = ExtResource("wall_left_23")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 1, 1920, 2048)
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 1, 1920, 2049)
 
 [node name="Tile24" type="Sprite2D" parent="WorldLayers/Walls/Left" unique_id=433171092]
+material = SubResource("wall_rock_join_material")
 position = Vector2(2, 49110)
 texture = ExtResource("wall_left_24")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile25" type="Sprite2D" parent="WorldLayers/Walls/Left" unique_id=344910907]
+material = SubResource("wall_outline_material")
 position = Vector2(3, 51155)
 texture = ExtResource("wall_left_25")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 845)
 
 [node name="Right" type="Node2D" parent="WorldLayers/Walls" unique_id=1270192207]
@@ -1390,6 +1440,7 @@ position = Vector2(0, 40960)
 texture = ExtResource("wall_right_20")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile21" type="Sprite2D" parent="WorldLayers/Walls/Right" unique_id=611731716]
@@ -1397,6 +1448,7 @@ position = Vector2(0, 43008)
 texture = ExtResource("wall_right_21")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile22" type="Sprite2D" parent="WorldLayers/Walls/Right" unique_id=1357918554]
@@ -1404,6 +1456,7 @@ position = Vector2(0, 45016)
 texture = ExtResource("wall_right_22")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile23" type="Sprite2D" parent="WorldLayers/Walls/Right" unique_id=1781061396]
@@ -1411,13 +1464,15 @@ position = Vector2(0, 47061)
 texture = ExtResource("wall_right_23")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 1, 1920, 2048)
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 1, 1920, 2049)
 
 [node name="Tile24" type="Sprite2D" parent="WorldLayers/Walls/Right" unique_id=1017193749]
 position = Vector2(2, 49110)
 texture = ExtResource("wall_right_24")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 2048)
 
 [node name="Tile25" type="Sprite2D" parent="WorldLayers/Walls/Right" unique_id=1112824739]
@@ -1425,6 +1480,7 @@ position = Vector2(3, 51155)
 texture = ExtResource("wall_right_25")
 centered = false
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 1, 1920, 845)
 
 [node name="Ground" type="Node2D" parent="WorldLayers" unique_id=1467278073]
@@ -1459,6 +1515,40 @@ script = ExtResource("segment_start")
 
 [node name="FlyingEnemies" parent="." unique_id=382193664 instance=ExtResource("flying_enemies")]
 
+[node name="Checkpoint" parent="." instance=ExtResource("hell_checkpoint")]
+position = Vector2(1190, 44675.5)
+
+[node name="CheckpointStep" type="AnimatableBody2D" parent="Platforms"]
+z_index = 11
+position = Vector2(830, 44830)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("52_rs4er")
+
+[node name="Art" type="Sprite2D" parent="Platforms/CheckpointStep"]
+position = Vector2(0, 56)
+texture = ExtResource("53_o7s3p")
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/CheckpointStep"]
+position = Vector2(0, 10)
+polygon = PackedVector2Array(-124, -22, 112, -22, 122, 12, 110, 84, 27, 112, -87, 92, -123, 67, -124, 9)
+
+[node name="OceanCheckpoint" parent="." instance=ExtResource("ocean_checkpoint")]
+
+[node name="JungleCheckpoint" parent="." instance=ExtResource("jungle_checkpoint")]
+
+[node name="HellOranges" parent="." instance=ExtResource("hell_oranges")]
+
+[node name="Parry" type="Node" parent="Fork"]
+script = ExtResource("fork_parry")
+
+[node name="LavaRiseReveal" type="Node" parent="."]
+script = ExtResource("lava_reveal")
+
+[node name="RouteReveal" type="Node" parent="."]
+script = ExtResource("route_reveal")
+
+[node name="OrangePickupCounter" parent="." instance=ExtResource("orange_counter")]
 [node name="GameplaySounds" type="Node" parent="."]
 script = ExtResource("sound_binding")
 

@@ -1,8 +1,9 @@
 extends Node2D
-## 锁定来自 Nodes Plus；动作按投叉、插中、交换和弹射顺序执行。
+## 锁定来自 Nodes Plus；一次投叉命中后自动交换并弹射。
 const SURFACE = preload("res://modules/environment/hell_surface.gd")
 signal exchanged(body: Node2D)
 signal interaction_reset
+signal travelled(from: Vector2, to: Vector2)
 signal thrown
 signal bounced
 @export_range(0.0,1.0) var enemy_hit_chance: float = 0.8
@@ -134,7 +135,17 @@ func _throw() -> void:
     motion.tween_callback(func():
         flying = false
         lodged.set_state(2)
-        fork.hide())
+        fork.hide()
+        # Finish the throw tween before starting the exchange tween.
+        _auto_exchange.call_deferred(lodged))
+
+func _auto_exchange(target: Node2D) -> void:
+    # A replay/reset between the hit and this deferred call cancels the old arrival.
+    if not is_instance_valid(target) or lodged != target:
+        return
+    if not demon.get_node("Host").claimed or get_parent().dead or get_parent().exit_in_progress:
+        return
+    _swap_and_bounce()
 
 func _swap_and_bounce() -> void:
     if flying or swapping or launching or not is_instance_valid(lodged):
@@ -182,11 +193,13 @@ func _lock_control() -> void:
     demon.velocity = Vector2.ZERO
 
 func _exchange() -> void:
+    var previous: Vector2=demon.global_position
     demon.global_position = lodged.get_node("SwapPoint").global_position
     fork.hide()
     lodged.bounce_on_teleport()
     _set_held(true)
     demon.reset_physics_interpolation()
+    travelled.emit(previous,demon.global_position)
     exchanged.emit(demon)
 
 func _release_ball() -> void:
@@ -207,7 +220,9 @@ func _sample_launch(u: float) -> void:
     var finish: Vector2 = SURFACE.landing_on(_destination)
     var height := maxf(180.0,(_launch_start.y-finish.y)*0.4)
     var point := _launch_start.lerp(finish,u)-Vector2(0,4.0*height*u*(1.0-u))
+    var previous: Vector2=demon.global_position
     var collision := demon.move_and_collide(point-demon.global_position)
+    travelled.emit(previous,demon.global_position)
     if collision != null:
         motion.kill()
         _end_launch()
@@ -223,6 +238,7 @@ func _end_launch() -> void:
     demon.get_node("Movement").landed.emit(650.0)
 
 func reset() -> void:
+    $Parry.reset()
     interaction_reset.emit()
     if motion != null:
         motion.kill()

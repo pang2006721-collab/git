@@ -76,9 +76,14 @@ func _retry() -> void:
 	var from_zoom: Vector2 = camera.zoom
 	impact_shake.stop()
 	death_animation.reset()
+	var checkpoint: Node2D = level.get_active_checkpoint()
+	var use_checkpoint: bool = checkpoint != null
 	level.restart()
 	level.dead = true
 	entry.reset_for_replay()
+	if use_checkpoint:
+		checkpoint.restore_player()
+		level.player.hide()
 	level.soul.hide()
 	level.demon.hide()
 	camera.set_process(false)
@@ -94,12 +99,21 @@ func _retry() -> void:
 	while not streamer.is_view_ready() and waited < 2.0:
 		await get_tree().create_timer(0.05, true, false, true).timeout
 		waited += 0.05
-	level.demon.show()
+	if use_checkpoint: level.player.show()
+	else: level.demon.show()
 	state = State.ENTERING
 	level.process_mode = _saved_mode
 	output.process_mode = _saved_output_mode
 	streamer.process_mode = _saved_streamer_mode
-	entry.play()
+	if use_checkpoint:
+		checkpoint.finish_return()
+		level.dead = false
+		state = State.PLAYING
+		camera.resume_follow_from_current_position(level.player)
+		camera.set_process(true)
+		retry_finished.emit()
+	else:
+		entry.play()
 
 func _entry_finished() -> void:
 	if state != State.ENTERING:
@@ -119,7 +133,7 @@ func _home() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and (event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5] or event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5]):
+	if event is InputEventKey and (event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6] or event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6]):
 		# 分段试玩入口由全局处理，死亡和回程阶段也允许直接切换。
 		return
 	if state != State.PLAYING and event is InputEventKey:

@@ -167,6 +167,7 @@ script=ExtResource("descent")
 script=ExtResource("arrival")
 
 [node name="LoadingOverlay" parent="." instance=ExtResource("loading_overlay")]
+dim_strength = 0.42
 
 [node name="ChaseCamera" type="Node" parent="."]
 script=ExtResource("chase_camera")

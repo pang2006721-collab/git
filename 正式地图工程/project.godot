@@ -13,7 +13,11 @@ config_version=5
 config/name="oh my god"
 config/description="地狱、海底、森林、天空到天堂的连续附身平台跳跃原型。"
 config/version="1.0.0-prototype"
-run/main_scene="res://scenes/ui/main_menu.tscn"
+run/main_scene="res://scenes/ui/branded_boot.tscn"
+config/icon="res://assets/art/ui/game_icon.png"
+config/windows_native_icon="res://assets/art/ui/game_icon.ico"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -21,6 +25,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 SegmentQuickStart="*res://modules/input/segment_quick_start.gd"
 Bgm="*res://modules/audio/bgm.gd"
 Sfx="*res://modules/audio/sound_effects.gd"
+GameSettings="*res://modules/ui/game_settings.gd"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 GlobalTweens="*res://addons/global_tweens/GlobalTweens.gd"
 
@@ -50,6 +55,7 @@ common/physics_ticks_per_second=120
 
 [rendering]
 
+gl_compatibility/driver.windows="opengl3_angle"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.19, 0.065, 0.07, 1)

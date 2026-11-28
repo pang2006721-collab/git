@@ -11,7 +11,7 @@ func _ready() -> void:
     var eagle: Node = layout.get_node("SkyEagle")
     eagle.screeched.connect(func():Sfx.play(&"eagle_call"))
     eagle.get_node("Eagle").downstroke.connect(_on_eagle_flap)
-    eagle.get_node("Hail").ice_melted.connect(func():Sfx.play(&"sky_ice_break"))
+    eagle.get_node("Hail").stone_melted.connect(func():Sfx.play(&"sky_ice_break"))
     for controller in [stage.get_node("JunglePossession"),layout.get_node("CanopyPossession")]:
         controller.possession_started.connect(_on_transfer_started)
         controller.possession_finished.connect(_on_transfer_finished)

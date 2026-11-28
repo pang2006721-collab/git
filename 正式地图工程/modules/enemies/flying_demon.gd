@@ -1,4 +1,5 @@
 extends CharacterBody2D
+signal defeated
 signal shot(aim: Vector2, origin: Vector2)
 enum Mode { ENTERING, FLYING, WINDUP, RECOVERING, DYING }
 const IDLE=preload("res://assets/art/enemies/flying_demon/idle.png")
@@ -63,6 +64,11 @@ func _physics_process(delta: float) -> void:
         if _state_time >= death_spin_seconds and death_gravity*_state_time > death_jump_speed and _death_art_is_outside_view():
             queue_free()
         return
+    if is_instance_valid(encounter) and encounter.departing:
+        global_position+=velocity*delta
+        velocity=velocity.move_toward(Vector2.ZERO,180.0*delta)
+        _pose(delta)
+        return
     if not is_instance_valid(encounter) or not encounter.is_active():return
     if mode==Mode.ENTERING:
         if flight.enter_tick(self,entry_point,delta):
@@ -126,6 +132,7 @@ func _death_art_is_outside_view() -> bool:
 func take_hit() -> void:
     if is_defeated():return
     mode=Mode.DYING
+    defeated.emit()
     _state_time=0
     lock.conceal()
     remove_from_group("fork_targets")

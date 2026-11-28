@@ -9,7 +9,9 @@ const OVERLAY = preload("res://scenes/ui/hell_death_overlay.tscn")
 var state: State = State.PLAYING
 var impact_shake: Node
 var death_animation: Node2D
+var bird_death: Node2D
 var overlay: CanvasLayer
+var _death_stage: StringName = &"hell"
 var _saved_mode: int
 var _saved_output_mode: int
 var _saved_streamer_mode: int
@@ -29,6 +31,9 @@ func _ready() -> void:
 	death_animation = preload("res://modules/environment/hell_demon_death.gd").new()
 	death_animation.name = "DemonDeath"
 	add_child(death_animation)
+	bird_death = preload("res://modules/environment/bird_hail_death.gd").new()
+	bird_death.name = "BirdHailDeath"
+	add_child(bird_death)
 	overlay = OVERLAY.instantiate()
 	add_child(overlay)
 	level.died.connect(_on_death)
@@ -39,8 +44,18 @@ func _ready() -> void:
 func _on_death() -> void:
 	if state != State.PLAYING:
 		return
+	_death_stage = _stage_at_death()
 	state = State.DEAD
 	_freeze.call_deferred()
+
+func _stage_at_death() -> StringName:
+	var record: Node = level.get_node("RunRetrospective")
+	var result: StringName = record.stage_for_player(level.player)
+	# 刚进入海底、尚未附身小鱼时也属于海底死亡。
+	var ocean: Node = level.get_node("OceanLink")
+	if result == &"hell" and ocean.stage == ocean.Stage.OCEAN:
+		return &"ocean"
+	return result
 
 func _freeze() -> void:
 	_saved_mode = level.process_mode
@@ -51,7 +66,9 @@ func _freeze() -> void:
 	output.process_mode = Node.PROCESS_MODE_ALWAYS
 	streamer.process_mode = Node.PROCESS_MODE_ALWAYS
 	impact_shake.play(camera, level.death_reason == &"fall")
-	if level.death_reason == &"stranded":
+	if level.death_reason == &"hail" and level.player == level.get_node("OceanLink/FishStage/JungleLayout/Bird"):
+		await bird_death.play(level.player, camera)
+	elif level.death_reason == &"stranded":
 		await level.get_node("OceanLink/FishStage/ShoreExit").play_death()
 	elif level.death_reason == &"drown":
 		await level.get_node("OceanLink/Breath").play_death()
@@ -60,12 +77,12 @@ func _freeze() -> void:
 	elif level.death_reason in [&"shark",&"pink_shark",&"jellyfish_net"]:
 		var knockback = level.get_node("OceanLink/FishStage/SharkKnockback")
 		await knockback.play(level.player, camera, knockback.impact_direction)
-	elif level.death_reason == &"bee":
+	elif level.player == level.get_node("OceanLink/FishStage/JungleLayout/Squirrel"):
 		var squirrel_defeat=level.player.get_node("Defeat")
 		if squirrel_defeat.falling: await squirrel_defeat.finished
 	elif level.player == level.demon:
 		await death_animation.play(level.demon, camera, level.get_node("Fork").held)
-	overlay.show_death()
+	overlay.show_death(_death_stage)
 
 func _retry() -> void:
 	if state != State.DEAD:
@@ -76,6 +93,7 @@ func _retry() -> void:
 	var from_zoom: Vector2 = camera.zoom
 	impact_shake.stop()
 	death_animation.reset()
+	bird_death.reset()
 	var checkpoint: Node2D = level.get_active_checkpoint()
 	var use_checkpoint: bool = checkpoint != null
 	level.restart()
@@ -129,8 +147,12 @@ func _home() -> void:
 		return
 	impact_shake.stop()
 	state = State.HOME
-	await overlay.dismiss()
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	var transition = preload("res://modules/cinematic/settlement_return_home.gd").new()
+	transition.name = "DeathHomeTransition"
+	# 复用结尾过渡；黑幕必须盖住层级100的死亡弹窗，并跨场景继续播放。
+	transition.overlay_layer = overlay.layer + 10
+	get_tree().root.add_child(transition)
+	transition.start()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and (event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6] or event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6]):

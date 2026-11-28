@@ -14,13 +14,13 @@ func run():
     var stage=game.get_node("OceanLink/FishStage")
     stage.activate()
     stage.set_physics_process(false)
-    for name in ["Shark","Octopus","PinkSharks","SideTentacle","JellyfishBoss","BossTentacleNet","SurfaceGrab"]:
+    for name in ["Shark","Octopus","PinkSharks","SideTentacle","JellyfishBoss","BossTentacleNet"]:
         stage.get_node(name).process_mode=Node.PROCESS_MODE_DISABLED
     var layout=stage.get_node("JungleLayout")
     var bird=layout.get_node("Bird")
     var sky=layout.get_node("SkyEagle")
     sky.set_process(false)
-    check(sky.circling_seconds==1.5 and sky.hidden_seconds==3.5,"Current upstream pacing calls after 1.5 seconds and rests for 3.5 seconds")
+    check(sky.circling_seconds==2.0 and sky.hidden_seconds==5.0,"Circling starts the call after two seconds; quiet interval lasts five")
     sky.circling_seconds=20.0 # Isolate orbit coverage from the short production call interval.
     sky.wide_zoom=.5 # Even a requested wider zoom must stop at the authored edges.
     check(not sky.eagle.visible and sky.state==sky.State.WAITING,"The eagle does not appear before possessing the bird")

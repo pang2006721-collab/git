@@ -1,5 +1,15 @@
 [gd_scene format=3 uid="uid://c5f8o4chrpmk6"]
 
+[ext_resource type="Script" path="res://modules/tutorial/sky_shift_reminder.gd" id="sky_shift_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/jungle_shift_reminder.gd" id="jungle_shift_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/ocean_shift_reminder.gd" id="ocean_shift_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/hell_combat_shift_reminder.gd" id="combat_shift_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/first_orb_shift_reminder.gd" id="first_orb_hint"]
+
 [ext_resource type="Texture2D" uid="uid://cs5lsrurqfiwu" path="res://assets/art/hell/new/fork.png" id="49_trgvh"]
 [ext_resource type="Script" uid="uid://b8g1wg1tifrm5" path="res://modules/environment/hell_platform.gd" id="52_rs4er"]
 [ext_resource type="Texture2D" uid="uid://28q14b5k1ha3" path="res://assets/art/hell/new/platform.png" id="53_o7s3p"]
@@ -91,6 +101,17 @@
 
 [ext_resource type="Script" path="res://modules/audio/jungle_gameplay_sounds.gd" id="jungle_sound_binding"]
 [ext_resource type="Script" path="res://modules/audio/sky_gameplay_sounds.gd" id="sky_sound_binding"]
+[ext_resource type="Script" path="res://modules/cinematic/run_retrospective.gd" id="run_retrospective"]
+
+[ext_resource type="Script" path="res://modules/collectibles/ocean_orange_rings.gd" id="ocean_orange_rings"]
+
+[ext_resource type="Script" path="res://modules/collectibles/jungle_orange_arcs.gd" id="jungle_orange_arcs"]
+
+[ext_resource type="Script" path="res://modules/collectibles/sky_orange_rings.gd" id="sky_orange_rings"]
+
+[ext_resource type="Script" path="res://modules/environment/ocean_wall_bottom_join.gd" id="ocean_bottom_join"]
+
+[ext_resource type="Script" path="res://modules/environment/hell_left_edge_cover.gd" id="hell_left_edge_cover"]
 
 [sub_resource type="ShaderMaterial" id="tall_wall_join_material"]
 shader = ExtResource("tall_wall_join")
@@ -749,7 +770,7 @@ texture = ExtResource("56_bclby")
 offset = Vector2(6.53342, -7.003569)
 
 [node name="Collision" type="CollisionPolygon2D" parent="Platforms/Breakable18" unique_id=353370706]
-polygon = PackedVector2Array(-122, 55, -115, 92, -103, 121, -97, 127, -85, 129, -61, 151, -37, 164, -13, 166, -3, 171, 6, 169, 20, 161, 31, 161, 49, 155, 64, 153, 78, 146, 87, 134, 99, 132, 103, 128, 111, 110, 114, 91, 121, 83, 131, 61, 131, 56, 127, 49, 106, 38, 88, 32, 63, 36, 41, 36, 25, 32, 9, 35, -10, 35, -21, 32, -45, 33, -55, 28, -107, 34, -119, 43)
+polygon = PackedVector2Array(-122, 55, -115, 92, -103, 121, -97, 127, -85, 129, -61, 151, -37, 164, -13, 166, -3, 171, 6, 169, 20, 161, 31, 161, 49, 155, 64, 153, 78, 146, 87, 134, 99, 132, 103, 128, 111, 110, 114, 91, 121, 83, 131, 61, 131, 56, 127, 49, 106, 36, -107, 36, -119, 43)
 
 [node name="Moving19" type="AnimatableBody2D" parent="Platforms" unique_id=13792501]
 z_index = 11
@@ -1372,6 +1393,7 @@ texture = ExtResource("support_horizontal")
 
 [node name="OceanWalls" type="Sprite2D" parent="WorldLayers" unique_id=1550099428]
 z_index = 17
+z_as_relative = false
 position = Vector2(0, 29847)
 texture = ExtResource("ocean_side_walls")
 centered = false
@@ -1560,3 +1582,35 @@ script = ExtResource("jungle_sound_binding")
 
 [node name="SkySounds" type="Node" parent="."]
 script = ExtResource("sky_sound_binding")
+[node name="RunRetrospective" type="Node" parent="."]
+script = ExtResource("run_retrospective")
+
+[node name="OceanOranges" type="Node2D" parent="."]
+script = ExtResource("ocean_orange_rings")
+
+[node name="JungleOranges" type="Node2D" parent="."]
+script = ExtResource("jungle_orange_arcs")
+
+[node name="SkyOranges" type="Node2D" parent="."]
+script = ExtResource("sky_orange_rings")
+
+[node name="OceanWallBottomJoin" type="Node2D" parent="WorldLayers"]
+script = ExtResource("ocean_bottom_join")
+
+[node name="HellLeftEdgeCover" type="Node2D" parent="WorldLayers"]
+script = ExtResource("hell_left_edge_cover")
+
+[node name="FirstOrbShiftReminder" type="CanvasLayer" parent="."]
+script = ExtResource("first_orb_hint")
+
+[node name="HellCombatShiftReminder" type="Node" parent="."]
+script = ExtResource("combat_shift_hint")
+
+[node name="OceanShiftReminder" type="CanvasLayer" parent="."]
+script = ExtResource("ocean_shift_hint")
+
+[node name="JungleShiftReminder" type="CanvasLayer" parent="."]
+script = ExtResource("jungle_shift_hint")
+
+[node name="SkyShiftReminder" type="CanvasLayer" parent="."]
+script = ExtResource("sky_shift_hint")

@@ -23,7 +23,7 @@ func _ready() -> void:
 
 func _align_volcano_anchors_to_map() -> void:
     # 这三处坐标来自原地图；OceanLink 的编辑器位移只影响其余分段布局。
-    for path in ["Exit","OceanMouth","OriginalSeabed"]:
+    for path in ["Exit","OceanMouth","OriginalSeabed","FishBottomBoundary"]:
         var node: Node2D=get_node(path)
         var authored: Transform2D=node.transform
         node.top_level=true
@@ -50,8 +50,7 @@ func _capture(body: CharacterBody2D) -> void:
     level.get_node("CameraAttention").enabled = false
     var enemies = level.get_node("FlyingEnemies")
     _enemies_enabled = enemies.enabled
-    enemies.enabled = false
-    enemies.reset()
+    enemies.begin_departure()
     var motor = body.get_node("Movement")
     for property in [&"move_speed", &"acceleration", &"braking", &"jump_speed", &"gravity", &"max_fall_speed", &"fast_fall_multiplier"]:
         _motor_settings[property] = motor.get(property)

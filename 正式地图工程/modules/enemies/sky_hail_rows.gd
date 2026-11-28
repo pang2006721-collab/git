@@ -1,7 +1,7 @@
 extends Node2D
 ## 六颗与七颗交替错排；普通小缝封住，只保留每排一个错位通道。
+signal stone_melted
 signal row_spawned(row_index: int, gap_start: int)
-signal ice_melted
 const ART = preload("res://assets/art/sky/formal/hailstone.png")
 const LANE_COUNT = 7
 const GAP_WIDTH = 1
@@ -86,7 +86,6 @@ func _physics_process(delta: float) -> void:
     _previous_target=target
     var bottom: float=_view_rect().end.y+400.0
     var hit:=false
-    var melted_count:=0
     for i in range(stones.size()-1,-1,-1):
         var stone: Dictionary=stones[i]
         var art: Sprite2D=stone.art
@@ -127,16 +126,13 @@ func _physics_process(delta: float) -> void:
         if can_hit and not stone.get("hit_reported",false) and relative.length()<float(stone.radius)+BIRD_RADIUS:
             stone.hit_reported=true
             hit=true
-        var melted: bool=stone.get("melting",false) and stone.melt_elapsed>=melt_seconds
-        if melted and can_hit: melted_count+=1
-        if art.global_position.y>bottom or stone.age>8.0 or melted:
+        if art.global_position.y>bottom or stone.age>8.0 or (stone.get("melting",false) and stone.melt_elapsed>=melt_seconds):
+            if can_hit and stone.get("melting",false) and stone.melt_elapsed>=melt_seconds:stone_melted.emit()
             art.hide()
             art.queue_free()
             stones.remove_at(i)
     if hit:
         encounter.stage.level.die(&"hail")
-    elif can_hit:
-        for i in melted_count: ice_melted.emit()
 func _spawn_row() -> void:
     var lanes:=LANE_COUNT+_row_pattern%2
     var left: float=encounter.layout.to_global(Vector2(horizontal_bounds.x,0)).x

@@ -47,13 +47,13 @@ func _on_stranded_fish_died() -> void:
     if level.player==fish: level.die(&"stranded")
 
 func _on_shark_hit(direction: Vector2) -> void:
-    if not $Pacing.damage_allowed(): return
+    if not $Pacing.damage_allowed(true): return
     if fish.position.y<=$ShoreExit.surface_y+shark_surface_safe_depth: return
     $SharkKnockback.impact_direction = direction
     level.die(&"shark")
 
 func _on_final_shark_hit(direction: Vector2) -> void:
-    if not $Pacing.damage_allowed(): return
+    if not $Pacing.damage_allowed(true): return
     $SharkKnockback.impact_direction = direction
     level.die(&"shark")
 
@@ -89,7 +89,6 @@ func _on_player_died() -> void:
     fish.get_node("Stun").reset(false)
     if not active: return
     $JungleHandoff.cancel()
-    $SurfaceGrab.reset()
     $JellyfishBoss.enabled = false
     $BossTentacleNet.finish_existing()
     $Shark.finish_current_attack()
@@ -110,7 +109,6 @@ func reset() -> void:
     fish.get_node("Stun").reset(false)
     $JungleHandoff.reset()
     $JungleLayout.reset()
-    $SurfaceGrab.reset()
     $ShoreExit.reset()
     $BossTentacleNet.reset()
     $JellyfishBoss.reset()

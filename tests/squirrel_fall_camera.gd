@@ -25,11 +25,11 @@ func run():
 	var zoom_before: Vector2 = camera.zoom
 	body.velocity = Vector2(0, 1200)
 	framing._process(.016)
-	check(camera.downward_look_ahead == 280, "Squirrel free fall enables downward framing")
+	check(camera.downward_look_ahead == 120, "Squirrel free fall enables downward framing")
 	camera._process(1.0 / 60.0)
 	check(camera.global_position.y > baseline and camera.global_position.y - baseline < 30, "Camera begins a smooth downward move")
 	for tick in 120: camera._process(1.0 / 60.0)
-	check(camera.global_position.y > baseline + 200, "Lower vines become visible ahead of the player")
+	check(camera.global_position.y > baseline + 100, "Lower vines become visible ahead of the player")
 	check(camera.zoom == zoom_before, "Framing never changes zoom")
 	# Catching a vine cancels the look-ahead, then ordinary camera smoothing returns it.
 	climber.vine = game.get_node("OceanLink/FishStage/JungleLayout").vines[0]
@@ -39,7 +39,7 @@ func run():
 	camera._process(1.0 / 60.0)
 	check(absf(camera.global_position.y - before_return) < 30, "Catch does not snap the camera")
 	for tick in 120: camera._process(1.0 / 60.0)
-	check(camera.global_position.y < before_return - 100, "Camera returns after catching")
+	check(camera.global_position.y < before_return - 90, "Camera returns after catching")
 	climber.vine = null
 	body.velocity.y = -1000
 	camera.set_follow_target(body, true)

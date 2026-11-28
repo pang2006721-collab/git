@@ -1,5 +1,6 @@
 extends "res://modules/environment/hell_platform.gd"
 signal fractured
+const RESPAWN_EJECTION = preload("res://modules/environment/platform_respawn_ejection.gd")
 ## 使用作者手绘碎片；分离后独立累计速度和旋转，不再回写平台位置。
 @export var debris_gravity: float = 1100.0
 @export var separation_speed: float = 120.0
@@ -73,6 +74,7 @@ func _update_debris(delta: float) -> void:
 		if _debris_elapsed >= debris_seconds:
 			piece.hide()
 	if _debris_elapsed >= respawn_seconds:
+		if not RESPAWN_EJECTION.clear_overlaps(self,collision): return
 		reset()
 		_sample_respawn(0.0)
 		_respawn_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)

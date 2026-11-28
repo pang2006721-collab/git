@@ -1,0 +1,859 @@
+{
+  "archive_sha256": "ed0827bea5dc0b3dd7b405ff19e7469b3076f557cb455a924240dc620c75ae69",
+  "art": {
+    "zh": {
+      "hell": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/zh/hell.png",
+        "layer": 95,
+        "name": "地狱狂",
+        "source_bbox": [
+          268,
+          6823,
+          1534,
+          7605
+        ],
+        "crop_y": [
+          673,
+          782
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1266,
+          109
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1266,
+          109
+        ],
+        "sha256": "90e83ee9f020c88ed5044a8568bdfe4816282741b0e7eb5ce356d1c29d3b1daf",
+        "underline": [
+          969,
+          78,
+          167,
+          18
+        ]
+      },
+      "ocean": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/zh/ocean.png",
+        "layer": 99,
+        "name": "海洋框",
+        "source_bbox": [
+          273,
+          7816,
+          1557,
+          8608
+        ],
+        "crop_y": [
+          674,
+          790
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1284,
+          116
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1284,
+          116
+        ],
+        "sha256": "5dc0076fe0a7fdf39707158b7c1ed968cd19b8ecf489112cd6403d70309c4fb1",
+        "underline": [
+          986,
+          85,
+          163,
+          18
+        ]
+      },
+      "jungle": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/zh/jungle.png",
+        "layer": 103,
+        "name": "森林框",
+        "source_bbox": [
+          261,
+          8717,
+          1540,
+          9527
+        ],
+        "crop_y": [
+          668,
+          809
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1279,
+          141
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1279,
+          141
+        ],
+        "sha256": "c17cc6ace65127a2e61906aaa3f598d5a7307d88c31c8df41641a1a384a2223c",
+        "underline": [
+          967,
+          93,
+          176,
+          17
+        ]
+      },
+      "sky": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/zh/sky.png",
+        "layer": 107,
+        "name": "天空框",
+        "source_bbox": [
+          281,
+          9816,
+          1551,
+          10637
+        ],
+        "crop_y": [
+          660,
+          821
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1270,
+          161
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1270,
+          161
+        ],
+        "sha256": "28d7b25e7d4e311beeb36924151e6cb7d86382416e8bcb5945c5f00553e92f1a",
+        "underline": [
+          1022,
+          100,
+          97,
+          19
+        ]
+      },
+      "intro": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/zh/intro.png",
+        "layer": 91,
+        "name": "中文",
+        "source_bbox": [
+          272,
+          5202,
+          1660,
+          10416
+        ],
+        "crop_y": [
+          1,
+          601
+        ],
+        "trim_bbox": [
+          42,
+          0,
+          1340,
+          600
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1298,
+          600
+        ],
+        "sha256": "0da6085f56aa004bbf35a8ad27ab2737148e7c5861f86b292e1a38367e87872c"
+      },
+      "look": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/zh/look.png",
+        "layer": 91,
+        "name": "中文",
+        "source_bbox": [
+          272,
+          5202,
+          1660,
+          10416
+        ],
+        "crop_y": [
+          964,
+          1168
+        ],
+        "trim_bbox": [
+          13,
+          0,
+          1336,
+          204
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1323,
+          204
+        ],
+        "sha256": "e48c3ae20314417f8126c3961c0319cffb82c38f4460874892d84ad2e1bc84ed"
+      }
+    },
+    "en": {
+      "hell": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/en/hell.png",
+        "layer": 96,
+        "name": "地域框英文",
+        "source_bbox": [
+          297,
+          5228,
+          1559,
+          5386
+        ],
+        "crop_y": [
+          0,
+          158
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1262,
+          158
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1262,
+          158
+        ],
+        "sha256": "965191f2c76cbd338b25188ce1bc260ae6b00b7f1107d479cadca70539580939",
+        "underline": [
+          823,
+          102,
+          165,
+          18
+        ]
+      },
+      "ocean": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/en/ocean.png",
+        "layer": 100,
+        "name": "海洋框英文",
+        "source_bbox": [
+          255,
+          4943,
+          1562,
+          5044
+        ],
+        "crop_y": [
+          0,
+          101
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1307,
+          101
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1307,
+          101
+        ],
+        "sha256": "2b6ed7565e9306d25d9761c9b387807d1cccdb32c0aa9aa260d92449704c2b58",
+        "underline": [
+          953,
+          70,
+          152,
+          15
+        ]
+      },
+      "jungle": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/en/jungle.png",
+        "layer": 104,
+        "name": "森林框英文",
+        "source_bbox": [
+          309,
+          3934,
+          1563,
+          4047
+        ],
+        "crop_y": [
+          0,
+          113
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1254,
+          113
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1254,
+          113
+        ],
+        "sha256": "18dee347f55e46ddc0c098b7958a8177df1a982a658745e28449c814e627e342",
+        "underline": [
+          887,
+          65,
+          156,
+          16
+        ]
+      },
+      "sky": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/en/sky.png",
+        "layer": 108,
+        "name": "天空框英文",
+        "source_bbox": [
+          265,
+          2621,
+          1567,
+          2744
+        ],
+        "crop_y": [
+          0,
+          123
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1302,
+          123
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1302,
+          123
+        ],
+        "sha256": "6780117d17448337bfa9c01cb8897f019a6a4be6cf0700755b5654b0fdeef3c1",
+        "underline": [
+          920,
+          67,
+          163,
+          14
+        ]
+      },
+      "intro": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/en/intro.png",
+        "layer": 92,
+        "name": "英文",
+        "source_bbox": [
+          233,
+          6607,
+          1596,
+          7765
+        ],
+        "crop_y": [
+          1,
+          608
+        ],
+        "trim_bbox": [
+          22,
+          0,
+          1363,
+          607
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1341,
+          607
+        ],
+        "sha256": "419026d633b51f033057f0dc5b56857018b62973b134fb218e1ff1ea03ae2d54"
+      },
+      "look": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/en/look.png",
+        "layer": 92,
+        "name": "英文",
+        "source_bbox": [
+          233,
+          6607,
+          1596,
+          7765
+        ],
+        "crop_y": [
+          948,
+          1158
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1323,
+          210
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1323,
+          210
+        ],
+        "sha256": "9b51abfbba9d1a8057c2a4d80e585f828361d2c6a0e0981aec9d5a395fac1c88"
+      }
+    },
+    "ko": {
+      "hell": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/ko/hell.png",
+        "layer": 97,
+        "name": "地狱框韩文",
+        "source_bbox": [
+          260,
+          5583,
+          1532,
+          5700
+        ],
+        "crop_y": [
+          0,
+          117
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1272,
+          117
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1272,
+          117
+        ],
+        "sha256": "8421e43b381bb3c04ca71b93be49d71e25deac0ab8c365a8ac1b1c1dd4db93c2",
+        "underline": [
+          427,
+          81,
+          181,
+          20
+        ]
+      },
+      "ocean": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/ko/ocean.png",
+        "layer": 101,
+        "name": "海洋框韩文",
+        "source_bbox": [
+          242,
+          4578,
+          1546,
+          4682
+        ],
+        "crop_y": [
+          0,
+          104
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1304,
+          104
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1304,
+          104
+        ],
+        "sha256": "7d24793c7ebe1b9b41ed13af20eb516fc6a2410f51617af626ae6b677ecd158b",
+        "underline": [
+          407,
+          63,
+          137,
+          15
+        ]
+      },
+      "jungle": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/ko/jungle.png",
+        "layer": 105,
+        "name": "森林框韩文",
+        "source_bbox": [
+          337,
+          3437,
+          1504,
+          3568
+        ],
+        "crop_y": [
+          0,
+          131
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1167,
+          131
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1167,
+          131
+        ],
+        "sha256": "a7a8b5c10bf03dcf5c7f5c001debf331c7536f0dd07cb7b67098a4ec443770d9",
+        "underline": [
+          247,
+          105,
+          181,
+          18
+        ]
+      },
+      "sky": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/ko/sky.png",
+        "layer": 109,
+        "name": "天空框韩文",
+        "source_bbox": [
+          321,
+          2200,
+          1598,
+          2308
+        ],
+        "crop_y": [
+          0,
+          108
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1277,
+          108
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1277,
+          108
+        ],
+        "sha256": "32520b486abefeade164902e61ee010303974e2339bde341447f6110ea4bfb0f",
+        "underline": [
+          308,
+          93,
+          141,
+          11
+        ]
+      },
+      "intro": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/ko/intro.png",
+        "layer": 93,
+        "name": "韩文",
+        "source_bbox": [
+          218,
+          7230,
+          1598,
+          8304
+        ],
+        "crop_y": [
+          0,
+          581
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1380,
+          581
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1380,
+          581
+        ],
+        "sha256": "46d8aced3986cd4b5ca46c75607f3ad2e2ff465c52733ef74cefa789f0ea81b2"
+      },
+      "look": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/ko/look.png",
+        "layer": 93,
+        "name": "韩文",
+        "source_bbox": [
+          218,
+          7230,
+          1598,
+          8304
+        ],
+        "crop_y": [
+          917,
+          1073
+        ],
+        "trim_bbox": [
+          43,
+          0,
+          1371,
+          156
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1328,
+          156
+        ],
+        "sha256": "4f4d623332c29b6ad2f9302172b1913f1a0d8d21abfe86a025c5a7ac44b8fa80"
+      }
+    },
+    "es": {
+      "hell": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/es/hell.png",
+        "layer": 98,
+        "name": "地狱框西班牙",
+        "source_bbox": [
+          258,
+          5968,
+          1546,
+          6084
+        ],
+        "crop_y": [
+          0,
+          116
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1288,
+          116
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1288,
+          116
+        ],
+        "sha256": "7588979a5038c0bc1c8561eb3fcd87344fb600df1cd35d09ec458f56537a06ea",
+        "underline": [
+          899,
+          71,
+          159,
+          14
+        ]
+      },
+      "ocean": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/es/ocean.png",
+        "layer": 102,
+        "name": "海洋框西班牙文",
+        "source_bbox": [
+          312,
+          4199,
+          1590,
+          4284
+        ],
+        "crop_y": [
+          0,
+          85
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1278,
+          85
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1278,
+          85
+        ],
+        "sha256": "b6bdabcc1b2a97bf7950ccccc88debb0a979de6f74d83b877b9675cabca25d40",
+        "underline": [
+          940,
+          55,
+          136,
+          16
+        ]
+      },
+      "jungle": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/es/jungle.png",
+        "layer": 106,
+        "name": "森林框西班牙",
+        "source_bbox": [
+          315,
+          3084,
+          1619,
+          3199
+        ],
+        "crop_y": [
+          0,
+          115
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1304,
+          115
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1304,
+          115
+        ],
+        "sha256": "8b79318c38edc7e35142888d521436f15260adcdc864b82f89d1ccaeb272c8cf",
+        "underline": [
+          938,
+          60,
+          161,
+          18
+        ]
+      },
+      "sky": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/es/sky.png",
+        "layer": 110,
+        "name": "天空框西班牙",
+        "source_bbox": [
+          388,
+          1922,
+          1654,
+          2004
+        ],
+        "crop_y": [
+          0,
+          82
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1266,
+          82
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1266,
+          82
+        ],
+        "sha256": "fb45845fabccd73ad63726db5c4624d7a6f633cf6ffe9a6fb1e542a689add09b",
+        "underline": [
+          908,
+          60,
+          148,
+          15
+        ]
+      },
+      "intro": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/es/intro.png",
+        "layer": 94,
+        "name": "西班牙语",
+        "source_bbox": [
+          211,
+          7741,
+          1593,
+          8734
+        ],
+        "crop_y": [
+          1,
+          571
+        ],
+        "trim_bbox": [
+          0,
+          0,
+          1382,
+          570
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1382,
+          570
+        ],
+        "sha256": "377e243daeca7993de3435407ccd5f7fc421ae023dbe392dabb74b3484881017"
+      },
+      "look": {
+        "file": "正式地图工程/assets/art/heaven/settlement/localized/es/look.png",
+        "layer": 94,
+        "name": "西班牙语",
+        "source_bbox": [
+          211,
+          7741,
+          1593,
+          8734
+        ],
+        "crop_y": [
+          826,
+          993
+        ],
+        "trim_bbox": [
+          13,
+          0,
+          1372,
+          167
+        ],
+        "flip_horizontal": true,
+        "size": [
+          1359,
+          167
+        ],
+        "sha256": "82d0577bd80f85c300dc2cefd28fa4dcc34adbc32242ad469c2aa9636a29c324"
+      }
+    }
+  },
+  "digits": [
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/0.png",
+      "region": [
+        1241,
+        4579,
+        47,
+        78
+      ],
+      "sha256": "529f2b0e747d6d5fba3941e60afae19894f2cacdb8eda70137da4b6fc7961694"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/1.png",
+      "region": [
+        389,
+        4771,
+        28,
+        59
+      ],
+      "sha256": "4ca4830592167d69d5dd53ece2ff14f62221694bf8985a49c17f7a987eab331c"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/2.png",
+      "region": [
+        535,
+        4862,
+        78,
+        86
+      ],
+      "sha256": "2296effca0be8ae5504118b6d4a41f9bebc9b85268ca67718f39b6777af00a00"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/3.png",
+      "region": [
+        554,
+        4624,
+        47,
+        93
+      ],
+      "sha256": "ede62f4759d770ed1856d2cafd89556962a76a015e3ea6ac27cf4843b8fa33ed"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/4.png",
+      "region": [
+        877,
+        4877,
+        69,
+        87
+      ],
+      "sha256": "22152a4e1c924b5f3d25254b9814d41f4ae1d6573b67cf22bb2fedc05c38c97a"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/5.png",
+      "region": [
+        1451,
+        4889,
+        52,
+        80
+      ],
+      "sha256": "e064b147bc9de6abc1321f70cc85ca2092ef030cbffbe7d31f21e98c1a65fc64"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/6.png",
+      "region": [
+        1134,
+        4879,
+        60,
+        94
+      ],
+      "sha256": "27289bdbf55cbe05955f0767c8a2dd6bcfc8e77d56a6bad8ee45f1ec8425db9b"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/7.png",
+      "region": [
+        740,
+        4625,
+        64,
+        78
+      ],
+      "sha256": "6b1fd97cda49a206016919821bbe6c842dc8e25492449403090fa9d9d6c10324"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/8.png",
+      "region": [
+        994,
+        4613,
+        47,
+        89
+      ],
+      "sha256": "0331c904ca3e94ebfe34759b7253712348176b995264336f2f9ed1023033deef"
+    },
+    {
+      "source": "正式地图工程/assets/art/heaven/settlement/9.png",
+      "region": [
+        1431,
+        4616,
+        64,
+        98
+      ],
+      "sha256": "20fbd36e82a099f428fac61a8819f54cc7642457b4aed3bc4838304ae5c76efd"
+    }
+  ]
+}

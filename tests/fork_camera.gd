@@ -10,6 +10,10 @@ func run() -> void:
 	game.get_node("FlyingEnemies").enabled=false # 单项检查不运行定时敌人。
 	root.add_child(game)
 	current_scene=game
+	# This checks ordinary mechanism framing; the first-exchange lava shot owns a different bias.
+	# Cinematic lava/route shots have separate tests and may overlap the next target here.
+	game.get_node("RisingLava").first_exchange_started.disconnect(game.get_node("LavaRiseReveal")._start)
+	game.get_node("RouteReveal").set_process(false)
 	await create_timer(.85).timeout
 	game.soul.position=game.demon.position+Vector2(-90,0)
 	for i in 5:await physics_frame

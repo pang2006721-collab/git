@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+ <Product Id="*" Name="oh my god" Language="2052" Version="1.0.1" Manufacturer="oh my god Team" UpgradeCode="50409D51-57BB-46B0-8399-2E127DA030F3">
+  <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64" />
+  <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+  <MediaTemplate EmbedCab="yes" CompressionLevel="mszip" />
+  <Icon Id="GameIcon" SourceFile="$(var.PayloadDir)\game_icon.ico" />
+  <Property Id="ARPPRODUCTICON" Value="GameIcon" />
+  <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+  <Directory Id="TARGETDIR" Name="SourceDir">
+   <Directory Id="LocalAppDataFolder"><Directory Id="UserPrograms" Name="Programs"><Directory Id="INSTALLFOLDER" Name="oh my god">
+    <Component Id="GameFiles" Guid="DA1D5243-9F39-4980-911A-BD500FFAE52E" Win64="yes">
+     <RegistryValue Root="HKCU" Key="Software\OhMyGod\Game" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+     <File Id="GameExe" Source="$(var.PayloadDir)\oh my god.exe" />
+     <File Id="GameData" Source="$(var.PayloadDir)\oh my god.pck" />
+     <File Id="GameIconFile" Source="$(var.PayloadDir)\game_icon.ico" />
+     <RemoveFolder Id="RemoveGameDir" On="uninstall" />
+    </Component>
+   </Directory></Directory></Directory>
+   <Directory Id="DesktopFolder">
+    <Component Id="DesktopShortcut" Guid="66E85294-8B7A-42A2-9AB9-F5E84B093DC8" Win64="yes">
+     <Shortcut Id="DesktopGame" Name="oh my god" Target="[#GameExe]" WorkingDirectory="INSTALLFOLDER" Icon="GameIcon" />
+     <RegistryValue Root="HKCU" Key="Software\OhMyGod\Game" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+   </Directory>
+   <Directory Id="ProgramMenuFolder"><Directory Id="GameMenuFolder" Name="oh my god">
+    <Component Id="StartMenuShortcut" Guid="78DC9E9F-3658-48AC-B30D-1C866688202D" Win64="yes">
+     <Shortcut Id="StartGame" Name="oh my god" Target="[#GameExe]" WorkingDirectory="INSTALLFOLDER" Icon="GameIcon" />
+     <RemoveFolder Id="RemoveMenu" On="uninstall" />
+     <RegistryValue Root="HKCU" Key="Software\OhMyGod\Game" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+   </Directory></Directory>
+  </Directory>
+  <Feature Id="Game" Title="oh my god" Level="1"><ComponentRef Id="GameFiles" /><ComponentRef Id="DesktopShortcut" /><ComponentRef Id="StartMenuShortcut" /></Feature>
+  <UIRef Id="WixUI_InstallDir" />
+  <UI>
+   <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2">1</Publish>
+   <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2">1</Publish>
+  </UI>
+ </Product>
+</Wix>

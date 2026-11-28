@@ -1,10 +1,10 @@
 extends Node
 ## 机关只提供关注点，构图偏移与瞬移衔接在这里处理，不移动玩家或机关。
 @export var enabled: bool = true
-@export var maximum_peek_pixels: Vector2 = Vector2(160, 250)
-@export_range(0.0, 0.5) var interest_weight: float = 0.34
+@export var maximum_peek_pixels: Vector2 = Vector2(55, 90)
+@export_range(0.0, 0.5) var interest_weight: float = 0.14
 @export var interest_radius: float = 1000.0
-@export_range(0.0,0.5) var incoming_interest_weight: float = 0.16
+@export_range(0.0,0.5) var incoming_interest_weight: float = 0.08
 @export var bias_response: float = 4.5
 @export var exchange_blend_seconds: float = 0.28
 const SURFACE = preload("res://modules/environment/hell_surface.gd")

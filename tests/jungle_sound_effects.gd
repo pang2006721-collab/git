@@ -20,8 +20,11 @@ func run():
     stage.host.take_control()
     stage._on_transfer_finished(stage.host)
     stage.set_physics_process(false)
-    for name in ["Shark","Octopus","PinkSharks","SideTentacle","JellyfishBoss","BossTentacleNet","SurfaceGrab","JungleHandoff"]:
+    for name in ["Shark","Octopus","PinkSharks","SideTentacle","JellyfishBoss","BossTentacleNet","FinalSharks","JungleHandoff"]:
         stage.get_node(name).process_mode = Node.PROCESS_MODE_DISABLED
+    # This isolates landing audio after the required final encounter has completed.
+    stage.get_node("FinalSharks").triggered = true
+    stage.get_node("FinalSharks").finished = true
     var shore = stage.get_node("ShoreExit")
     shore.set_physics_process(false)
     var fish = stage.fish

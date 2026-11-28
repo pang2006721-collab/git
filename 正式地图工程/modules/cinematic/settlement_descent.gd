@@ -8,8 +8,8 @@ const REPLAY_WIDTH = 453.0*16.0/9.0-8.0
 const REPLAY_HEIGHT = REPLAY_WIDTH*9.0/16.0
 const WINDOWS = [Rect2(504+FRAME_INSET, 6938.25, REPLAY_WIDTH, REPLAY_HEIGHT), Rect2(508+FRAME_INSET, 7933.25, REPLAY_WIDTH, REPLAY_HEIGHT), Rect2(511+FRAME_INSET, 8945.25, REPLAY_WIDTH, REPLAY_HEIGHT), Rect2(519+FRAME_INSET, 9984.25, REPLAY_WIDTH, REPLAY_HEIGHT)]
 const FRAME_BOUNDS = [Vector4(450,6800,1540,7440),Vector4(454,7795,1544,8440),Vector4(457,8807,1547,9450),Vector4(465,9846,1555,10490)]
+const CAPTION_BOUNDS = [Vector4(280,7460,1720,7650),Vector4(280,8460,1720,8660),Vector4(280,9460,1720,9690),Vector4(280,10490,1720,10710)]
 const NUMBER_CENTERS = [Vector2(1427, 7538), Vector2(1433, 8543), Vector2(1424, 9554), Vector2(1412, 10594)]
-const DIGIT_RECTS = [Rect2(1241,4579,47,78), Rect2(389,4771,28,59), Rect2(535,4862,78,86), Rect2(554,4624,47,93), Rect2(877,4877,69,87), Rect2(1451,4889,52,80), Rect2(1134,4879,60,94), Rect2(740,4625,64,78), Rect2(994,4613,47,89), Rect2(1431,4616,64,98)]
 # y 是镜头滚动距离：云层快速掠过，文字与每个回放附近放慢；连续轨迹不改缩放。
 const SCROLL = [Vector2(0,0), Vector2(8.4,0), Vector2(9.2,150), Vector2(11.8,4850), Vector2(14.5,5100), Vector2(17.2,5480), Vector2(20.2,5740), Vector2(22.0,6700), Vector2(27.0,6750), Vector2(29.0,7695), Vector2(34.0,7745), Vector2(36.0,8707), Vector2(41.0,8757), Vector2(43.0,9746), Vector2(48.0,9796), Vector2(50.0,9990)]
 @export var auto_play: bool = true
@@ -32,6 +32,8 @@ var screens: Array[Sprite2D] = []
 var _decoded: Array[ImageTexture] = []
 var _frame_indices := [-1,-1,-1,-1]
 var _digit_textures: Array[Texture2D] = []
+var localization: Node
+var _titles: Array[Sprite2D] = []
 var flight: Node
 var cloud_layer: CanvasLayer
 var cloud_front: Node2D
@@ -61,18 +63,16 @@ func _ready() -> void:
             material.set_shader_parameter("band_top",i*2048.0)
             material.set_shader_parameter("inset_pixels",FRAME_INSET)
             material.set_shader_parameter("frame_bounds",PackedVector4Array(FRAME_BOUNDS))
+            material.set_shader_parameter("caption_bounds",PackedVector4Array(CAPTION_BOUNDS))
             tile.material = material
         world.add_child(tile)
-    # 两张文字分开按原图取出，不把散落的白色笔触算进结算标题。
-    var text: Texture2D = load("res://assets/art/heaven/settlement/恭喜文字.png")
-    _sprite(text, Rect2(330,150,1340,620), Vector2(330,5380), world)
-    _sprite(text, Rect2(330,1100,1360,310), Vector2(330,6100), world)
+    for i in 2:
+        var title := Sprite2D.new()
+        title.centered = false
+        world.add_child(title)
+        _titles.append(title)
     for i in 10:
-        var atlas := AtlasTexture.new()
-        atlas.atlas = load("res://assets/art/heaven/settlement/%d.png" % i)
-        atlas.region = DIGIT_RECTS[i]
-        atlas.filter_clip = true
-        _digit_textures.append(atlas)
+        _digit_textures.append(load("res://assets/art/heaven/settlement/localized/digits/%d.png" % i))
     for i in 4:
         var screen := Sprite2D.new()
         screen.centered = false
@@ -85,6 +85,9 @@ func _ready() -> void:
         number.position = NUMBER_CENTERS[i]
         world.add_child(number)
         numbers.append(number)
+    localization = preload("res://modules/cinematic/settlement_localization.gd").new()
+    add_child(localization)
+    localization.configure(self,_titles)
     opening = HALO.instantiate()
     opening.auto_play = false
     opening.oranges_total = oranges_total
@@ -106,18 +109,6 @@ func _ready() -> void:
     opening.sample(0)
     _render_scene(0)
 
-func _sprite(texture: Texture2D, region: Rect2, at: Vector2, parent: Node) -> Sprite2D:
-    var sprite := Sprite2D.new()
-    var atlas := AtlasTexture.new()
-    atlas.atlas = texture
-    atlas.region = region
-    atlas.filter_clip = true
-    sprite.texture = atlas
-    sprite.centered = false
-    sprite.position = at
-    parent.add_child(sprite)
-    return sprite
-
 func set_history(history: Dictionary) -> void:
     data = history
     if numbers.is_empty(): return
@@ -129,16 +120,20 @@ func set_history(history: Dictionary) -> void:
         # The successful run is an attempt too; keep raw death records unchanged.
         var value := str(maxi(0, int(data.get("deaths", {}).get(STAGES[i], 0)))+1)
         var width: float = 0.0
+        var nominal_width: float = maxf(0.0,(value.length()-1)*9.0)
+        for digit in value:
+            nominal_width += _digit_textures[int(digit)].get_width()*92.0/_digit_textures[int(digit)].get_height()
+        var fit: float = minf(1.0,float(group.get_meta(&"available_width",150.0))/maxf(1.0,nominal_width))
         for digit in value:
             var sprite := Sprite2D.new()
             sprite.texture = _digit_textures[int(digit)]
             sprite.centered = false
-            var s: float = minf(92.0 / sprite.texture.get_height(), 150.0 / maxf(1.0, value.length() * 65.0))
+            var s: float = 92.0*fit/sprite.texture.get_height()
             sprite.scale = Vector2.ONE * s
             sprite.position = Vector2(width, -sprite.texture.get_height() * s * .5)
-            width += sprite.texture.get_width() * s + 9.0
+            width += sprite.texture.get_width() * s + 9.0*fit
             group.add_child(sprite)
-        for child in group.get_children(): child.position.x -= (width - 9.0) * .5
+        for child in group.get_children(): child.position.x -= (width - 9.0*fit) * .5
         _frame_indices[i] = -1
 
 func scroll_at(t: float) -> float:

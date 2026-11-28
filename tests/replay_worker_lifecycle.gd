@@ -47,7 +47,7 @@ func run():
     level.dead=false
     await finish(history)
     check(history.recent[&"hell"].size()==1,"A previous life cannot append late frames after retry")
-    check(history.deaths[&"hell"]==1 and history.failures[&"hell"].size()==1,"Death statistics and the existing failure clip survive")
+    check(history.deaths[&"hell"]==1 and history.recent[&"hell"].size()==1,"Death statistics and the existing failure clip survive")
     submit(history)
     history.frozen=true
     await finish(history)

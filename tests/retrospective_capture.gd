@@ -26,6 +26,7 @@ func run():
  level.add_child(actor)
  level.player=actor
  var history=load("res://modules/cinematic/run_retrospective.gd").new()
+ history.capture_delay_seconds=0
  level.add_child(history)
  await create_timer(0.6).timeout
  check(history.recent[&"hell"].size()>=2,"real replay continues recording")
@@ -41,7 +42,7 @@ func run():
   image.load_jpg_from_buffer(history.recent[&"hell"][-1])
   check(image.get_pixel(320,180).g>0.8 and image.get_pixel(320,180).r<0.2,"replay updates instead of keeping a stale screen")
  level.died.emit()
- check(history.deaths[&"hell"]==1 and not history.failures[&"hell"].is_empty(),"death history and first failure remain available")
+ check(history.deaths[&"hell"]==1 and not history.recent[&"hell"].is_empty(),"death history and first failure remain available")
  history.frozen=true
  await process_frame
  var count: int=history.recent[&"hell"].size()

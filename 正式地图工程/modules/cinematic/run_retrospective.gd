@@ -2,11 +2,12 @@ extends Node
 ## 本局记录；只听有效死亡信号，不在重试时清零。截图是实际游玩画面，非重演敌人 AI。
 @export var recording_enabled: bool = true
 @export_range(2, 12) var capture_fps: int = 8
+@export var capture_delay_seconds: float = 10.0
 @export var clip_seconds: float = 6.0
 @export var capture_size := Vector2i(640, 360)
 var deaths := {&"hell": 0, &"ocean": 0, &"jungle": 0, &"sky": 0}
 var recent := {&"hell": [], &"ocean": [], &"jungle": [], &"sky": []}
-var failures := {&"hell": [], &"ocean": [], &"jungle": [], &"sky": []}
+var stage_seconds := {&"hell": 0.0, &"ocean": 0.0, &"jungle": 0.0, &"sky": 0.0}
 var current_stage: StringName = &"hell"
 var frozen: bool = false
 var _clock: float = 0.0
@@ -37,12 +38,27 @@ func stage_for_player(body: Node) -> StringName:
 func _process(delta: float) -> void:
     _collect_encoded_frame()
     if frozen or not level.is_visible_in_tree() or level.dead or level.exit_in_progress: return
-    current_stage = stage_for_player(level.player)
+    var next_stage := stage_for_player(level.player)
+    if next_stage != current_stage: _clock = 0.0
+    current_stage = next_stage
     if not recording_enabled or DisplayServer.get_name() == "headless": return
-    _clock += delta
+    # Only controlled stage characters advance the window, not the shared transition soul.
+    if level.player == null or str(level.player.name) not in ["Demon", "Fish", "Squirrel", "Bird"]: return
+    var record_delta := advance_recording_window(current_stage, delta)
+    if record_delta <= 0.0: return
+    _clock += record_delta
     if _clock < 1.0 / capture_fps or _capturing or _encode_task != -1: return
     _clock = fmod(_clock, 1.0 / capture_fps)
     _capture(current_stage)
+
+func advance_recording_window(stage: StringName, delta: float) -> float:
+    ## Active play time persists through retries; each stage records once per run.
+    var delay := maxf(0.0, capture_delay_seconds)
+    var duration := maxf(0.0, clip_seconds)
+    var before: float = stage_seconds[stage]
+    var after := minf(before + maxf(0.0, delta), delay + duration)
+    stage_seconds[stage] = after
+    return clampf(after-delay, 0.0, duration)-clampf(before-delay, 0.0, duration)
 
 func _capture(stage: StringName) -> void:
     _capturing = true
@@ -90,22 +106,17 @@ func _exit_tree() -> void:
 
 func append_frame(stage: StringName, jpeg: PackedByteArray) -> void:
     if not recent.has(stage) or jpeg.is_empty(): return
-    recent[stage].append(jpeg)
     var capacity: int = maxi(1, ceili(capture_fps * clip_seconds))
-    while recent[stage].size() > capacity: recent[stage].pop_front()
+    if recent[stage].size() < capacity: recent[stage].append(jpeg)
 
 func _on_death() -> void:
     _collect_encoded_frame()
     _generation += 1
     current_stage = stage_for_player(level.player)
     deaths[current_stage] += 1
-    # 保留第一次失败前的片段，再配合该关最后一段，回顾有失败也有进步。
-    if failures[current_stage].is_empty(): failures[current_stage] = recent[current_stage].duplicate()
 
 func snapshot() -> Dictionary:
     var clips := {}
     for stage in deaths:
-        var clip: Array = failures[stage].duplicate()
-        clip.append_array(recent[stage])
-        clips[stage] = clip
+        clips[stage] = recent[stage].duplicate()
     return {"deaths": deaths.duplicate(), "clips": clips, "fps": capture_fps}

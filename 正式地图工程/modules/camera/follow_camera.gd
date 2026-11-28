@@ -5,11 +5,11 @@ extends Camera2D
 @export_node_path("Node2D") var target_path: NodePath
 @export var world_bounds: Rect2 = Rect2(0, 0, 1980, 3240)
 @export_group("Framing / 构图")
-@export var framing_offset: Vector2 = Vector2(0, -145)
-@export var dead_zone: Vector2 = Vector2(110, 65)
-@export var follow_speed: float = 6.0
-@export var horizontal_look_ahead: float = 95.0
-@export var upward_look_ahead: float = 65.0
+@export var framing_offset: Vector2 = Vector2(0, -40)
+@export var dead_zone: Vector2 = Vector2(8, 8)
+@export var follow_speed: float = 12.0
+@export var horizontal_look_ahead: float = 35.0
+@export var upward_look_ahead: float = 20.0
 @export var downward_look_ahead: float = 0.0
 @export var downward_full_speed: float = 900.0
 ## 可选：仅向此角色提供下落前瞻，切换附身对象时不串到其他角色。

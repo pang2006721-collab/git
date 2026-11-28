@@ -11,6 +11,12 @@ var current_stage: StringName = &"hell"
 var frozen: bool = false
 var _clock: float = 0.0
 var _capturing: bool = false
+const ENCODER = preload("res://modules/cinematic/replay_frame_encoder.gd")
+var _encode_job: RefCounted
+var _encode_task: int = -1
+var _encode_stage: StringName
+var _encode_generation: int = 0
+var _generation: int = 0
 var _capture_view: SubViewport
 var _capture_art: TextureRect
 @onready var level: Node = get_parent()
@@ -29,16 +35,18 @@ func stage_for_player(body: Node) -> StringName:
     return current_stage
 
 func _process(delta: float) -> void:
+    _collect_encoded_frame()
     if frozen or not level.is_visible_in_tree() or level.dead or level.exit_in_progress: return
     current_stage = stage_for_player(level.player)
     if not recording_enabled or DisplayServer.get_name() == "headless": return
     _clock += delta
-    if _clock < 1.0 / capture_fps or _capturing: return
+    if _clock < 1.0 / capture_fps or _capturing or _encode_task != -1: return
     _clock = fmod(_clock, 1.0 / capture_fps)
     _capture(current_stage)
 
 func _capture(stage: StringName) -> void:
     _capturing = true
+    var generation := _generation
     if not is_instance_valid(_capture_view):
         _capture_view = SubViewport.new()
         _capture_view.name = "ReplayDownsample"
@@ -54,11 +62,29 @@ func _capture(stage: StringName) -> void:
         _capture_view.add_child(_capture_art)
     _capture_view.render_target_update_mode = SubViewport.UPDATE_ONCE
     await RenderingServer.frame_post_draw
-    if not frozen and level.is_visible_in_tree() and not level.dead and not level.exit_in_progress and stage == current_stage:
+    if generation == _generation and not frozen and level.is_visible_in_tree() and not level.dead and not level.exit_in_progress and stage == current_stage:
         var image: Image = _capture_view.get_texture().get_image()
         if not image.is_empty():
-            append_frame(stage, image.save_jpg_to_buffer(.76))
+            _encode_job = ENCODER.new(image)
+            _encode_stage = stage
+            _encode_generation = generation
+            _encode_task = WorkerThreadPool.add_task(_encode_job.encode)
     _capturing = false
+
+func _collect_encoded_frame() -> void:
+    if _encode_task == -1 or not WorkerThreadPool.is_task_completed(_encode_task): return
+    WorkerThreadPool.wait_for_task_completion(_encode_task)
+    if _encode_generation == _generation and not frozen and not level.dead and not level.exit_in_progress and _encode_stage == current_stage:
+        append_frame(_encode_stage, _encode_job.jpeg)
+    _encode_task = -1
+    _encode_job = null
+
+func _exit_tree() -> void:
+    # Only teardown waits; normal frames poll completion without blocking.
+    if _encode_task != -1:
+        WorkerThreadPool.wait_for_task_completion(_encode_task)
+        _encode_task = -1
+        _encode_job = null
 
 func append_frame(stage: StringName, jpeg: PackedByteArray) -> void:
     if not recent.has(stage) or jpeg.is_empty(): return
@@ -67,6 +93,8 @@ func append_frame(stage: StringName, jpeg: PackedByteArray) -> void:
     while recent[stage].size() > capacity: recent[stage].pop_front()
 
 func _on_death() -> void:
+    _collect_encoded_frame()
+    _generation += 1
     current_stage = stage_for_player(level.player)
     deaths[current_stage] += 1
     # 保留第一次失败前的片段，再配合该关最后一段，回顾有失败也有进步。

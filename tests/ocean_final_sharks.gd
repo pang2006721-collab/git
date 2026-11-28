@@ -1,5 +1,6 @@
 extends SceneTree
 var failures:Array[String]=[]
+var dash_sounds: int=0
 func _initialize() -> void: run.call_deferred()
 func check(ok:bool,message:String) -> void:
     if not ok:
@@ -18,6 +19,8 @@ func shot(label:String) -> void:
     RenderingServer.force_draw(false)
     root.get_texture().get_image().save_png("C:/Users/14930/Documents/Codex/2026-11-18/m/final-sharks-"+label+".png")
 func run() -> void:
+    root.get_node("Sfx").played.connect(func(cue):
+        if cue==&"shark_dash":dash_sounds+=1)
     var game=load("res://scenes/levels/formal_hell_entry.tscn").instantiate()
     root.add_child(game)
     current_scene=game
@@ -45,8 +48,10 @@ func run() -> void:
     check(not stage.get_node("Shark").enabled,"Ordinary shark stays suppressed")
     await create_timer(.5).timeout
     await shot("lock")
+    check(dash_sounds==0,"Locking does not play dash audio")
     check(absf(trio.sharks[0].global_position.y-trio.sharks[1].global_position.y)>140,"Entry heights are separated")
     check(await until(func():return trio.sharks.all(func(s):return s.state==s.State.DASHING)),"All three dash simultaneously")
+    check(dash_sounds==1,"Simultaneous final sharks play one dash sound without stacking")
     var directions:Array=[]
     for shark in trio.sharks:directions.append(shark.dash_direction)
     fish.global_position+=Vector2(0,-300)
@@ -56,6 +61,7 @@ func run() -> void:
     check(await until(func():return trio.finished),"Dodged sharks leave screen and finish")
     await create_timer(1.2).timeout
     check(trio.sharks.all(func(s):return s.state==s.State.WAITING),"Final wave does not repeat")
+    check(dash_sounds==1,"Leaving screen does not replay dash audio")
     trio.reset()
     fish.position=Vector2(960,shore.surface_y+1000)
     fish.velocity=Vector2(0,-100)

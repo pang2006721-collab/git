@@ -68,4 +68,6 @@ func advance(delta: float, direction: Vector2) -> void:
         exited.emit()
 
 func leave_upward() -> void:
+    if leaving: return
     leaving = true
+    Sfx.play(&"settlement_ascend")

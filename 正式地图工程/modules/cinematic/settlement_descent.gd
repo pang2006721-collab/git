@@ -170,6 +170,8 @@ func _process(delta: float) -> void:
     else:
         _review_time += delta
         var timeline: float = 8.4+_review_time
+        for cue in [22.0,29.0,36.0,43.0]:
+            if timeline-delta < cue and timeline >= cue: Sfx.play(&"settlement_number")
         if timeline >= review_end_seconds and not flight.leaving: flight.leave_upward()
         move_ghost(delta)
         _render_scene(timeline)

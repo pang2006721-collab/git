@@ -1,5 +1,6 @@
 extends Node
 ## 海底动作只订阅已发生的事件，预警、取消和被锁定不提前播放攻击声。
+var _last_final_dash_frame: int = -1
 @onready var level: Node2D = get_parent()
 @onready var link: Node2D = level.get_node("OceanLink")
 @onready var stage: Node2D = level.get_node("OceanLink/FishStage")
@@ -12,6 +13,8 @@ func _ready() -> void:
     stage.possession.possession_finished.connect(_on_possession_finished)
     stage.get_node("SideTentacle").strike_started.connect(func():Sfx.play(&"tentacle_slap"))
     stage.get_node("Shark").dash_started.connect(func():Sfx.play(&"shark_dash"))
+    for shark in stage.get_node("FinalSharks").sharks:
+        shark.dash_started.connect(_on_final_shark_dash)
     stage.get_node("BossTentacleNet").strike_started.connect(func():Sfx.play(&"jellyfish_strike"))
     stage.fish.get_node("Teleport").teleported.connect(_on_blink)
     for visitor in stage.get_node("Octopus").get_children():
@@ -34,3 +37,9 @@ func _on_possession_finished(host: PossessableHost) -> void:
 
 func _on_blink(_from: Vector2,_to: Vector2) -> void:
     Sfx.play(&"fish_blink")
+
+func _on_final_shark_dash() -> void:
+    var frame: int = Engine.get_physics_frames()
+    if frame==_last_final_dash_frame: return
+    _last_final_dash_frame = frame
+    Sfx.play(&"shark_dash")

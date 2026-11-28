@@ -1,9 +1,10 @@
 extends SceneTree
 func _initialize(): run.call_deferred()
 func run():
-    root.get_node("SegmentQuickStart").start_segment(6)
-    await create_timer(1.5).timeout
-    var bird=current_scene.get_node("OceanLink/FishStage/JungleLayout/Bird")
+    var bird=load("res://scenes/actors/formal_canopy_bird.tscn").instantiate()
+    root.add_child(bird)
+    bird.get_node("Host").take_control()
+    await process_frame
     var fire=bird.get_node("Boost")
     for location in [KEY_LOCATION_UNSPECIFIED,KEY_LOCATION_LEFT,KEY_LOCATION_RIGHT]:
         fire.tick(6.1,false)
@@ -23,4 +24,7 @@ func run():
         key.pressed=false
         Input.parse_input_event(key)
         fire.reset()
+    print("BIRD_FIRE_INPUT_FAILURES=0")
+    bird.queue_free()
+    await process_frame
     quit()

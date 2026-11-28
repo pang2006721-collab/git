@@ -114,11 +114,13 @@ func _physics_process(delta: float) -> void:
         if elapsed>=entry_seconds:
             bird.hide()
             state=State.TRAVELLING
+            Sfx.play(&"heaven_transition")
             var destination:=Vector2(ghost_x,walkway_y-2)+room_framing_offset
             travel.rest_zoom=Vector2.ONE*heaven_zoom
             travel.travel(camera,layout.to_global(destination))
 
 func _enter() -> void:
+    Sfx.play(&"heaven_suction")
     state=State.ENTERING
     elapsed=0
     level.exit_in_progress=true
@@ -161,6 +163,7 @@ func _build_gaze() -> void:
 
 func _arrive() -> void:
     # 与旧版 Heaven.begin 一致：云面上方直接给向上初速、弹性回弹，立即可操作。
+    Sfx.play(&"heaven_eject")
     state=State.COMPLETE
     elapsed=0
     level.exit_in_progress=false

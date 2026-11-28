@@ -29,6 +29,7 @@ func _process(delta: float) -> void:
 func collect(body: CharacterBody2D) -> void:
     if collected: return
     collected=true
+    Sfx.play(&"orange_eat")
     _collector=body
     _eat_start=global_position
     _eat_elapsed=0.0

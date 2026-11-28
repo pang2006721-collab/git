@@ -55,10 +55,12 @@ func _capture(stage: StringName) -> void:
         _capture_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
         add_child(_capture_view)
         _capture_art = TextureRect.new()
-        _capture_art.texture = get_viewport().get_texture()
-        _capture_art.size = Vector2(capture_size)
+        # Ignore the source minimum before assigning its texture or target size.
+        # Otherwise Control clamps 640x360 to the full viewport texture size and crops it.
         _capture_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         _capture_art.stretch_mode = TextureRect.STRETCH_SCALE
+        _capture_art.texture = get_viewport().get_texture()
+        _capture_art.size = Vector2(capture_size)
         _capture_view.add_child(_capture_art)
     _capture_view.render_target_update_mode = SubViewport.UPDATE_ONCE
     await RenderingServer.frame_post_draw

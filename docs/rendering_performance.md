@@ -37,3 +37,11 @@ retrospective_capture原生测试验证：真实屏幕从红到绿正确变化�
 两次新实现 p95 均降低，帧数有系统调度波动，最大帧没有稳定改善；GPU 读回成本仍存在，不据此保证全程无卡顿。
 
 验证：centered_follow_camera（快速四向移动、停稳、传送和地图边界）、squirrel_fall_camera、fork_camera、main_menu_camera_handoff、ocean_camera_handoff、jellyfish_reveal_camera、settlement_descent 全部断言通过；retrospective_capture 原生 ANGLE 验证实际画面变化、JPEG 解码、持续采集和冻结；replay_worker_lifecycle 验证完成前不发布、死亡重试/冻结丢弃迟到帧、退出任务收尾。部分完整场景测试仍报告已有 ObjectDB 退出泄漏，首页无窗口测试仍报告已有设置 shader compiler 日志，本次未扩展处理这两项。
+
+## 2026-11-28：修复结算回放录制裁切
+
+`feature/settlement-replay-fit`：TextureRect 原先先赋来源纹理、再设置 640×360、最后才忽略纹理最小尺寸。设置目标尺寸时已被来源纹理撑大，后续切换 EXPAND_IGNORE_SIZE 不会自动收回，导致 SubViewport 只截取局部。现先设置忽略最小尺寸与等比目标画布，再赋纹理和目标尺寸；结算播放框的等比适配不变。
+
+原生 ANGLE 实测默认窗口 1280×720 → 全屏 2880×1920 → 默认窗口；来源 ViewportTexture 报告尺寸由 854×480 变为 4320×2430，再恢复，缩图控件及 JPEG 始终 640×360。新增四象限、中心分界两侧及四边取样检查，三次均完整无裁切。纯色图无法检查裁切，因此原录制测试增加这些覆盖。
+
+`settlement_replay_display` 进一步在默认/全屏两种模式逐个渲染四关回放框，读取最终屏幕像素，四象限均完整可见，回放等比填入框内，全部通过。验证使用实际 Godot 原生窗口而非旧安装包；旧 EXE/MSI 内资源不会因此自动更新。本次只提交 feature，不重新导出、不合并、不上传。

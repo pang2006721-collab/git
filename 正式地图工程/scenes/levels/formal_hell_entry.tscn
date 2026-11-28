@@ -777,6 +777,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("52_rs4er")
 kind = "moving"
+travel = Vector2(0, 621.5)
 
 [node name="Art" type="Sprite2D" parent="Platforms/Moving19" unique_id=2008232178]
 position = Vector2(0, 53.5)
@@ -793,7 +794,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("52_rs4er")
 kind = "moving"
-travel = Vector2(590, 0)
+travel = Vector2(466.5, 0)
 
 [node name="Art" type="Sprite2D" parent="Platforms/Moving20" unique_id=2136532937]
 position = Vector2(23, 23.0625)
@@ -811,7 +812,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("52_rs4er")
 kind = "moving"
-travel = Vector2(0, -650)
+travel = Vector2(0, -609.5)
 
 [node name="Art" type="Sprite2D" parent="Platforms/Moving21" unique_id=1906318662]
 position = Vector2(2.5, 17.5)
@@ -828,7 +829,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("52_rs4er")
 kind = "moving"
-travel = Vector2(0, -650)
+travel = Vector2(0, -622.5)
 
 [node name="Art" type="Sprite2D" parent="Platforms/Moving22" unique_id=1789495326]
 position = Vector2(0.5, 25.5)
@@ -845,7 +846,7 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("52_rs4er")
 kind = "moving"
-travel = Vector2(-561.5, 0)
+travel = Vector2(-427.5, 0)
 
 [node name="Art" type="Sprite2D" parent="Platforms/Moving23" unique_id=1124100463]
 position = Vector2(-1, 17.5)

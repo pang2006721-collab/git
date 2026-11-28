@@ -418,5 +418,15 @@
     "peak_db": -8.28,
     "output_rms_db": -22.0,
     "output_peak_db": -10.47
+  },
+  "god_dialogue": {
+    "file": "god_dialogue.mp3",
+    "source": "say.mp3",
+    "gain_db": 4.26,
+    "duration": 1.489,
+    "active_rms_db": -26.26,
+    "peak_db": -15.09,
+    "output_rms_db": -22.0,
+    "output_peak_db": -10.83
   }
 }

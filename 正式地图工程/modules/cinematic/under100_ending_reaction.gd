@@ -32,7 +32,7 @@ func _art(name_key: String,parent: Node) -> Sprite2D:
     return sprite
 func _pop(sprite: Sprite2D,t: float,start: float,end: float,size: float) -> void:
     if opening.auto_play or opening.external_soul:
-        if _last_dialogue_time < start and t >= start: Sfx.play(&"heaven_dialogue")
+        if _last_dialogue_time < start and t >= start: Sfx.play(&"heaven_dialogue" if sprite==plead else &"god_dialogue")
     sprite.visible=t>=start and t<end
     if not sprite.visible:return
     var age:=t-start

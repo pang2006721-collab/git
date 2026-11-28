@@ -7,8 +7,8 @@ func check(ok: bool, message: String):
 func run():
     var sfx = root.get_node("Sfx")
     sfx.played.connect(func(cue):cues.append(cue))
-    check(sfx.levels.size()==42,"All 42 sounds loaded")
-    for cue in ["heaven_suction","heaven_eject","heaven_transition","settlement_ascend","settlement_number","orange_eat","heaven_dialogue"]:
+    check(sfx.levels.size()==43,"All 43 sounds loaded")
+    for cue in ["heaven_suction","heaven_eject","heaven_transition","settlement_ascend","settlement_number","orange_eat","heaven_dialogue","god_dialogue","shark_dash"]:
         check(sfx.levels[cue].output_peak_db<=-3 and sfx.levels[cue].output_rms_db>=-25,"Balanced level for "+cue)
     var orange = Node2D.new()
     orange.set_script(load("res://modules/collectibles/orange_pickup.gd"))
@@ -29,7 +29,7 @@ func run():
     current_scene=ending
     var reaction = ending.opening.under100
     for time in [0.0,.6,.7,2.6,2.7,4.7,4.8]: reaction.sample(time)
-    check(cues.count(&"heaven_dialogue")==3,"God and ghost dialogue each sound once")
+    check(cues.count(&"heaven_dialogue")==1 and cues.count(&"god_dialogue")==2,"God and ghost dialogue each sound once")
     ending.sample(8.4)
     ending.auto_play=true
     ending._review_time=22.0-8.4-.01

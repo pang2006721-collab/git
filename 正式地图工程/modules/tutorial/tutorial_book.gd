@@ -35,11 +35,17 @@ func _ready():
     layout.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     add_child(layout)
     entry=TextureButton.new()
-    entry.position=Vector2(1760,38)
-    entry.size=Vector2(116,110)
-    entry.focus_mode=Control.FOCUS_NONE
-    entry_art=_add_art(entry,load("res://assets/art/ui/tutorial_book.png"),Vector2(12,12),Vector2(92,87))
     layout.add_child(entry)
+    entry.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+    entry.offset_left=66
+    entry.offset_right=262
+    entry.offset_top=-202
+    entry.offset_bottom=-18
+    entry.focus_mode=Control.FOCUS_NONE
+    entry_art=_add_art(entry,load("res://assets/art/ui/tutorial_book.png"),Vector2(16,14),Vector2(164,155))
+    var reminder=preload("res://modules/tutorial/book_entry_reminder.gd").new()
+    reminder.name="EntryReminder"
+    add_child(reminder)
     entry.pressed.connect(func():
         if _active:return
         entry.disabled=true

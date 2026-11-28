@@ -37,10 +37,10 @@ func _ready():
     entry=TextureButton.new()
     layout.add_child(entry)
     entry.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-    entry.offset_left=36
-    entry.offset_right=232
-    entry.offset_top=-220
-    entry.offset_bottom=-36
+    entry.offset_left=66
+    entry.offset_right=262
+    entry.offset_top=-202
+    entry.offset_bottom=-18
     entry.focus_mode=Control.FOCUS_NONE
     entry_art=_add_art(entry,load("res://assets/art/ui/tutorial_book.png"),Vector2(16,14),Vector2(164,155))
     var reminder=preload("res://modules/tutorial/book_entry_reminder.gd").new()

@@ -2,7 +2,7 @@ extends AnimatableBody2D
 ## 平台仅处理承重、移动与碎裂；角色运动仍由原有模块负责。
 @export_enum("static", "floating", "moving", "breakable") var kind: String = "static"
 @export var travel: Vector2 = Vector2(0, 650)
-@export var middle_speed: float = 180.0
+@export var middle_speed: float = 240.0
 @export var break_seconds: float = 1.5
 var origin: Vector2
 var elapsed: float = 0.0
@@ -35,12 +35,13 @@ func _physics_process(delta: float) -> void:
 		position.y = lerpf(position.y, origin.y + (5.0 if standing else 0.0) + sin(elapsed * 1.7) * 2.0, 1.0 - exp(-5.0 * delta))
 		rotation = lerp_angle(rotation, sin(elapsed * 1.4) * (0.012 if standing else 0.005), 1.0 - exp(-4.0 * delta))
 	elif kind == "moving":
-		# 有限端部区间内减速，端部最低速度为中段的 0.9 倍。
-		var edge := minf(progress, 1.0 - progress)
-		var speed := middle_speed * lerpf(0.9, 1.0, smoothstep(0.0, 0.15, edge))
-		progress = clampf(progress + direction * speed * delta / travel.length(), 0.0, 1.0)
-		if progress >= 1.0 or progress <= 0.0:
-			direction *= -1.0
+		# Cosine travel reaches zero speed at both ends, with continuous reversal.
+		# middle_speed is the peak speed at the middle of the authored route.
+		var distance := travel.length()
+		if distance <= 0.001: return
+		var phase := fposmod(elapsed * maxf(0.0, middle_speed) * 2.0 / distance, TAU)
+		progress = (1.0 - cos(phase)) * 0.5
+		direction = 1.0 if phase < PI else -1.0
 		position = origin + travel * progress
 
 func reset() -> void:

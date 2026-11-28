@@ -1,0 +1,9 @@
+# 本轮合并验证
+
+2026-11-28：将本地12项提交与 origin/main 的已合并音效更新整合，保留双方改动。GitHub请求#6、#7在操作前已经是merged，目前查询没有开放PR，因此没有重复提交批准或合并动作。
+
+整合后检查：heaven_sound_effects、jungle_sound_effects、sky_sound_effects、ocean_final_sharks、bounded_stage_replay、breakable_respawn_ejection、hell_platform_track、hell_ocean_exit_guidance、settlement_descent全部通过。原生ANGLE：localized_settlement、settlement_replay_display（窗口/全屏各4关）、main_menu_start_visible（窗口/全屏）通过。部分完整场景退出仍有已有ObjectDB泄漏提示。
+
+修正丛林音效测试夹具：把已移除的SurfaceGrab替换为FinalSharks，并明确在三鲨遭遇已完成的前提下检查实际上岸音效。生产三鲨阻止过早上岸的规则不变，其独立行为/冲刺音效测试通过。
+
+合并前已有的本地换行/导入记录与未跟踪UID已另存git stash，未混入此次功能提交。未重新导出或发布EXE/MSI。

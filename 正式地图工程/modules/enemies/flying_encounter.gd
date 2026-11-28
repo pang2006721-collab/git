@@ -4,7 +4,7 @@ signal fork_thrown
 const ENEMY=preload("res://scenes/enemies/flying_demon.tscn")
 const PROJECTILE=preload("res://scenes/enemies/enemy_fork.tscn")
 @export var enabled: bool = true
-@export var spawn_interval: float = 5.0
+@export var spawn_interval: float = 8.0
 @export var max_alive: int = 6
 var _next_side: float = -1.0
 var departing: bool = false

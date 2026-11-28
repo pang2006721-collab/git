@@ -21,7 +21,7 @@ func _ready():
     hide()
 func _eligible()->bool:
     return level.visible and not level.dead and not level.exit_in_progress and level.get_node("WallEntry").completed and level.player==level.demon and level.demon.get_node("Host").claimed and level.get_node("OceanLink").stage==0
-func _watched(ball:Node2D)->bool:
+func _watched(ball)->bool:
     return is_instance_valid(ball) and ball.name in targets and successes<2
 func _on_jump():
     if not _eligible():return

@@ -23,9 +23,9 @@ func run():
 	var manager=game.get_node("FlyingEnemies")
 	manager.reset()
 	await process_frame
-	check(manager.spawn_interval==5.0,"Default spawn interval is five seconds")
-	await settle(4.7)
-	check(manager.enemies().is_empty(),"No enemy appears before the first five seconds")
+	check(manager.spawn_interval==8.0,"Default spawn interval is eight seconds")
+	await settle(7.7)
+	check(manager.enemies().is_empty(),"No enemy appears before the first eight seconds")
 	await settle(.45)
 	check(manager.total_spawned==1 and manager.enemies().size()==1,"Exactly one enemy appears at the first interval")
 	check(game.get_node("CameraAttention")._incoming_seconds>0,"New arrival sends a directional camera hint")
@@ -127,7 +127,7 @@ func run():
 	manager.max_alive=3
 	await settle(.25)
 	check(manager.enemies().size()==3,"Encounter respects its live enemy cap")
-	manager.spawn_interval=5.0
+	manager.spawn_interval=8.0
 	manager.max_alive=6
 	manager.reset()
 	await process_frame

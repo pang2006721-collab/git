@@ -4,6 +4,7 @@ uniform sampler2D clean_poster : source_color, filter_linear, repeat_disable;
 uniform float band_top = 0.0;
 uniform float inset_pixels = 85.333333;
 uniform vec4 frame_bounds[4];
+uniform vec4 caption_bounds[4];
 
 void fragment() {
     vec4 paint = texture(poster,UV);
@@ -22,6 +23,13 @@ void fragment() {
             vec3 coverage = (source-paper)/max(vec3(.01),vec3(1.0)-paper);
             float ink = clamp(max(coverage.r,max(coverage.g,coverage.b)),0.0,1.0);
             paint = mix(paint,vec4(1.0),ink);
+        }
+    }
+    // Replace only the baked Chinese caption area with its original clean background.
+    for (int i=0;i<4;i++) {
+        vec4 b=caption_bounds[i];
+        if (p.x>=b.x && p.x<=b.z && p.y>=b.y && p.y<=b.w) {
+            paint=texture(clean_poster,vec2(UV.x,(UV.y*2048.0+1.0)/2050.0));
         }
     }
     COLOR = paint;

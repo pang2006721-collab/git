@@ -22,7 +22,7 @@ func run():
     stage.host.take_control()
     stage._on_transfer_finished(stage.host)
     stage.set_physics_process(false)
-    for name in ["Shark","Octopus","PinkSharks","SideTentacle","JellyfishBoss","BossTentacleNet","SurfaceGrab"]:
+    for name in ["Shark","Octopus","PinkSharks","SideTentacle","JellyfishBoss","BossTentacleNet"]:
         stage.get_node(name).process_mode = Node.PROCESS_MODE_DISABLED
     var layout = stage.get_node("JungleLayout")
     var squirrel = layout.get_node("Squirrel")

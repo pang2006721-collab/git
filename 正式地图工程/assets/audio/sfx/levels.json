@@ -348,5 +348,75 @@
     "peak_db": -24.69,
     "output_rms_db": -28.0,
     "output_peak_db": -8.38
+  },
+  "heaven_suction": {
+    "file": "heaven_suction.mp3",
+    "source": "ALL转场喷出.mp3",
+    "gain_db": 6.71,
+    "duration": 0.3135,
+    "active_rms_db": -28.71,
+    "peak_db": -16.92,
+    "output_rms_db": -22.0,
+    "output_peak_db": -10.2
+  },
+  "heaven_eject": {
+    "file": "heaven_eject.mp3",
+    "source": "ALL转场吸入.mp3",
+    "gain_db": 7.58,
+    "duration": 0.2351,
+    "active_rms_db": -29.58,
+    "peak_db": -18.8,
+    "output_rms_db": -22.0,
+    "output_peak_db": -11.22
+  },
+  "heaven_transition": {
+    "file": "heaven_transition.mp3",
+    "source": "TO天堂.mp3",
+    "gain_db": 15.55,
+    "duration": 5.0155,
+    "active_rms_db": -39.55,
+    "peak_db": -25.61,
+    "output_rms_db": -24.0,
+    "output_peak_db": -10.06
+  },
+  "settlement_ascend": {
+    "file": "settlement_ascend.mp3",
+    "source": "结算-末尾升天.mp3",
+    "gain_db": 16.07,
+    "duration": 4.5192,
+    "active_rms_db": -38.07,
+    "peak_db": -21.92,
+    "output_rms_db": -22.0,
+    "output_peak_db": -5.85
+  },
+  "settlement_number": {
+    "file": "settlement_number.mp3",
+    "source": "结算-数字跳动.mp3",
+    "gain_db": 7.95,
+    "duration": 0.1829,
+    "active_rms_db": -29.95,
+    "peak_db": -21.04,
+    "output_rms_db": -22.0,
+    "output_peak_db": -13.09
+  },
+  "orange_eat": {
+    "file": "orange_eat.mp3",
+    "source": "天空-吃橘子.mp3",
+    "gain_db": 9.91,
+    "duration": 0.1829,
+    "active_rms_db": -33.73,
+    "peak_db": -12.91,
+    "output_rms_db": -23.81,
+    "output_peak_db": -3.0
+  },
+  "heaven_dialogue": {
+    "file": "heaven_dialogue.mp3",
+    "source": "天堂-对话弹出.mp3",
+    "gain_db": -2.19,
+    "duration": 0.1829,
+    "active_rms_db": -19.81,
+    "peak_db": -8.28,
+    "output_rms_db": -22.0,
+    "output_peak_db": -10.47
   }
 }

@@ -1,6 +1,7 @@
 extends Node2D
 ## One sampled timeline owns the original reaction art; gameplay still owns soul movement.
 var opening: Node2D
+var _last_dialogue_time: float = -1.0
 var question: Sprite2D
 var plead: Sprite2D
 var accept: Sprite2D
@@ -30,6 +31,8 @@ func _art(name_key: String,parent: Node) -> Sprite2D:
     parent.add_child(sprite)
     return sprite
 func _pop(sprite: Sprite2D,t: float,start: float,end: float,size: float) -> void:
+    if opening.auto_play or opening.external_soul:
+        if _last_dialogue_time < start and t >= start: Sfx.play(&"heaven_dialogue")
     sprite.visible=t>=start and t<end
     if not sprite.visible:return
     var age:=t-start
@@ -67,6 +70,7 @@ func sample(t: float) -> void:
     _pop(question,t,.6,2.6,.85)
     _pop(plead,t,2.6,4.65,.8)
     _pop(accept,t,4.7,6.8,.85)
+    _last_dialogue_time=t
     var reacting: bool=t>=1.7
     original.visible=not reacting
     opening.face.visible=not reacting

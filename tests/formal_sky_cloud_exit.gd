@@ -1,5 +1,6 @@
 extends SceneTree
 var failures:Array[String]=[]
+var sound_cues: Array[StringName]=[]
 func _initialize() -> void:run.call_deferred()
 func check(ok:bool,message:String) -> void:
     if not ok:
@@ -18,6 +19,7 @@ func shot(label:String) -> void:
     RenderingServer.force_draw(false)
     root.get_texture().get_image().save_png("C:/Users/14930/Documents/Codex/2026-11-18/m/sky-cloud-"+label+".png")
 func run() -> void:
+    root.get_node("Sfx").played.connect(func(cue):sound_cues.append(cue))
     var game=load("res://scenes/levels/formal_hell_entry.tscn").instantiate()
     root.add_child(game)
     current_scene=game
@@ -63,11 +65,13 @@ func run() -> void:
     await shot("approach")
     bird.position.y=exit.height_at("sky",960)+20
     check(await until(func():return exit.state==exit.State.ENTERING,1),"Crossing original cloud edge starts entry")
+    check(sound_cues.count(&"heaven_suction")==1,"Cloud entry plays suction once")
     check(game.exit_in_progress and not bird.get_node("Input").enabled and not bird.get_node("Movement").enabled,"Cloud entrance takes control once")
     check(eagle.get_node("Hail").stones.is_empty() and not eagle.is_processing(),"Cloud entry clears hail and stops eagle")
     await create_timer(.3).timeout
     await shot("burrow")
     check(await until(func():return exit.state==exit.State.TRAVELLING),"Bird hides before camera travel")
+    check(sound_cues.count(&"heaven_transition")==1,"Camera travel plays transition once")
     check(not bird.visible,"Bird is completely inside cloud before ascent")
     var start_y:float=game.camera.global_position.y
     await create_timer(1).timeout
@@ -104,5 +108,6 @@ func run() -> void:
     await process_frame
     check(exit.state==exit.State.WAITING and bird.visible and eagle.is_processing(),"Reset clears cloud transition and restores bird/eagle lifecycle")
     check(exit._floor_collision.disabled or not exit._floor_collision.is_inside_tree(),"Heaven floor is retired after reset")
+    check(sound_cues.count(&"heaven_eject")==1,"Heaven arrival plays ejection once")
     print("FORMAL_SKY_CLOUD_EXIT_FAILURES=",failures.size())
     quit(0 if failures.is_empty() else 1)

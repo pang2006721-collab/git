@@ -23,14 +23,28 @@ static func landing_on(body: Node2D) -> Vector2:
 	for child in body.get_children():
 		if not child is CollisionPolygon2D or child.disabled:
 			continue
-		var bounds := Rect2(child.to_global(child.polygon[0]), Vector2.ZERO)
-		for point in child.polygon:
-			bounds = bounds.expand(child.to_global(point))
-		if bounds.size.x < 90 or bounds.size.y > 1500:
-			continue
-		var point := top_at(child, bounds.get_center().x)
-		if point.y < best.y:
-			best = point + Vector2(0,-3)
+		var points: PackedVector2Array = child.polygon
+		if points.is_empty(): continue
+		var transform: Transform2D = child.global_transform
+		var cached: Dictionary = child.get_meta(&"landing_surface_cache", {})
+		var point: Vector2
+		if cached.get("points") == points and cached.get("transform") == transform:
+			point = cached.point
+		elif cached.get("points") == points and cached.transform.x == transform.x and cached.transform.y == transform.y:
+			# Pure platform travel preserves the surface shape; translate its landing point.
+			point = cached.point + transform.origin - cached.transform.origin
+			cached.point = point
+			cached.transform = transform
+		else:
+			var bounds := Rect2(transform * points[0], Vector2.ZERO)
+			for vertex in points: bounds = bounds.expand(transform * vertex)
+			point = Vector2(INF, INF)
+			if bounds.size.x >= 90 and bounds.size.y <= 1500:
+				point = top_at(child, bounds.get_center().x) + Vector2(0,-3)
+			# Stored on the polygon, so freeing a level also frees its cache.
+			# Transform and geometry changes invalidate it, including moving platforms.
+			child.set_meta(&"landing_surface_cache", {"points":points,"transform":transform,"point":point})
+		if point.y < best.y: best = point
 	return best
 
 static func local_top_at(polygon: CollisionPolygon2D, level: Node2D, x: float) -> Vector2:

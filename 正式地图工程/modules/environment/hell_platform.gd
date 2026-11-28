@@ -19,20 +19,19 @@ func _ready() -> void:
 	sprite = $Art
 	collision = get_node_or_null("Collision")
 	broken = collision == null
-	if broken:
+	if broken or kind == "static":
 		set_physics_process(false)
 	sprite.visible = not broken
 
 func _physics_process(delta: float) -> void:
 	elapsed += delta
-	var standing := false
-	for body in get_tree().get_nodes_in_group("hell_players"):
-		if not body.is_on_floor():
-			continue
-		for index in range(body.get_slide_collision_count()):
-			if body.get_slide_collision(index).get_collider() == self:
-				standing = true
 	if kind == "floating":
+		var standing := false
+		for body in get_tree().get_nodes_in_group("hell_players"):
+			if not body.is_on_floor(): continue
+			for index in range(body.get_slide_collision_count()):
+				if body.get_slide_collision(index).get_collider() == self:
+					standing = true
 		position.y = lerpf(position.y, origin.y + (5.0 if standing else 0.0) + sin(elapsed * 1.7) * 2.0, 1.0 - exp(-5.0 * delta))
 		rotation = lerp_angle(rotation, sin(elapsed * 1.4) * (0.012 if standing else 0.005), 1.0 - exp(-4.0 * delta))
 	elif kind == "moving":

@@ -21,27 +21,37 @@ func run():
     game.camera.set_follow_target(game.demon)
     game.camera.zoom = Vector2.ONE * 1.35
     var preview = game.get_node("MovingPlatformPreview")
-    check(preview._routes.size() == 5, "All five authored moving tracks have previews")
+    check(preview._sections.size() == 2, "Only the two breakable approach sections widen the view")
     game.demon.global_position = Vector2(500,51700)
     preview._process(1.0/60)
     check(game.camera.zoom.is_equal_approx(Vector2.ONE*1.35), "Starting room retains normal view")
-    for name in ["Moving19", "Moving20", "Moving21", "Moving22", "Moving23"]:
-        var platform = game.get_node("Platforms/" + name)
-        var center: Vector2 = platform.get_parent().to_global(platform.origin + platform.travel*.5)
-        game.demon.global_position = center
+    for name in ["Moving19", "Moving20", "Moving23"]:
+        game.demon.global_position = game.get_node("Platforms/" + name).global_position
+        for frame in 180: preview._process(1.0/60)
+        check(game.camera.zoom.is_equal_approx(Vector2.ONE*1.35), name+" proximity alone no longer widens view")
+    var pairs = [["Static06","Moving22",["Breakable17","Breakable16"]],["Static05","Moving21",["Breakable15","Breakable14","Breakable13"]]]
+    for pair in pairs:
+        var entry = game.get_node("Platforms/"+pair[0])
+        var platform = game.get_node("Platforms/"+pair[1])
+        var entry_top: Vector2 = preload("res://modules/environment/hell_surface.gd").landing_on(entry)
+        check(preview._amount(entry_top+Vector2(0,110))>0.0,"Preview starts before reaching the route entrance")
+        game.demon.global_position = entry_top
         for frame in 240: preview._process(1.0/60)
-        check(absf(game.camera.zoom.x-1.18)<0.001, name+" settles to modest wider view")
-        var zoom_before: Vector2 = game.camera.zoom
+        check(absf(game.camera.zoom.x-1.18)<0.001, "View is already wide on the stable entrance before the first breakable")
+        for breakable in pair[2]:
+            game.demon.global_position = game.get_node("Platforms/"+breakable).global_position
+            check(preview._amount(game.demon.global_position)>0.99,"View stays wide over "+breakable)
+        game.demon.global_position = platform.get_parent().to_global(platform.origin+platform.travel*.5)
         for frame in 600:
             platform._physics_process(1.0/60)
             preview._process(1.0/60)
-        check(game.camera.zoom.distance_to(zoom_before)<0.001, name+" view stays steady throughout motion")
+        check(absf(game.camera.zoom.x-1.18)<0.001,"Waiting for a full moving-platform cycle does not pulse zoom")
         game.demon.global_position = Vector2(500,51700)
         for frame in 360:
             var previous: Vector2 = game.camera.zoom
             preview._process(1.0/60)
-            check(game.camera.zoom.distance_to(previous)<0.008, "Returning view has no abrupt zoom step")
-        check(game.camera.zoom.is_equal_approx(Vector2.ONE*1.35), "Leaving moving tracks restores original view")
+            check(game.camera.zoom.distance_to(previous)<0.008,"Returning view has no abrupt zoom step")
+        check(game.camera.zoom.is_equal_approx(Vector2.ONE*1.35),"Leaving the route restores normal view")
     game.demon.global_position = Vector2(1500,47980)
     for frame in 240: preview._process(1.0/60)
     var route = game.get_node("RouteReveal")

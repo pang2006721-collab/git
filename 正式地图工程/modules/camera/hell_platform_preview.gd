@@ -1,11 +1,15 @@
 extends Node
-## 根据固定轨道预览移动平台；不跟随平台相位反复缩放，也不改动跟随中心。
+## 在两段碎裂平台的入口提前放宽视野，持续至移动平台路线结束。
 @export_range(1.0, 1.35) var preview_zoom: float = 1.18
-@export var approach_margin := Vector2(420, 300)
-@export var fade_distance: float = 420.0
+const SURFACE = preload("res://modules/environment/hell_surface.gd")
+@export var entry_paths: Array[NodePath] = [^"../Platforms/Static06", ^"../Platforms/Static05"]
+@export var moving_paths: Array[NodePath] = [^"../Platforms/Moving22", ^"../Platforms/Moving21"]
+@export var approach_lead: float = 220.0
+@export var exit_clearance: float = 100.0
+@export var exit_fade_distance: float = 200.0
 @export var widen_response: float = 2.5
 @export var restore_response: float = 1.8
-var _routes: Array[Rect2] = []
+var _sections: Array[Vector2] = []
 var _owned := false
 var _rest_zoom := Vector2.ONE
 @onready var level: Node2D = get_parent()
@@ -13,11 +17,13 @@ var _rest_zoom := Vector2.ONE
 
 func _ready() -> void:
     process_priority = 4
-    for platform in level.get_node("Platforms").get_children():
-        if platform.get("kind") != "moving": continue
+    for index in mini(entry_paths.size(), moving_paths.size()):
+        var entry: Node2D = get_node(entry_paths[index])
+        var platform: Node2D = get_node(moving_paths[index])
+        var entry_top: Vector2 = SURFACE.landing_on(entry)
         var start: Vector2 = platform.get_parent().to_global(platform.origin)
         var end: Vector2 = platform.get_parent().to_global(platform.origin + platform.travel)
-        _routes.append(Rect2(start, Vector2.ZERO).expand(end).grow_individual(approach_margin.x, approach_margin.y, approach_margin.x, approach_margin.y))
+        _sections.append(Vector2(entry_top.y, minf(start.y, end.y) - exit_clearance))
     level.died.connect(reset)
     level.get_node("Fork").interaction_reset.connect(reset)
 
@@ -29,9 +35,12 @@ func _eligible() -> bool:
 
 func _amount(point: Vector2) -> float:
     var weight := 0.0
-    for route in _routes:
-        var nearest := point.clamp(route.position, route.end)
-        weight = maxf(weight, 1.0 - smoothstep(0.0, maxf(fade_distance, 1.0), point.distance_to(nearest)))
+    for section in _sections:
+        # 进入前开始，在起跳前的稳定平台上已展开；整个碎裂段与等待区保持。
+        # 只按固定路线高度判断，横跳与移动平台升降均不会引起反复缩放。
+        var approaching := 1.0 - smoothstep(section.x, section.x + maxf(approach_lead, 1.0), point.y)
+        var leaving := smoothstep(section.y - maxf(exit_fade_distance, 1.0), section.y, point.y)
+        weight = maxf(weight, approaching * leaving)
     return weight
 
 func _process(delta: float) -> void:

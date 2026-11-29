@@ -31,7 +31,7 @@ z_index = 14
 texture = SubResource("Bubble")
 
 [node name="Diamond" type="Sprite2D" parent="Float"]
-z_index = 16
+z_index = 13
 rotation = 0.55
 texture = SubResource("Diamond")
 

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c5f8o4chrpmk6"]
 
+[ext_resource type="Shader" path="res://shaders/hell_embedded_step_join.gdshader" id="step_join_shader"]
+
 [ext_resource type="Script" path="res://modules/camera/hell_platform_preview.gd" id="platform_preview"]
 
 [ext_resource type="Script" path="res://modules/tutorial/sky_shift_reminder.gd" id="sky_shift_hint"]
@@ -165,6 +167,9 @@ shader_parameter/fill_wall_edge = false
 resource_local_to_scene = true
 shader = ExtResource("breakable_shader")
 shader_parameter/fracture_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="step_wall_join"]
+shader = ExtResource("step_join_shader")
 
 [sub_resource type="ShaderMaterial" id="attach_right"]
 shader = ExtResource("attach_shader")
@@ -971,13 +976,12 @@ collision_layer = 8
 collision_mask = 0
 
 [node name="Art" type="Sprite2D" parent="Terrain/LeftWallStep"]
-z_index = 11
+z_index = 19
+material = SubResource("step_wall_join")
 texture = ExtResource("53_o7s3p")
 
 [node name="Collision" type="CollisionPolygon2D" parent="Terrain/LeftWallStep"]
 polygon = PackedVector2Array(-132,-64,130,-64,122,25,99,51,40,65,-80,57,-122,29)
-one_way_collision = true
-one_way_collision_margin = 8.0
 
 [node name="Rock09" type="StaticBody2D" parent="Terrain" unique_id=789115887]
 position = Vector2(690, 42065)

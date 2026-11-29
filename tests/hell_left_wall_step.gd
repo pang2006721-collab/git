@@ -35,19 +35,39 @@ func run():
   motor._physics_process(1.0/120)
  check(body.is_on_floor(),"Demon starts on the existing lower wall ledge")
  var start:Vector2=body.global_position
+ check(not step.get_node("Collision").one_way_collision,"Wall step is solid on every side")
+ reader.jump_held=true
+ reader.jump_pressed=true
+ motor._physics_process(1.0/120)
+ reader.jump_pressed=false
+ var hit_underside:=false
+ for tick in 140:
+  await physics_frame
+  motor._physics_process(1.0/120)
+  if body.is_on_ceiling():hit_underside=true
+  check(body.global_position.y>42318,"Jumping underneath cannot pass through the solid step")
+ check(hit_underside,"Jumping underneath hits the underside")
+ reader.clear()
+ body.global_position=Vector2(510,42530)
+ body.velocity=Vector2.ZERO
+ for tick in 40:
+  await physics_frame
+  motor._physics_process(1.0/120)
+ check(body.is_on_floor(),"Player can stand beside the step before jumping around its outer edge")
  reader.jump_held=true
  reader.jump_pressed=true
  motor._physics_process(1.0/120)
  reader.jump_pressed=false
  var reached_step:=false
- for tick in 160:
+ for tick in 170:
   await physics_frame
+  if body.global_position.y<42250:reader.move_axis=-1.0 if body.global_position.x>410 else 0.0
   motor._physics_process(1.0/120)
   if tick>15 and body.is_on_floor():
    for index in body.get_slide_collision_count():
     if body.get_slide_collision(index).get_collider()==step:reached_step=true
    if reached_step:break
- check(reached_step,"A normal held jump reaches and lands on the new wall step")
+ check(reached_step,"Normal jump around the outer edge still lands on the solid wall step")
  print("STEP_JUMP start=",start," landing=",body.global_position)
  reader.jump_pressed=true
  reader.move_axis=1.0

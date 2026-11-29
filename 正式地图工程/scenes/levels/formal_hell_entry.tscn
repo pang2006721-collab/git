@@ -976,19 +976,6 @@ z_index = 11
 position = Vector2(5, 66)
 texture = ExtResource("spiked_platform")
 
-[node name="Rock10" type="StaticBody2D" parent="Terrain" unique_id=1154894430]
-position = Vector2(1585, 41930)
-collision_layer = 8
-collision_mask = 0
-
-[node name="_CollisionShape2D_125" type="CollisionPolygon2D" parent="Terrain/Rock10" unique_id=1588607601]
-polygon = PackedVector2Array(-120, -38, 109, -42, 105, 56, 103.882355, 58, -108.333336, 58, -120, 49, -123, -27)
-
-[node name="ThornArt2" type="Sprite2D" parent="Terrain/Rock10" unique_id=107232393]
-z_index = 11
-position = Vector2(-7, 45)
-texture = ExtResource("spiked_platform")
-
 [node name="Rock11" type="StaticBody2D" parent="Terrain" unique_id=374816858]
 position = Vector2(575, 44180)
 collision_layer = 8
@@ -1157,10 +1144,6 @@ position = Vector2(1585, 42015)
 collision_layer = 0
 collision_mask = 6
 
-[node name="_CollisionShape2D_127" type="CollisionPolygon2D" parent="Hazards/Hazard02" unique_id=459208216]
-polygon = PackedVector2Array(-90, -17, 98, -13, 75, 27, -81, 13)
-disabled = true
-
 [node name="@CollisionPolygon2D@8" type="CollisionPolygon2D" parent="Hazards/Hazard02" unique_id=1236666709]
 polygon = PackedVector2Array(-1364, 234, -1276, 234, -1242, 252, -1271, 327, -1297, 340, -1368, 366)
 
@@ -1310,17 +1293,6 @@ collision_mask = 6
 polygon = PackedVector2Array(-65, 34, -30, 42, -44, 66)
 
 [node name="Right" type="CollisionPolygon2D" parent="Hazards/Thorn01" unique_id=409656878]
-polygon = PackedVector2Array(36, 45, 65, 36, 48, 63)
-
-[node name="Thorn02" type="Area2D" parent="Hazards" unique_id=1962374852]
-position = Vector2(1578, 41975)
-collision_layer = 0
-collision_mask = 6
-
-[node name="Left" type="CollisionPolygon2D" parent="Hazards/Thorn02" unique_id=87938865]
-polygon = PackedVector2Array(-65, 34, -30, 42, -44, 66)
-
-[node name="Right" type="CollisionPolygon2D" parent="Hazards/Thorn02" unique_id=2066973466]
 polygon = PackedVector2Array(36, 45, 65, 36, 48, 63)
 
 [node name="Thorn03" type="Area2D" parent="Hazards" unique_id=1129847871]

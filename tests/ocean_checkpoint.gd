@@ -22,12 +22,14 @@ func run() -> void:
     root.add_child(game)
     current_scene=game
     await process_frame
-    game.get_node("SegmentStart").start_segment(3)
+    game.get_node("WallEntry").reset_for_replay()
+    game.get_node("WallEntry").completed=true
     var stage=game.get_node("OceanLink/FishStage")
     stage.set_physics_process(false)
     stage.get_node("JellyfishBoss").enabled=false
     stage.get_node("JellyfishBoss").reset()
     stage.get_node("JellyfishReveal").reset()
+    stage.activate()
     var fish=stage.fish
     var point=game.get_node("OceanCheckpoint")
     fish.get_node("Movement").enabled=false
@@ -37,8 +39,13 @@ func run() -> void:
     check(not point.active and not point.get_node("Float/Bubble").visible,"Bubble remains hidden before contact")
     check(point.get_node("Float/Diamond").z_index<17,"Embedded diamond sits behind original wall")
     await shot("embedded")
-    fish.global_position=point.global_position+Vector2(-170,0)
-    check(await until(func():return point.active,1),"Approaching fish activates checkpoint")
+    check(game.to_local(point.global_position).y>38000,"Checkpoint is in the lower ocean by the entrance")
+    check(point.get_node("Attention").scale.x>=0.6,"Ocean checkpoint has a larger white attention marker")
+    stage.host.take_control()
+    stage.possession.possession_finished.emit(stage.host)
+    check(point.active,"First fish possession automatically activates checkpoint without proximity contact")
+    point.get_node("Attention")._process(0)
+    check(point.get_node("Attention").visible,"Larger white marker remains visible near the automatically saved point")
     await create_timer(.22).timeout
     check(point.get_node("Float/Bubble").visible,"Activation pops the bubble")
     await shot("pop")

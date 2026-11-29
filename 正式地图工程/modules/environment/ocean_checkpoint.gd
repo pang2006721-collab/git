@@ -1,9 +1,8 @@
 extends Node2D
-## 右墙嵌入的海底重生点；接近弹出钻石、撑开原画气泡。
+## 海底入口附近的右墙重生点；首次控制小鱼时自动保存并弹出气泡。
 signal activated
-@export var world_height: float = 32300.0
+@export var world_height: float = 38450.0
 @export var embedded_depth: float = 10.0
-@export var trigger_distance: float = 190.0
 @export var pop_distance: float = 155.0
 @export var bob_height: float = 7.0
 @export var respawn_grace_seconds: float = 1.5
@@ -27,10 +26,11 @@ func _ready() -> void:
             global_position = walls.to_global(Vector2(x,row))+Vector2(embedded_depth,0)
             break
     $Float/Bubble.hide()
+    stage.fish_control_started.connect(_on_fish_control_started)
 
-func _physics_process(_delta: float) -> void:
-    if active or not stage.active or not stage.host.claimed or level.player!=stage.fish or level.dead or level.exit_in_progress: return
-    if stage.fish.global_position.distance_to(global_position) <= trigger_distance: activate()
+func _on_fish_control_started() -> void:
+    if stage.active and stage.host.claimed and level.player==stage.fish and not level.dead:
+        activate()
 
 func activate() -> void:
     if active: return

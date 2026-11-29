@@ -1,10 +1,10 @@
 extends Node2D
 ## 主藤蔓上的静止绑钻；碰触崩开绑藤，复活落在短暂承重的小树枝上。
 signal activated
-@export var map_position: Vector2 = Vector2(1100,23213)
+@export var map_position: Vector2 = Vector2(1080,28962)
 @export var trigger_radius: float = 105.0
 @export var float_lift: float = 90.0
-@export var branch_offset: Vector2 = Vector2(-430,120)
+@export var branch_offset: Vector2 = Vector2(-200,250)
 @export var respawn_grace_seconds: float = 1.5
 var active: bool = false
 var grace_remaining: float = 0.0

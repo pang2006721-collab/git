@@ -25,7 +25,10 @@ func run() -> void:
     game.get_node("WallEntry").reset_for_replay()
     game.get_node("WallEntry").completed=true
     var point=game.get_node("JungleCheckpoint")
-    check(point.global_position.y>23190 and point.global_position.y<23230,"Binding hangs below the main vine underside")
+    var left_vine=point.layout.get_node("InteractiveVines/Vine09")
+    var right_vine=point.layout.get_node("InteractiveVines/Vine08")
+    check(point.global_position.x>left_vine.global_position.x and point.global_position.x<right_vine.global_position.x,"Checkpoint sits between the two entry possession vines")
+    check(point.global_position.y>28930 and point.global_position.y<28990,"Binding hangs below the entry main vine underside")
     var body=point.body
     point.restore_player()
     var branch=point.get_node("Branch")

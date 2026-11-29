@@ -963,6 +963,20 @@ position = Vector2(360, 47090)
 collision_layer = 8
 collision_mask = 0
 
+[node name="LeftWallStep" type="StaticBody2D" parent="Terrain"]
+position = Vector2(310, 42318)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="Terrain/LeftWallStep"]
+z_index = 11
+texture = ExtResource("53_o7s3p")
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/LeftWallStep"]
+polygon = PackedVector2Array(-132,-64,130,-64,122,25,99,51,40,65,-80,57,-122,29)
+one_way_collision = true
+one_way_collision_margin = 8.0
+
 [node name="Rock09" type="StaticBody2D" parent="Terrain" unique_id=789115887]
 position = Vector2(690, 42065)
 collision_layer = 8
@@ -1138,21 +1152,6 @@ collision_mask = 6
 [node name="_CollisionShape2D_123" type="CollisionPolygon2D" parent="Hazards/Hazard01" unique_id=1899018416]
 polygon = PackedVector2Array(-90, 4, 110, -3, 82, 40, -69, 46)
 disabled = true
-
-[node name="Hazard02" type="Area2D" parent="Hazards" unique_id=274033456]
-position = Vector2(1585, 42015)
-collision_layer = 0
-collision_mask = 6
-
-[node name="@CollisionPolygon2D@8" type="CollisionPolygon2D" parent="Hazards/Hazard02" unique_id=1236666709]
-polygon = PackedVector2Array(-1364, 234, -1276, 234, -1242, 252, -1271, 327, -1297, 340, -1368, 366)
-
-[node name="SpikeArt01" type="Sprite2D" parent="Hazards/Hazard02" unique_id=2036355104]
-z_index = 12
-position = Vector2(-1305, 300)
-rotation = 1.5707964
-scale = Vector2(1.0647482, 0.9659864)
-texture = ExtResource("layer_spike")
 
 [node name="Hazard03" type="Area2D" parent="Hazards" unique_id=1510040908]
 position = Vector2(575, 44265)

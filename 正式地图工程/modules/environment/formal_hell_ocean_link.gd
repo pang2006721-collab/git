@@ -5,6 +5,7 @@ signal eruption_finished
 enum Stage { HELL, CAPTURING, TRAVELLING, ERUPTING, OCEAN }
 @export var eruption_seconds: float = 0.7
 @export var ocean_follow_blend_seconds: float = 0.65
+@export var underwater_jump_speed: float = 220.0
 var stage: Stage = Stage.HELL
 var _eruption: Tween
 var _motor_settings: Dictionary = {}
@@ -105,7 +106,7 @@ func _finish_eruption() -> void:
     motor.move_speed = 110.0
     motor.acceleration = 360.0
     motor.braking = 600.0
-    motor.jump_speed = 160.0
+    motor.jump_speed = underwater_jump_speed
     motor.gravity = 180.0
     motor.max_fall_speed = 120.0
     motor.fast_fall_multiplier = 1.2

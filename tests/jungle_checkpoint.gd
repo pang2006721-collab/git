@@ -43,6 +43,7 @@ func run() -> void:
     await create_timer(.3).timeout
     check(not point.active and point.get_node("Float").position==rest,"Bound diamond stays completely still before touch")
     var attention=point.get_node("Attention")
+    check(attention.scale.x>=.6,"Jungle checkpoint uses the enlarged white attention marker")
     attention._process(.1)
     check(attention.visible and attention.material.shader.resource_path.ends_with("checkpoint_white_ink.gdshader"),"Nearby unactivated jungle checkpoint has the white authored cue")
     body.global_position.x-=1300
@@ -54,6 +55,7 @@ func run() -> void:
     body.global_position=point.get_node("Contact").global_position-Vector2(34,-81.5)
     check(await until(func():return point.active,1),"Touching bound diamond activates checkpoint")
     check(not attention.visible,"Activation immediately hides the cue")
+    check(not point.get_node("Float/Diamond").z_as_relative and point.get_node("Float/Diamond").z_index>point.layout.get_node("DecorativeTrunks").z_index,"Activated diamond renders above the main vine independently of parent layers")
     check(not point.get_node("Binding").visible,"Binding bursts off on contact")
     await create_timer(.2).timeout
     await shot("burst")

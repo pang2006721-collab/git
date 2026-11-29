@@ -28,6 +28,9 @@ func _physics_process(_delta: float) -> void:
 func activate() -> void:
     if active: return
     active=true
+    # 激活后钻石浮到主藤蔓前方，独立于父节点的层级。
+    $Float/Diamond.z_as_relative=false
+    $Float/Diamond.z_index=16
     _opening=true
     $Binding.hide()
     _burst_binding()

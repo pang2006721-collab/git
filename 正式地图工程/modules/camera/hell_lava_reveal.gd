@@ -5,6 +5,7 @@ extends Node
 @export var return_seconds: float = .5
 var active: bool = false
 var _elapsed: float = 0.0
+var _entry_zoom: Vector2
 var _rest_zoom: Vector2
 var _attention_enabled: bool = true
 @onready var level: Node2D=get_parent()
@@ -21,7 +22,8 @@ func _start() -> void:
     if route!=null:route.reset()
     active=true
     _elapsed=0.0
-    _rest_zoom=camera.zoom
+    _entry_zoom=camera.zoom
+    _rest_zoom=level.get_node("MovingPlatformPreview").handoff()
     _attention_enabled=attention.enabled
     attention.enabled=false
 func _process(delta: float) -> void:
@@ -33,7 +35,9 @@ func _process(delta: float) -> void:
     var weight: float=smoothstep(0,widen_seconds,_elapsed)*(1.0-smoothstep(notice_seconds-return_seconds,notice_seconds,_elapsed))
     # 拉远仍受原图宽度限制，不能露出两侧地图外。
     var wide: float=maxf(1.0,camera.get_viewport_rect().size.x/lava.world_width)
-    camera.zoom=_rest_zoom.lerp(Vector2.ONE*wide,weight)
+    var opening: float=smoothstep(0,widen_seconds,_elapsed)
+    var closing: float=smoothstep(notice_seconds-return_seconds,notice_seconds,_elapsed)
+    camera.zoom=_entry_zoom.lerp(Vector2.ONE*wide,opening).lerp(_rest_zoom,closing)
     var head: float=level.demon.global_position.y-100.0
     var lava_y: float=level.to_global(Vector2(960,lava.surface_y)).y
     var center_y: float=(head+lava_y)*.5

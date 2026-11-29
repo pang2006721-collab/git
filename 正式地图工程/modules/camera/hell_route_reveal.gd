@@ -10,6 +10,7 @@ var active: bool=false
 var target: Node2D
 var _seen: Dictionary={}
 var _elapsed: float=0.0
+var _entry_zoom: Vector2
 var _rest_zoom: Vector2
 var _attention_enabled: bool=true
 var _landing: Vector2
@@ -69,7 +70,8 @@ func _process(delta: float) -> void:
         active=true
         _seen[target.name]=true
         _elapsed=0.0
-        _rest_zoom=camera.zoom
+        _entry_zoom=camera.zoom
+        _rest_zoom=level.get_node("MovingPlatformPreview").handoff()
         _attention_enabled=attention.enabled
         attention.enabled=false
     if _returning:
@@ -82,7 +84,7 @@ func _process(delta: float) -> void:
         _process_return(_elapsed-return_at)
         return
     var weight: float=smoothstep(0,.4,_elapsed)
-    camera.zoom=_rest_zoom.lerp(Vector2.ONE*_wide_zoom(),weight)
+    camera.zoom=_entry_zoom.lerp(Vector2.ONE*_wide_zoom(),weight)
     var bounds:=Rect2(level.demon.global_position,Vector2.ZERO).expand(target.global_position).expand(_landing)
     var normal: Vector2=_normal_center()
     camera.framing_bias=(bounds.get_center()-normal)*weight

@@ -40,6 +40,7 @@ func _capture(body: CharacterBody2D) -> void:
     stage = Stage.CAPTURING
     level.exit_in_progress = true
     var zoom_before := camera.zoom
+    var normal_zoom: Vector2 = level.get_node("MovingPlatformPreview").handoff()
     level.possession.shot.cancel()
     camera.zoom = zoom_before
     var rig = level.get_node("Fork")
@@ -61,7 +62,7 @@ func _capture(body: CharacterBody2D) -> void:
     body.get_node("Visual").position = Vector2.ZERO
     body.velocity = Vector2.ZERO
     camera.clear_impulse()
-    transition.prepare(camera, camera.zoom)
+    transition.prepare(camera, normal_zoom)
 
 func _travel(body: CharacterBody2D) -> void:
     stage = Stage.TRAVELLING

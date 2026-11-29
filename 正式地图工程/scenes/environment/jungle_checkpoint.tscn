@@ -49,7 +49,7 @@ position = Vector2(0,23)
 [node name="Attention" type="Sprite2D" parent="."]
 visible = false
 z_index = 20
-position = Vector2(-85, -85)
+position = Vector2(-70, -65)
 scale = Vector2(0.6, 0.6)
 material = SubResource("WhiteInk")
 texture = ExtResource("attention_art")

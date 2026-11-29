@@ -4,6 +4,8 @@ signal orange_collected(total: int, orange_id: StringName)
 @export var goal_count: int = 100
 @export_node_path("Node2D") var first_target_path: NodePath=^"../Fork/Targets/Target01"
 @export var first_transfer_oranges: Array[StringName]=[&"FirstJumpGuide01",&"FirstJumpGuide02",&"FirstJumpGuide03"]
+@export_node_path("Node2D") var checkpoint_target_path: NodePath=^"../Fork/Targets/Target04"
+@export var checkpoint_transfer_bonus: float = 160.0
 var collected_count: int = 0
 var collected_ids: Dictionary = {}
 var _previous: Vector2 = Vector2.INF
@@ -26,7 +28,8 @@ func _center_offset() -> Vector2:
 func _on_fork_travelled(from: Vector2,to: Vector2) -> void:
     if not _can_collect():return
     var offset: Vector2=_center_offset()
-    _collect_along(from+offset,to+offset)
+    var bonus: float=checkpoint_transfer_bonus if level.get_node("Fork").lodged==get_node_or_null(checkpoint_target_path) else 0.0
+    _collect_along(from+offset,to+offset,bonus)
     _previous=to+offset
 func _physics_process(_delta: float) -> void:
     if not _can_collect():
@@ -36,14 +39,14 @@ func _physics_process(_delta: float) -> void:
     var before: Vector2=_previous if _previous.is_finite() and _previous.distance_to(center)<300 else center
     _previous=center
     _collect_along(before,center)
-func _collect_along(before: Vector2,center: Vector2) -> void:
+func _collect_along(before: Vector2,center: Vector2,attraction_bonus: float=0.0) -> void:
     var body: CharacterBody2D=level.demon
     var collision: Node2D=body.get_node_or_null("Collision")
     var body_radius: float=collision.shape.radius*absf(body.global_scale.x) if collision is CollisionShape2D and collision.shape is CapsuleShape2D else 25.0
     for orange in get_children():
         if orange.collected: continue
         var closest: Vector2=Geometry2D.get_closest_point_to_segment(orange.global_position,before,center)
-        if closest.distance_to(orange.global_position)>orange.pickup_radius+body_radius: continue
+        if closest.distance_to(orange.global_position)>orange.pickup_radius+body_radius+attraction_bonus: continue
         _collect_orange(orange)
 func _collect_orange(orange: Node2D) -> void:
     collect_for_player(orange,level.demon)

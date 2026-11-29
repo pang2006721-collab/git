@@ -70,6 +70,20 @@ func run():
     check(trail.collected_count==after_teleport,"Repeated first-ball exchange cannot grant the same three oranges twice")
     trail._physics_process(0)
     check(trail.collected_count==after_teleport,"Arrival cannot double count the path pickup")
+    var checkpoint_guides=["CheckpointJumpGuide01","CheckpointJumpGuide02","CheckpointJumpGuide03"]
+    game.demon.position=Vector2(830,44830)
+    # 普通走跳没有扩大吸附；同样的出发点先按日常拾取半径检查。
+    trail._physics_process(0)
+    for id in checkpoint_guides:
+        check(not trail.get_node(id).collected,"Checkpoint guide remains for teleport: "+id)
+    fork.lodged=game.get_node("Fork/Targets/Target04")
+    fork._exchange()
+    for id in checkpoint_guides:
+        check(trail.get_node(id).collected,"Last-ball teleport attracts the nearby guide oranges: "+id)
+    var checkpoint_count:int=trail.collected_count
+    fork._exchange()
+    check(trail.collected_count==checkpoint_count,"Repeated checkpoint teleport does not double count oranges")
+    check(not trail.get_node("UpperMiddleRow01").collected,"Wider teleport attraction leaves unrelated routes untouched")
     var other=trail.get_node("UpperMiddleRow01")
     game.dead=true
     game.player=game.demon

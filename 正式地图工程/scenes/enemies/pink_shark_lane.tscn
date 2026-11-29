@@ -23,6 +23,7 @@ sprite_frames = ExtResource("frames")
 animation = &"mouth"
 
 [node name="Collision" type="CollisionPolygon2D" parent="Lead"]
+scale = Vector2(1.08, 1.06)
 polygon = PackedVector2Array(-237,-27,-216,36,-238,84,-177,55,-164,81,-133,105,-42,127,52,128,149,106,180,76,196,27,192,-13,168,-20,158,-57,130,-89,54,-122,-2,-174,-41,-186,-79,-180,-57,-153,-56,-125,-126,-75,-174,6,-208,-20)
 
 [node name="Follower" type="Area2D" parent="."]
@@ -37,6 +38,7 @@ sprite_frames = ExtResource("frames")
 animation = &"mouth"
 
 [node name="Collision" type="CollisionPolygon2D" parent="Follower"]
+scale = Vector2(1.08, 1.06)
 polygon = PackedVector2Array(-237,-27,-216,36,-238,84,-177,55,-164,81,-133,105,-42,127,52,128,149,106,180,76,196,27,192,-13,168,-20,158,-57,130,-89,54,-122,-2,-174,-41,-186,-79,-180,-57,-153,-56,-125,-126,-75,-174,6,-208,-20)
 
 [node name="Follower2" type="Area2D" parent="."]
@@ -51,6 +53,7 @@ sprite_frames = ExtResource("frames")
 animation = &"mouth"
 
 [node name="Collision" type="CollisionPolygon2D" parent="Follower2"]
+scale = Vector2(1.08, 1.06)
 polygon = PackedVector2Array(-237,-27,-216,36,-238,84,-177,55,-164,81,-133,105,-42,127,52,128,149,106,180,76,196,27,192,-13,168,-20,158,-57,130,-89,54,-122,-2,-174,-41,-186,-79,-180,-57,-153,-56,-125,-126,-75,-174,6,-208,-20)
 
 [node name="Follower3" type="Area2D" parent="."]
@@ -65,4 +68,5 @@ sprite_frames = ExtResource("frames")
 animation = &"mouth"
 
 [node name="Collision" type="CollisionPolygon2D" parent="Follower3"]
+scale = Vector2(1.08, 1.06)
 polygon = PackedVector2Array(-237,-27,-216,36,-238,84,-177,55,-164,81,-133,105,-42,127,52,128,149,106,180,76,196,27,192,-13,168,-20,158,-57,130,-89,54,-122,-2,-174,-41,-186,-79,-180,-57,-153,-56,-125,-126,-75,-174,6,-208,-20)

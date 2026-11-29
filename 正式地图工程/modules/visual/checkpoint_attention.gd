@@ -3,7 +3,6 @@ extends Sprite2D
 @export var repeat_seconds: float = 2.8
 @export var hop_height: float = 7.0
 @export var show_distance: float = 1100.0
-@export var show_when_active: bool = false
 var _clock: float = 0.0
 var _rest_position: Vector2
 var _rest_scale: Vector2
@@ -11,11 +10,11 @@ var _rest_scale: Vector2
 func _ready() -> void:
     _rest_position = position
     _rest_scale = scale
-    if not show_when_active: checkpoint.activated.connect(hide)
+    checkpoint.activated.connect(hide)
     hide()
 func _can_show()->bool:
     var stage:Node2D=checkpoint.stage
-    return (not checkpoint.active or show_when_active) and stage.active and stage.host.claimed and stage.level.player==stage.fish and not stage.level.dead and stage.fish.global_position.distance_to(checkpoint.global_position)<show_distance
+    return not checkpoint.active and stage.active and stage.host.claimed and stage.level.player==stage.fish and not stage.level.dead and stage.fish.global_position.distance_to(checkpoint.global_position)<show_distance
 func _process(delta: float) -> void:
     visible=_can_show()
     if not visible:

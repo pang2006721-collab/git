@@ -43,4 +43,3 @@ scale = Vector2(0.6, 0.6)
 material = SubResource("WhiteInk")
 texture = ExtResource("attention_art")
 script = ExtResource("attention")
-show_when_active = true

@@ -1,6 +1,5 @@
 extends Node2D
 ## 仅装配旧鱼角色、附身和游泳程序；原海图与地形仍由正式场景提供。
-signal fish_control_started
 @export var shark_surface_safe_depth: float = 1200.0
 var active: bool = false
 var _spawn: Vector2
@@ -85,7 +84,6 @@ func _on_transfer_finished(chosen_host: PossessableHost) -> void:
     level.player = chosen_host.body
     fish.get_node("Teleport").enabled = true
     for lane in $PinkSharks.get_children(): lane.running = true
-    fish_control_started.emit()
 
 func _on_player_died() -> void:
     fish.get_node("Stun").reset(false)

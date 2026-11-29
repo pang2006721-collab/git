@@ -1,9 +1,10 @@
 extends Node
-## 平时自动积攒火焰，身体逐渐变红；Shift 释放并消耗积累。
+## 平时自动积攒火焰，短按住 Shift 点燃后一轮自动燃烧，松手不打断。
 @export var normal_speed_multiplier: float = .82
 @export var normal_flap_multiplier: float = .87
 @export var normal_acceleration_multiplier: float = .85
 @export var burn_seconds: float = 1.2
+@export var hold_to_ignite_seconds: float = .2
 @export var charge_seconds: float = 6.0
 @export_range(0.01,1.0) var minimum_charge: float = 1.0
 var amount: float = 0.0
@@ -11,7 +12,8 @@ var heat: float = 0.0
 var burning: bool = false
 @export var burn_heat_per_second: float = .05
 var _burn_elapsed: float = 0.0
-var _was_held: bool = false
+var _hold_elapsed: float = 0.0
+var _activation_consumed: bool = false
 var _clock: float = 0.0
 var _base: Dictionary = {}
 var _material: ShaderMaterial
@@ -51,20 +53,30 @@ func _physics_process(delta: float) -> void:
     motor.flap_speed=_base.flap_speed*normal_flap_multiplier
     motor.held_flap_interval=_base.held_flap_interval
 func tick(delta: float,held: bool) -> void:
-    if not held: burning=false
-    elif not _was_held and heat>=minimum_charge:
-        burning=true
-        _burn_elapsed=0.0
+    var burn_delta: float=delta
+    if not held:
+        _hold_elapsed=0.0
+        _activation_consumed=false
+    elif burning:
+        # 本轮燃烧中再次按住，不排队启动下一轮。
+        _activation_consumed=true
+    elif not _activation_consumed:
+        _hold_elapsed+=delta
+        if _hold_elapsed>=hold_to_ignite_seconds:
+            _activation_consumed=true
+            if heat>=minimum_charge:
+                burning=true
+                _burn_elapsed=0.0
+                burn_delta=clampf(_hold_elapsed-hold_to_ignite_seconds,0.0,delta)
     if burning:
-        _burn_elapsed+=delta
-        heat=maxf(0.0,heat-delta*burn_heat_per_second)
+        _burn_elapsed+=burn_delta
+        heat=maxf(0.0,heat-burn_delta*burn_heat_per_second)
         if heat<=0.0 or _burn_elapsed>=burn_seconds: burning=false
     else:
         var previous: float=heat
         heat=minf(1.0,heat+delta/maxf(charge_seconds,.01))
         if previous<1.0 and heat>=1.0:
             body.get_node("Visual").play_selection_pulse()
-    _was_held=held
     amount=1.0 if burning else 0.0
 func absorb_heat(cost: float) -> bool:
     if not is_burning() or heat<cost: return false
@@ -85,7 +97,8 @@ func reset() -> void:
     amount=0.0
     heat=0.0
     burning=false
-    _was_held=false
+    _hold_elapsed=0.0
+    _activation_consumed=false
     _burn_elapsed=0.0
     sprite.self_modulate.a=1.0
     if is_instance_valid(_fire): _fire.hide()

@@ -14,7 +14,7 @@ func run():
         key.location=location
         key.pressed=true
         Input.parse_input_event(key)
-        await create_timer(.15).timeout
+        await create_timer(.3).timeout
         if not fire.burning or not fire._fire.is_visible_in_tree():
             push_error("Shift input failed for location "+str(location))
             quit(1)
@@ -23,6 +23,11 @@ func run():
         key=key.duplicate()
         key.pressed=false
         Input.parse_input_event(key)
+        await create_timer(.12).timeout
+        if not fire.burning:
+            push_error("Releasing Shift cancelled the automatic flame")
+            quit(1)
+            return
         fire.reset()
     print("BIRD_FIRE_INPUT_FAILURES=0")
     bird.queue_free()

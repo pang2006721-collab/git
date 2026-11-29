@@ -50,8 +50,8 @@ func _on_melted():
 func _wants_prompt()->bool:
     if successes>=2:return false
     if fire.is_burning():
-        if _is_holding():_remaining=maxf(_remaining,.15)
-        return _remaining>0.0
+        _remaining=0.0
+        return false
     return fire.heat>=fire.minimum_charge and (_remaining>0.0 or _danger_near())
 func _process(delta:float):
     _remaining=maxf(0.0,_remaining-delta)

@@ -3,6 +3,7 @@ signal bee_spawned(bee: CharacterBody2D)
 signal stinger_fired
 ## 蜂巢脱落信号只生成一只蜜蜂；蜜蜂留在世界坐标，不跟随落下的蜂巢。
 @export var enabled: bool=true
+@export var offscreen_despawn_seconds: float=3.0
 const STINGER = preload("res://modules/enemies/jungle_bee_stinger.gd")
 const BEE = preload("res://modules/enemies/jungle_bee.gd")
 @onready var stage: Node = get_node("../..")
@@ -79,6 +80,12 @@ func _view_rect() -> Rect2:
     var camera: Camera2D = stage.level.camera
     var size: Vector2 = camera.get_viewport_rect().size/camera.zoom
     return Rect2(camera.global_position+camera.offset-size*.5,size)
+func is_visible_in_view(point: Vector2,art_radius: float=90.0) -> bool:
+    return _view_rect().grow(art_radius).has_point(point)
+func approach_position(from: Vector2) -> Vector2:
+    var side: float=-1.0 if from.x<target_position().x else 1.0
+    var view: Rect2=_view_rect().grow(-120)
+    return (predicted_target(.2)+Vector2(side*240,-140)).clamp(view.position,view.end)
 func is_on_screen(point: Vector2) -> bool:
     return _view_rect().grow(-60).has_point(point)
 func enemies() -> Array:

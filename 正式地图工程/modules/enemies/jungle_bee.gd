@@ -19,7 +19,8 @@ var encounter: Node
 var mode: Mode = Mode.EMERGING
 var elapsed: float = 0
 var lifetime: float = 0
-var cooldown: float = 1.5
+var cooldown: float = .65
+var _offscreen_elapsed: float = 0.0
 var flight: Node
 var visual: Sprite2D
 var _aim := Vector2.ZERO
@@ -44,6 +45,8 @@ func _ready() -> void:
     flight=Node.new()
     flight.set_script(FLIGHT)
     add_child(flight)
+    flight.entry_speed=850
+    flight.entry_acceleration=1800
     flight.max_speed=440
     flight.acceleration=900
     flight.orbit_radius=Vector2(240,85)
@@ -62,9 +65,13 @@ func _physics_process(delta: float) -> void:
     var target: Vector2 = encounter.target_position()
     var last_target: Vector2 = target if not _previous_target.is_finite() or _previous_target.distance_to(target)>500 else _previous_target
     _previous_target=target
-    if global_position.distance_to(target)>1900:
-        queue_free()
-        return
+    if encounter.is_visible_in_view(global_position):
+        _offscreen_elapsed=0.0
+    else:
+        _offscreen_elapsed+=delta
+        if _offscreen_elapsed>=encounter.offscreen_despawn_seconds:
+            queue_free()
+            return
     if mode==Mode.DEFLECTED:
         _tick_deflection(delta)
         return
@@ -86,7 +93,11 @@ func _physics_process(delta: float) -> void:
         move_and_slide()
         if elapsed>=.45: _set_mode(Mode.FLYING)
     elif mode==Mode.FLYING:
-        flight.tick(self,target,encounter.flight_bounds(),delta,encounter.enemies())
+        # 落后于玩家或离屏时先追到画面内的出手位置，避免慢速绕飞一直追不上。
+        if not encounter.is_on_screen(global_position) or global_position.distance_to(target)>650:
+            flight.enter_tick(self,encounter.approach_position(global_position),delta)
+        else:
+            flight.tick(self,target,encounter.flight_bounds(),delta,encounter.enemies())
         cooldown-=delta
         if cooldown<=0 and global_position.distance_to(target)<650 and encounter.is_on_screen(global_position):
             _aim=target

@@ -2,6 +2,8 @@ extends "res://modules/ui/following_shift_prompt.gd"
 var needed:Dictionary={"tentacle":false,"shark":false}
 var learned:Dictionary={"tentacle":false,"shark":false}
 var successes:Dictionary={"tentacle":0,"shark":0}
+const HESITATION=preload("res://modules/tutorial/ocean_tentacle_hesitation.gd")
+var _hesitation=HESITATION.new()
 var _attempt:int=0
 @onready var level:Node2D=get_parent()
 @onready var stage:Node2D=level.get_node("OceanLink/FishStage")
@@ -14,6 +16,12 @@ func _ready():
     stun.stunned.connect(_on_stunned)
     level.died.connect(_on_death)
     blink.teleported.connect(_on_blink)
+func _process(delta:float):
+    if not _eligible() or learned.tentacle or needed.tentacle or blink._busy:
+        _hesitation.reset()
+    elif _hesitation.update(fish,stage.get_node("BossTentacleNet").rows,delta):
+        needed.tentacle=true
+    super._process(delta)
 func _head_sprite()->Sprite2D:return fish.get_node("Visual/Sprite")
 func _eligible()->bool:
     return level.visible and not level.dead and not level.exit_in_progress and stage.active and stage.host.claimed and level.player==fish and stage.get_node("ShoreExit").state==stage.get_node("ShoreExit").State.SWIMMING and blink.enabled and stun.stun_remaining<=0.0 and stun.dizzy_remaining<=0.0
@@ -46,6 +54,7 @@ func _wants_prompt()->bool:
     if blink.cooldown_remaining>0.0 or blink._busy:return false
     return (needed.tentacle and not learned.tentacle and _tentacle_threat()) or (needed.shark and not learned.shark and _shark_threat())
 func _on_blink(_from:Vector2,_to:Vector2):
+    _hesitation.reset()
     if not _eligible():return
     var tentacle:bool=_tentacle_threat()
     var shark:bool=_shark_threat()

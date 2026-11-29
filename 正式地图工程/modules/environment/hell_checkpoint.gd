@@ -2,7 +2,9 @@ extends Node2D
 ## 接触激活的固定重生点；美术直接使用原画裁切，状态只保留在本局。
 signal activated
 const SURFACE = preload("res://modules/environment/hell_surface.gd")
-@export_node_path("AnimatableBody2D") var platform_path: NodePath = ^"../Platforms/Static04"
+@export_node_path("PhysicsBody2D") var platform_path: NodePath = ^"../Platforms/Static04"
+@export_node_path("CollisionPolygon2D") var surface_polygon_path: NodePath = ^"Collision"
+@export var horizontal_offset: float = 0.0
 @export var lift_height: float = 76.0
 @export var lift_seconds: float = 0.45
 @export var bob_height: float = 8.0
@@ -19,7 +21,7 @@ var _origin: Vector2
 func _ready() -> void:
     var platform := get_node(platform_path) as Node2D
     # 使用选中平台的主表面；同一节点的上方另有平台，不能取最高碰撞。
-    global_position = SURFACE.top_at(platform.get_node("Collision"),platform.global_position.x)+Vector2(0,3)
+    global_position = SURFACE.top_at(platform.get_node(surface_polygon_path),platform.global_position.x+horizontal_offset)+Vector2(0,3)
     _origin = diamond.position
     $Touch.body_entered.connect(_on_touch)
     $Rays.hide()

@@ -1516,7 +1516,11 @@ script = ExtResource("segment_start")
 [node name="FlyingEnemies" parent="." unique_id=382193664 instance=ExtResource("flying_enemies")]
 
 [node name="Checkpoint" parent="." instance=ExtResource("hell_checkpoint")]
-position = Vector2(1190, 44675.5)
+z_index = 8
+position = Vector2(1470, 48088)
+platform_path = NodePath("../Terrain/Rock05")
+surface_polygon_path = NodePath("_CollisionShape2D_113")
+horizontal_offset = -100.0
 
 [node name="CheckpointStep" type="AnimatableBody2D" parent="Platforms"]
 z_index = 11

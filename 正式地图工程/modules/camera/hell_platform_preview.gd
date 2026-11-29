@@ -4,6 +4,7 @@ extends Node
 const SURFACE = preload("res://modules/environment/hell_surface.gd")
 @export var entry_paths: Array[NodePath] = [^"../Platforms/Static06", ^"../Platforms/Static05"]
 @export var moving_paths: Array[NodePath] = [^"../Platforms/Moving22", ^"../Platforms/Moving21"]
+@export_range(0.0, 40.0) var upward_peek_pixels: float = 24.0
 @export var approach_lead: float = 220.0
 @export var exit_clearance: float = 100.0
 @export var exit_fade_distance: float = 200.0
@@ -42,6 +43,10 @@ func _amount(point: Vector2) -> float:
         var leaving := smoothstep(section.y - maxf(exit_fade_distance, 1.0), section.y, point.y)
         weight = maxf(weight, approaching * leaving)
     return weight
+
+func upward_bias() -> float:
+    if _busy() or not _eligible(): return 0.0
+    return -upward_peek_pixels * _amount(level.demon.global_position) / camera.zoom.y
 
 func _process(delta: float) -> void:
     if _busy(): return

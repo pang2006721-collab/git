@@ -55,6 +55,10 @@ func _process(delta: float) -> void:
 			var pixels := (center - base) * camera.zoom
 			pixels = pixels.clamp(-maximum_peek_pixels, maximum_peek_pixels)
 			desired = pixels / camera.zoom
+	if enabled and not level.dead and camera.target == demon:
+		var preview: Node = level.get_node("MovingPlatformPreview")
+		# 碎裂平台段只叠加少量上方视野，合计仍守住原来的构图上限。
+		desired.y = clampf(desired.y + preview.upward_bias(), -maximum_peek_pixels.y / camera.zoom.y, maximum_peek_pixels.y / camera.zoom.y)
 	camera.framing_bias = camera.framing_bias.lerp(desired, 1.0 - exp(-bias_response * delta))
 
 func _platform_point(platform: Node2D) -> Vector2:

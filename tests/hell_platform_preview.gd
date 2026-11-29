@@ -38,6 +38,18 @@ func run():
         game.demon.global_position = entry_top
         for frame in 240: preview._process(1.0/60)
         check(absf(game.camera.zoom.x-1.18)<0.001, "View is already wide on the stable entrance before the first breakable")
+        var attention = game.get_node("CameraAttention")
+        preview.upward_peek_pixels=0.0
+        game.camera.framing_bias=Vector2.ZERO
+        for frame in 180: attention._process(1.0/60)
+        var baseline: Vector2=game.camera.framing_bias
+        preview.upward_peek_pixels=24.0
+        for frame in 180: attention._process(1.0/60)
+        var preview_bias: Vector2=game.camera.framing_bias
+        check(preview_bias.y<baseline.y,"Each breakable approach gains a small upward look")
+        check((baseline.y-preview_bias.y)*game.camera.zoom.y<=24.01,"Additional upward look stays within 24 logical screen pixels")
+        check(absf(preview_bias.y*game.camera.zoom.y)<=attention.maximum_peek_pixels.y+.01,"Combined framing stays within the existing overall limit")
+        check(absf(preview_bias.x-baseline.x)<.01,"Extra preview does not shift framing sideways")
         for breakable in pair[2]:
             game.demon.global_position = game.get_node("Platforms/"+breakable).global_position
             check(preview._amount(game.demon.global_position)>0.99,"View stays wide over "+breakable)

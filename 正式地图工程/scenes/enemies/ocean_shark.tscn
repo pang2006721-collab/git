@@ -10,7 +10,8 @@ shader = ExtResource("aura")
 shader_parameter/outline_pixels = 4.0
 
 [node name="Shark" type="Node2D"]
-z_index = 16
+z_index = 30
+z_as_relative = false
 script = ExtResource("shark")
 
 [node name="Visual" type="Node2D" parent="."]

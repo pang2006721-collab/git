@@ -11,6 +11,7 @@ const SWING_ASSIST = preload("res://modules/movement/vine_swing_assist.gd")
 @export var launch_lift_ratio: float = 0.0
 @export var automatic_swing_strength: float = 1.0
 @export var max_launch_speed: float = 2600.0
+@export var release_jump_guard_seconds: float = 0.0
 @export var automatic_swing: bool = false
 @export_range(30,85) var automatic_swing_angle: float = 62.0
 @export var prefer_unvisited_vines: bool = false
@@ -143,6 +144,7 @@ func detach(jump: bool) -> void:
 	if max_launch_height>0:
 		launch.y=maxf(launch.y,-sqrt(2*_motor.gravity*max_launch_height))
 	_motor.launch_with_momentum(launch)
+	_motor.protect_air_jump(release_jump_guard_seconds)
 	jump_origin=_body.global_position
 	_cooldown=0.3
 	released.emit(_body.velocity)

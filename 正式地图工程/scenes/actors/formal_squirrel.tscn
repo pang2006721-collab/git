@@ -60,6 +60,7 @@ script = ExtResource("motor")
 enabled = false
 momentum_flight_speed = 0.8
 extra_air_jumps = 1
+air_jump_minimum_boost = 220.0
 [node name="Host" type="Node" parent="."]
 script = ExtResource("host")
 focus_offset = Vector2(0,-75)
@@ -70,6 +71,7 @@ grip_body_offset = Vector2(60,90)
 allow_mantle = false
 grab_action = &"possess"
 release_on_grab_release = true
+release_jump_guard_seconds = 0.12
 automatic_swing = true
 launch_multiplier = 1.75
 max_launch_height = 450.0

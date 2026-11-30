@@ -72,6 +72,11 @@ func apply(direction: Vector2 = Vector2.RIGHT) -> bool:
 	body.velocity = away * knockback_speed
 	stage.level.camera.add_trauma(hit_shake)
 	_sample_shake(0)
+	# 导出场景可能使用图集区域；眼睛位置始终以小鱼局部像素计算。
+	var texture_origin := Vector2.ZERO
+	if art.texture is AtlasTexture:
+		texture_origin = (art.texture as AtlasTexture).region.position
+	_dizzy_material.set_shader_parameter("texture_origin", texture_origin)
 	art.material = _dizzy_material
 	visual.play_selection_pulse()
 	stunned.emit()

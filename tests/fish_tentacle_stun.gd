@@ -57,6 +57,18 @@ func run():
     for tick in 130: stun._physics_process(.01)
     check(not stun.is_protected() and fish.get_node("Visual/Sprite").material==null,"Protection and spiral eye expire cleanly")
     check(stun.apply(Vector2.LEFT),"A later separate attack can stun again")
+    stun.reset()
+    var sprite: Sprite2D=fish.get_node("Visual/Sprite")
+    var single: Texture2D=sprite.texture
+    var actor=load("res://scenes/actors/fish.tscn").instantiate()
+    sprite.texture=actor.get_node("Visual/Sprite").texture
+    actor.free()
+    check(stun.apply(Vector2.RIGHT),"Atlas fish can enter stun")
+    check(sprite.material.get_shader_parameter("texture_origin")==Vector2(1232,2791),"Spiral eye uses atlas region origin in exported artwork")
+    stun.reset()
+    sprite.texture=single
+    check(stun.apply(Vector2.LEFT),"Single texture fish can stun again")
+    check(sprite.material.get_shader_parameter("texture_origin")==Vector2.ZERO,"Single texture clears prior atlas origin")
     stage.reset()
     check(not stun.is_protected() and not fish.get_node("Host").claimed,"Replay clears all stun state")
     print("FISH_TENTACLE_STUN_FAILURES=",failures.size())

@@ -1,8 +1,8 @@
 extends Node2D
-## 六秒未突破本次海底游玩的最高位置后，双向粉鲨巡游。
+## 四秒未突破本次海底游玩的最高位置后，双向粉鲨巡游。
 const LANE = preload("res://scenes/enemies/pink_shark_lane.tscn")
 const WARNING = preload("res://assets/art/ocean/jellyfish/warning.png")
-@export var dwell_seconds: float = 6.0
+@export var dwell_seconds: float = 4.0
 @export var warning_seconds: float = 1.0
 @export var lower_row_offset: float = 240.0
 @export var row_delay: float = .45

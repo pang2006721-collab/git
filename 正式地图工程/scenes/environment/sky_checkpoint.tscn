@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://modules/environment/sky_checkpoint.gd" id="logic"]
+[ext_resource type="Script" path="res://modules/visual/sky_checkpoint_visual.gd" id="visual"]
+[ext_resource type="Texture2D" path="res://assets/art/sky/checkpoint/diamond_source.png" id="diamond"]
+[ext_resource type="Texture2D" path="res://assets/art/sky/checkpoint/parachute.png" id="parachute"]
+[ext_resource type="Texture2D" path="res://assets/art/sky/checkpoint/wings_up.png" id="up"]
+[ext_resource type="Texture2D" path="res://assets/art/sky/checkpoint/wings_down.png" id="down"]
+
+[sub_resource type="AtlasTexture" id="Diamond"]
+atlas = ExtResource("diamond")
+region = Rect2(1199,1055,84,64)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="Wings"]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("up")},{"duration":1.0,"texture":ExtResource("down")}],"loop":true,"name":&"flap","speed":7.0}]
+
+[node name="SkyCheckpoint" type="Node2D"]
+z_index = 14
+z_as_relative = false
+script = ExtResource("logic")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+
+[node name="Rig" type="Node2D" parent="Visual"]
+
+[node name="Wings" type="AnimatedSprite2D" parent="Visual/Rig"]
+visible = false
+sprite_frames = SubResource("Wings")
+animation = &"flap"
+
+[node name="Diamond" type="Sprite2D" parent="Visual/Rig"]
+z_index = 1
+texture = SubResource("Diamond")
+
+[node name="Parachute" type="Sprite2D" parent="Visual/Rig"]
+z_index = 2
+position = Vector2(-3.5,-70)
+texture = ExtResource("parachute")

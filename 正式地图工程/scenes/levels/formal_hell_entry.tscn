@@ -2,6 +2,8 @@
 
 [ext_resource type="Shader" path="res://shaders/hell_embedded_step_join.gdshader" id="step_join_shader"]
 
+[ext_resource type="PackedScene" path="res://scenes/environment/sky_checkpoint.tscn" id="sky_checkpoint"]
+
 [ext_resource type="Script" path="res://modules/camera/hell_platform_preview.gd" id="platform_preview"]
 
 [ext_resource type="Script" path="res://modules/tutorial/sky_shift_reminder.gd" id="sky_shift_hint"]
@@ -1599,3 +1601,5 @@ script = ExtResource("sky_shift_hint")
 
 [node name="MovingPlatformPreview" type="Node" parent="."]
 script = ExtResource("platform_preview")
+
+[node name="SkyCheckpoint" parent="." instance=ExtResource("sky_checkpoint")]

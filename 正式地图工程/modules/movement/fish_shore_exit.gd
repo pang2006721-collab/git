@@ -31,6 +31,7 @@ var _up_was_held: bool = false
 var _death_tween: Tween
 var _hop_buffer: float = 0.0
 
+
 func _ready() -> void:
 	process_physics_priority = -12
 	_fish = get_node(fish_path)
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_host = _fish.get_node("Host")
 	_normal_texture = _sprite.texture
 	_normal_sprite_position = _sprite.position
+
 
 func _physics_process(delta: float) -> void:
 	if not _host.claimed or state == State.DEAD:
@@ -57,17 +59,24 @@ func _physics_process(delta: float) -> void:
 			return
 	var just_up := _reader.up_held and not _up_was_held
 	_up_was_held = _reader.up_held
-	_hop_buffer = hop_buffer_seconds if just_up else maxf(0,_hop_buffer-delta)
+	_hop_buffer = hop_buffer_seconds if just_up else maxf(0, _hop_buffer - delta)
 	if state == State.AIRBORNE:
 		_fish.velocity.x += _reader.move_axis * air_control * delta
-		_fish.velocity.x = clampf(_fish.velocity.x, -_motor.max_horizontal_speed, _motor.max_horizontal_speed)
+		_fish.velocity.x = clampf(
+			_fish.velocity.x, -_motor.max_horizontal_speed, _motor.max_horizontal_speed
+		)
 		_fish.velocity.y += air_gravity * delta
 		_fish.move_and_slide()
-		_visual.rotation = lerpf(_visual.rotation, clampf(_fish.velocity.y / 2500.0, -0.25, 0.25), 1.0 - exp(-10.0 * delta))
+		_visual.rotation = lerpf(
+			_visual.rotation,
+			clampf(_fish.velocity.y / 2500.0, -0.25, 0.25),
+			1.0 - exp(-10.0 * delta)
+		)
 		if _fish.is_on_floor():
 			state = State.STRANDED
 			elapsed = 0.0
-			if stranded_texture != null: _sprite.texture = stranded_texture
+			if stranded_texture != null:
+				_sprite.texture = stranded_texture
 			_sprite.position = Vector2(0, -11.5)
 			_visual.rotation = 0.0
 			landed_on_shore.emit()
@@ -81,7 +90,7 @@ func _physics_process(delta: float) -> void:
 		elapsed += delta
 		_fish.velocity.x = move_toward(_fish.velocity.x, _reader.move_axis * 55, 500 * delta)
 		_fish.velocity.y += air_gravity * delta
-		if _hop_buffer>0 and _fish.is_on_floor():
+		if _hop_buffer > 0 and _fish.is_on_floor():
 			_fish.velocity.y = -stranded_hop_speed
 			_hop_buffer = 0.0
 		_fish.move_and_slide()
@@ -92,6 +101,7 @@ func _physics_process(delta: float) -> void:
 			release_soul()
 	if absf(_reader.move_axis) > 0.05:
 		_sprite.flip_h = _reader.move_axis > 0.0
+
 
 func reset() -> void:
 	if _death_tween != null:
@@ -109,11 +119,13 @@ func reset() -> void:
 	_visual.reset()
 	_visual.set_process(true)
 
+
 func release_soul() -> void:
 	if state == State.DEAD:
 		return
 	state = State.DEAD
-	if dead_texture != null: _sprite.texture = dead_texture
+	if dead_texture != null:
+		_sprite.texture = dead_texture
 	_visual.scale = Vector2.ONE
 	_visual.rotation = 0.0
 	_fish.velocity = Vector2.ZERO

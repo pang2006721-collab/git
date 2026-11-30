@@ -5,6 +5,7 @@ class TestLevel extends Node2D:
     func die(): hits+=1
 class TestEncounter extends Node2D:
     var level: Node2D
+    var departing: bool = false
 var failures: Array[String] = []
 func _initialize(): run.call_deferred()
 func check(ok: bool,message: String):

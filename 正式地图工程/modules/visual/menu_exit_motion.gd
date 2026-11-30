@@ -5,6 +5,7 @@ extends Node
 @export var settings_path: NodePath = ^"../Settings"
 var _tween: Tween
 
+
 func play() -> void:
 	var logo: Node2D = get_node(logo_path)
 	var start_button: Control = get_node(start_path)

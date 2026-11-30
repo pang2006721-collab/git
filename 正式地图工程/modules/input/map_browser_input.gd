@@ -5,6 +5,7 @@ signal edge_requested(to_top: bool)
 @export var wheel_step: float = 650.0
 @export var keyboard_speed: float = 1800.0
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		var direction := 0.0
@@ -22,7 +23,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.physical_keycode == KEY_END:
 			edge_requested.emit(false)
 
+
 func _process(delta: float) -> void:
-	var direction := float(Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_UP))
+	var direction := (
+		float(Input.is_physical_key_pressed(KEY_DOWN))
+		- float(Input.is_physical_key_pressed(KEY_UP))
+	)
 	if direction != 0.0:
 		scroll_requested.emit(direction * keyboard_speed * delta)

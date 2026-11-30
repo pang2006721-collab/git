@@ -38,7 +38,11 @@ func begin(source: Node2D, host: PossessableHost) -> void:
 	_old_unscaled = _camera.use_unscaled_time
 	_zoom_velocity = Vector2.ZERO
 	_recovery_time = 0.0
-	_start_offset = _old_target.global_position - source.global_position if is_instance_valid(_old_target) else Vector2.ZERO
+	_start_offset = (
+		_old_target.global_position - source.global_position
+		if is_instance_valid(_old_target)
+		else Vector2.ZERO
+	)
 	_focus.global_position = source.global_position + _start_offset
 	_camera.use_unscaled_time = true
 	_camera.clear_impulse()
@@ -50,7 +54,9 @@ func sample(progress: float, soul_position: Vector2, visual_anchor: Vector2 = Ve
 		return
 	var blend := smoothstep(0.0, 1.0, progress)
 	# Keep the normal camera offset/deadzone. End at the host's feet for a seamless swap.
-	_focus.global_position = soul_position + _start_offset * (1.0 - blend) - (_host.focus_offset + visual_anchor) * blend
+	_focus.global_position = (
+		soul_position + _start_offset * (1.0 - blend) - (_host.focus_offset + visual_anchor) * blend
+	)
 
 
 func _process(delta: float) -> void:
@@ -62,12 +68,21 @@ func _process(delta: float) -> void:
 	while remaining > 0.0:
 		var step := minf(remaining, 1.0 / 120.0)
 		# Critical damping keeps velocity continuous when the zoom goal changes at handoff.
-		_zoom_velocity += ((target_zoom - _camera.zoom) * zoom_response * zoom_response - _zoom_velocity * 2.0 * zoom_response) * step
+		_zoom_velocity += (
+			(
+				(target_zoom - _camera.zoom) * zoom_response * zoom_response
+				- _zoom_velocity * 2.0 * zoom_response
+			)
+			* step
+		)
 		_camera.zoom += _zoom_velocity * step
 		remaining -= step
 	if recovering:
 		_recovery_time += real_delta
-		if (_camera.zoom.distance_to(_old_zoom) < 0.0003 and _zoom_velocity.length() < 0.003) or _recovery_time >= 2.0:
+		if (
+			(_camera.zoom.distance_to(_old_zoom) < 0.0003 and _zoom_velocity.length() < 0.003)
+			or _recovery_time >= 2.0
+		):
 			_restore()
 
 

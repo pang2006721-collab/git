@@ -66,9 +66,9 @@ func run():
     fire.heat=1.0
     await create_timer(.2).timeout
     Input.action_press(&"bird_boost")
-    fire.tick(.01,true)
+    fire.tick(.21,true)
     await create_timer(.2).timeout
-    assert(fire.is_burning() and hint.visible and hint.art.scale.y<.7,"Actual held Shift stays depressed while burning")
+    assert(fire.is_burning() and not hint._wants_prompt(),"Ignition dismisses the hold instruction because the flame is now automatic")
     Input.action_release(&"bird_boost")
     fire.tick(.01,false)
     hail.stone_melted.emit()

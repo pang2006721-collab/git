@@ -14,6 +14,7 @@ var _art_transform: Transform2D
 var _debris_elapsed: float = 0.0
 var _respawn_tween: Tween
 
+
 func _ready() -> void:
 	super._ready()
 	pieces.assign([$Piece1, $Piece2])
@@ -24,6 +25,7 @@ func _ready() -> void:
 		piece.hide()
 	# 材质状态独立，踩踏一块平台不会使其他平台同时开裂。
 	sprite.material = sprite.material.duplicate()
+
 
 func _physics_process(delta: float) -> void:
 	if broken:
@@ -42,12 +44,17 @@ func _physics_process(delta: float) -> void:
 		return
 	progress = minf(progress + delta, break_seconds)
 	var amount := progress / break_seconds
-	(sprite.material as ShaderMaterial).set_shader_parameter("fracture_amount", smoothstep(0.3, 1.0, amount))
+	(sprite.material as ShaderMaterial).set_shader_parameter(
+		"fracture_amount", smoothstep(0.3, 1.0, amount)
+	)
 	# 只让图案轻微松动，承重碰撞保持在编辑器保存的位置。
-	sprite.position = _art_transform.origin + Vector2(sin(progress * 71.0), cos(progress * 43.0) * 0.5) * amount
+	sprite.position = (
+		_art_transform.origin + Vector2(sin(progress * 71.0), cos(progress * 43.0) * 0.5) * amount
+	)
 	sprite.rotation = sin(progress * 57.0) * amount * 0.006
 	if progress >= break_seconds:
 		_release_pieces()
+
 
 func _release_pieces() -> void:
 	broken = true
@@ -63,6 +70,7 @@ func _release_pieces() -> void:
 		var side := -1.0 if index == 0 else 1.0
 		_velocities[index] = Vector2(side * separation_speed, -35.0 if index == 0 else -10.0)
 
+
 func _update_debris(delta: float) -> void:
 	_debris_elapsed += delta
 	for index in range(pieces.size()):
@@ -70,21 +78,33 @@ func _update_debris(delta: float) -> void:
 		_velocities[index].y += debris_gravity * delta
 		piece.position += _velocities[index] * delta
 		piece.rotation += (-1.0 if index == 0 else 1.0) * spin_speed * delta
-		piece.modulate.a = 1.0 - smoothstep(maxf(0.0, debris_seconds - 0.35), debris_seconds, _debris_elapsed)
+		piece.modulate.a = (
+			1.0 - smoothstep(maxf(0.0, debris_seconds - 0.35), debris_seconds, _debris_elapsed)
+		)
 		if _debris_elapsed >= debris_seconds:
 			piece.hide()
 	if _debris_elapsed >= respawn_seconds:
-		if not RESPAWN_EJECTION.clear_overlaps(self,collision): return
+		if not RESPAWN_EJECTION.clear_overlaps(self, collision):
+			return
 		reset()
 		_sample_respawn(0.0)
 		_respawn_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		_respawn_tween.tween_method(_sample_respawn, 0.0, 1.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		(
+			_respawn_tween
+			. tween_method(_sample_respawn, 0.0, 1.0, 0.35)
+			. set_trans(Tween.TRANS_BACK)
+			. set_ease(Tween.EASE_OUT)
+		)
+
 
 func _sample_respawn(amount: float) -> void:
 	var stretch := Vector2(1.04, 0.65).lerp(Vector2.ONE, amount)
 	sprite.scale = _art_transform.get_scale() * stretch
 	# 弹性复原固定贴图上沿，避免落脚面随着图案缩放上下漂移。
-	sprite.position = _art_transform.origin + Vector2(0, sprite.texture.get_height() * 0.5 * (stretch.y - 1.0))
+	sprite.position = (
+		_art_transform.origin + Vector2(0, sprite.texture.get_height() * 0.5 * (stretch.y - 1.0))
+	)
+
 
 func reset() -> void:
 	if _respawn_tween != null:

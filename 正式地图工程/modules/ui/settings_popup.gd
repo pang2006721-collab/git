@@ -38,6 +38,7 @@ var _opened := false
 var _closing := false
 var _bounds: Dictionary
 
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 90
@@ -99,7 +100,7 @@ func _ready() -> void:
 	_close_art.texture = preload("res://assets/art/ui/settings/close.svg")
 	_close_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_close_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_close_art.size = Vector2(60,60)
+	_close_art.size = Vector2(60, 60)
 	_close_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_close_button.add_child(_close_art)
 	GameSettings.changed.connect(_refresh)
@@ -107,6 +108,7 @@ func _ready() -> void:
 	_layout()
 	_refresh()
 	_root.hide()
+
 
 func _art(key: String) -> TextureRect:
 	var art := TextureRect.new()
@@ -117,6 +119,7 @@ func _art(key: String) -> TextureRect:
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_content.add_child(art)
 	return art
+
 
 func _slider(at: Vector2, knob: String, value: float) -> HSlider:
 	var slider := HSlider.new()
@@ -145,6 +148,7 @@ func _slider(at: Vector2, knob: String, value: float) -> HSlider:
 	_position_knob(slider)
 	return slider
 
+
 func _hit(rect: Rect2, direction: int) -> void:
 	var button := Button.new()
 	button.position = rect.position
@@ -156,38 +160,53 @@ func _hit(rect: Rect2, direction: int) -> void:
 	button.pressed.connect(_cycle_language.bind(direction))
 	_content.add_child(button)
 
+
 func _position_knob(slider: HSlider) -> void:
 	var knob: TextureRect = _knobs[slider]
-	knob.position = slider.position + Vector2(slider.value * (slider.size.x - 34.0), (slider.size.y - 34.0) * 0.5)
+	knob.position = (
+		slider.position
+		+ Vector2(slider.value * (slider.size.x - 34.0), (slider.size.y - 34.0) * 0.5)
+	)
+
 
 func _slider_pressed(slider: HSlider, icon: TextureRect) -> void:
 	_feedback.pulse(_knobs[slider], 0.18)
 	_feedback.pulse(icon, 0.12)
 
+
 func _slider_feedback(_value: float, slider: HSlider, icon: TextureRect) -> void:
 	_position_knob(slider)
-	if not _opened or _closing: return
+	if not _opened or _closing:
+		return
 	_feedback.pulse(_knobs[slider], 0.16, 0.14)
 	_feedback.pulse(icon, 0.10, 0.14)
+
 
 func _slider_released(_changed: bool, slider: HSlider, icon: TextureRect) -> void:
 	_feedback.pulse(_knobs[slider], 0.18)
 	_feedback.pulse(icon, 0.12)
 	Sfx.play(&"ui")
 
+
 func _cycle_language(direction: int) -> void:
 	GameSettings.cycle_language(direction)
 	_feedback.pulse(_language, 0.20)
 	_feedback.pulse(_arrows, 0.12)
+
 
 func _refresh() -> void:
 	_sfx.set_value_no_signal(GameSettings.sfx_volume)
 	_music.set_value_no_signal(GameSettings.music_volume)
 	_position_knob(_sfx)
 	_position_knob(_music)
-	var speaker_key := "speaker_low" if GameSettings.sfx_volume < 0.34 else ("speaker_medium" if GameSettings.sfx_volume < 0.67 else "speaker_high")
+	var speaker_key := (
+		"speaker_low"
+		if GameSettings.sfx_volume < 0.34
+		else ("speaker_medium" if GameSettings.sfx_volume < 0.67 else "speaker_high")
+	)
 	_set_art(_speaker, speaker_key)
 	_set_art(_language, LANG_ART[GameSettings.language_index])
+
 
 func _set_art(art: TextureRect, key: String) -> void:
 	art.texture = ART[key]
@@ -196,14 +215,17 @@ func _set_art(art: TextureRect, key: String) -> void:
 	art.size = Vector2(box[2] - box[0], box[3] - box[1])
 	art.pivot_offset = art.size * 0.5
 
+
 func _layout() -> void:
 	var view := _root.size
 	var ratio := minf(view.x / 1920.0, view.y / 1080.0)
 	_content.scale = Vector2.ONE * ratio
 	_content.position = (view - Vector2(1920, 1080)) * 0.5
 
+
 func open() -> void:
-	if _opened: return
+	if _opened:
+		return
 	_opened = true
 	_closing = false
 	_feedback.reset()
@@ -216,32 +238,48 @@ func open() -> void:
 	_layout()
 	var target := _content.scale
 	_content.scale = target * 0.86
-	if _motion: _motion.kill()
+	if _motion:
+		_motion.kill()
 	_motion = create_tween()
-	_motion.tween_property(_content, "scale", target, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_motion.tween_property(_content, "scale", target, 0.34).set_trans(Tween.TRANS_BACK).set_ease(
+		Tween.EASE_OUT
+	)
 	var cross_arrival := create_tween()
 	cross_arrival.tween_interval(0.20)
 	cross_arrival.tween_callback(_pulse_close)
 
+
 func _pulse_close() -> void:
-	if _opened and not _closing: _feedback.pulse(_close_art, 0.18)
+	if _opened and not _closing:
+		_feedback.pulse(_close_art, 0.18)
+
 
 func _close_pressed() -> void:
-	if not _opened or _closing or _close_press_pending: return
+	if not _opened or _closing or _close_press_pending:
+		return
 	_close_press_pending = true
 	_feedback.pulse(_close_art, 0.24)
 	var delay := create_tween()
 	delay.tween_interval(0.11)
 	delay.tween_callback(close)
 
+
 func close() -> void:
-	if not _opened or _closing: return
+	if not _opened or _closing:
+		return
 	_closing = true
-	if _motion: _motion.kill()
+	if _motion:
+		_motion.kill()
 	_motion = create_tween().set_parallel()
-	_motion.tween_property(_content, "scale", _content.scale * 0.94, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	(
+		_motion
+		. tween_property(_content, "scale", _content.scale * 0.94, 0.14)
+		. set_trans(Tween.TRANS_QUAD)
+		. set_ease(Tween.EASE_IN)
+	)
 	_motion.tween_property(_root, "modulate:a", 0.0, 0.14)
 	_motion.chain().tween_callback(_finish_close)
+
 
 func _finish_close() -> void:
 	_feedback.reset()
@@ -250,15 +288,23 @@ func _finish_close() -> void:
 	_closing = false
 	closed.emit()
 
+
 func is_open() -> bool:
 	return _opened
+
 
 func _outside_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		close()
 		_root.accept_event()
 
+
 func _input(event: InputEvent) -> void:
-	if _opened and event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
+	if (
+		_opened
+		and event is InputEventKey
+		and event.pressed
+		and event.physical_keycode == KEY_ESCAPE
+	):
 		close()
 		get_viewport().set_input_as_handled()

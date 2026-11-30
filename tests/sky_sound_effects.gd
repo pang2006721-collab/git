@@ -96,7 +96,7 @@ func run():
     var fire = bird.get_node("Boost")
     bird.get_node("Input").external_control = false
     fire.heat = 1.0
-    fire.tick(.01,true)
+    fire.tick(.21,true)
     hail._physics_process(.01)
     check(not game.dead and count(&"sky_ice_break")==0,"Initial burning contact has not completed a melt")
     hail._physics_process(hail.melt_seconds+.01)

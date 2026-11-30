@@ -12,6 +12,9 @@ var _zzz_origin: Vector2
 @onready var demon: CharacterBody2D = $Demon
 @onready var camera: FollowCamera = $Camera
 @onready var possession: PossessionController = $Possession
+# 顺序同时决定死亡重试时采用哪个已激活的重生点。
+@onready
+var checkpoints: Array[Node2D] = [$SkyCheckpoint, $JungleCheckpoint, $OceanCheckpoint, $Checkpoint]
 var awake: bool = false
 var sleeping: Sprite2D
 var zzz: Sprite2D
@@ -19,16 +22,17 @@ var elapsed: float = 0.0
 var platforms: Array = []
 var player: CharacterBody2D
 
+
 func _ready() -> void:
 	preload("res://modules/ui/authored_cursor.gd").apply()
 	player = soul
 	_demon_spawn = demon.position
-	var surface: Vector2 = SURFACE.top_at($Ground/Collision,demon.global_position.x)
+	var surface: Vector2 = SURFACE.top_at($Ground/Collision, demon.global_position.x)
 	if is_finite(surface.y):
 		_demon_spawn.y = to_local(surface).y
 	demon.position = _demon_spawn
 	_ghost_spawn = $LandingPoint.position
-	var ghost_surface: Vector2 = SURFACE.top_at($Ground/Collision,$LandingPoint.global_position.x)
+	var ghost_surface: Vector2 = SURFACE.top_at($Ground/Collision, $LandingPoint.global_position.x)
 	if is_finite(ghost_surface.y):
 		_ghost_spawn.y = to_local(ghost_surface).y
 	soul.z_index = 15
@@ -51,25 +55,34 @@ func _ready() -> void:
 	demon.get_node("Visual").hide()
 	platforms = $Platforms.get_children()
 	for area in $Hazards.get_children():
-		area.body_entered.connect(func(body):
-			if body == player:
-				die.call_deferred())
-	$WallEntry.control_ready.connect(func():
-		camera.set_follow_target(soul)
-		if get_parent() == get_tree().root:
-			camera.set_process(true))
+		area.body_entered.connect(
+			func(body):
+				if body == player:
+					die.call_deferred()
+		)
+	$WallEntry.control_ready.connect(
+		func():
+			camera.set_follow_target(soul)
+			if get_parent() == get_tree().root:
+				camera.set_process(true)
+	)
 	if get_parent() == get_tree().root:
 		camera.enabled = true
 		camera.global_position = to_global(Vector2(960, 51540))
 		$WallEntry.play()
 
+
 func _physics_process(delta: float) -> void:
 	if dead or exit_in_progress:
 		return
 	elapsed += delta
-	zzz.position = _zzz_origin - Vector2(0,fmod(elapsed*12,22))
+	zzz.position = _zzz_origin - Vector2(0, fmod(elapsed * 12, 22))
 	zzz.modulate.a = 1.0 - fmod(elapsed, 2.0) * 0.35
-	if not awake and $WallEntry.completed and soul.global_position.distance_to(demon.global_position) < 220.0:
+	if (
+		not awake
+		and $WallEntry.completed
+		and soul.global_position.distance_to(demon.global_position) < 220.0
+	):
 		awake = true
 		sleeping.hide()
 		zzz.hide()
@@ -78,10 +91,11 @@ func _physics_process(delta: float) -> void:
 	if player.position.y > 52120:
 		die(&"fall")
 
+
 func die(reason: StringName = &"impact") -> void:
 	if dead or exit_in_progress or not visible or not $WallEntry.completed:
 		return
-	if $Checkpoint.grace_remaining > 0.0 or $OceanCheckpoint.grace_remaining > 0.0 or $JungleCheckpoint.grace_remaining > 0.0:
+	if _has_checkpoint_grace():
 		return
 	var teleport := player.get_node_or_null("Teleport")
 	if teleport != null and teleport.is_invulnerable():
@@ -89,6 +103,7 @@ func die(reason: StringName = &"impact") -> void:
 	dead = true
 	death_reason = reason
 	died.emit()
+
 
 func restart() -> void:
 	$RouteReveal.reset(true)
@@ -117,8 +132,16 @@ func restart() -> void:
 		platform.reset()
 	camera.set_follow_target(soul, true)
 
+
 func get_active_checkpoint() -> Node2D:
-	if $JungleCheckpoint.active: return $JungleCheckpoint
-	if $OceanCheckpoint.active: return $OceanCheckpoint
-	if $Checkpoint.active: return $Checkpoint
+	for checkpoint in checkpoints:
+		if checkpoint.active:
+			return checkpoint
 	return null
+
+
+func _has_checkpoint_grace() -> bool:
+	for checkpoint in checkpoints:
+		if checkpoint.grace_remaining > 0.0:
+			return true
+	return false

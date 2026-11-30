@@ -61,7 +61,9 @@ func _process(delta: float) -> void:
 		desired.x += clampf(velocity.x / 520.0, -1.0, 1.0) * horizontal_look_ahead
 		desired.y -= clampf(-velocity.y / 1200.0, 0.0, 1.0) * upward_look_ahead
 		if downward_look_target == null or downward_look_target == target:
-			desired.y += smoothstep(80.0, maxf(downward_full_speed, 81.0), velocity.y) * downward_look_ahead
+			desired.y += (
+				smoothstep(80.0, maxf(downward_full_speed, 81.0), velocity.y) * downward_look_ahead
+			)
 	if _retarget_elapsed < _retarget_seconds:
 		_retarget_elapsed = minf(_retarget_elapsed + delta, _retarget_seconds)
 		var u := _retarget_elapsed / _retarget_seconds
@@ -69,12 +71,19 @@ func _process(delta: float) -> void:
 		desired = _retarget_from.lerp(desired, eased)
 	var difference := desired - _center
 	var zone := Vector2.ZERO if precise_framing else dead_zone
-	var outside := Vector2(_outside_dead_zone(difference.x, zone.x), _outside_dead_zone(difference.y, zone.y))
+	var outside := Vector2(
+		_outside_dead_zone(difference.x, zone.x), _outside_dead_zone(difference.y, zone.y)
+	)
 	_center = _clamp_center(_center + outside * (1.0 - exp(-follow_speed * delta)))
 	_trauma = maxf(0.0, _trauma - impulse_decay * delta)
 	_impulse_time += delta
 	var noise_point := _impulse_time * 26.0
-	var shake := Vector2(_noise.get_noise_2d(noise_point, 0.0), _noise.get_noise_2d(0.0, noise_point + 31.0)) * _trauma * _trauma * max_impulse_pixels
+	var shake := (
+		Vector2(_noise.get_noise_2d(noise_point, 0.0), _noise.get_noise_2d(0.0, noise_point + 31.0))
+		* _trauma
+		* _trauma
+		* max_impulse_pixels
+	)
 	global_position = _center
 	# Offset layers the impact over follow; clamp the result to avoid exposing edges.
 	offset = _clamp_center(_center + shake + cinematic_offset + hit_offset) - _center
@@ -130,7 +139,10 @@ func _clamp_center(point: Vector2) -> Vector2:
 	var half_view := get_viewport_rect().size * 0.5 / zoom
 	var low := world_bounds.position + half_view
 	var high := world_bounds.end - half_view
-	return Vector2(clampf(point.x, low.x, high.x) if low.x <= high.x else world_bounds.get_center().x, clampf(point.y, low.y, high.y) if low.y <= high.y else world_bounds.get_center().y)
+	return Vector2(
+		clampf(point.x, low.x, high.x) if low.x <= high.x else world_bounds.get_center().x,
+		clampf(point.y, low.y, high.y) if low.y <= high.y else world_bounds.get_center().y
+	)
 
 
 func adopt_view(center: Vector2, view_zoom: Vector2) -> void:
@@ -141,6 +153,7 @@ func adopt_view(center: Vector2, view_zoom: Vector2) -> void:
 	global_position = _center
 	offset = Vector2.ZERO
 	_trauma = 0.0
+
 
 func blend_to_target(new_target: Node2D, seconds: float = 0.28) -> void:
 	## 传送改变角色位置，不立即改变画面位置；保留同一台显示相机。

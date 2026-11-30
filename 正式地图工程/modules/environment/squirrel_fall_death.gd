@@ -7,13 +7,28 @@ var _apex_y: float = 0.0
 @onready var climber: Node = body.get_node("VineClimber")
 @onready var motor: Node = body.get_node("Movement")
 @onready var defeat: Node = body.get_node("Defeat")
+
+
 func _ready() -> void:
 	process_physics_priority = 10
+
+
 func reset() -> void:
 	_tracking = false
+
+
 func _physics_process(_delta: float) -> void:
 	var level: Node = defeat.level
-	if level == null or level.dead or level.exit_in_progress or level.player != body or not body.get_node("Host").claimed or body.transferring or climber.vine != null or not motor.enabled:
+	if (
+		level == null
+		or level.dead
+		or level.exit_in_progress
+		or level.player != body
+		or not body.get_node("Host").claimed
+		or body.transferring
+		or climber.vine != null
+		or not motor.enabled
+	):
 		reset()
 		return
 	for checkpoint_name in ["Checkpoint", "OceanCheckpoint", "JungleCheckpoint"]:

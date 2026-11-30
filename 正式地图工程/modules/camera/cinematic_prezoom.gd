@@ -10,6 +10,7 @@ var playing: bool = false
 var _tween: Tween
 @onready var camera: Camera2D = get_node(camera_path)
 
+
 func play() -> void:
 	if playing:
 		return
@@ -23,6 +24,7 @@ func play() -> void:
 	var map: Node2D = get_node(map_path)
 	_tween.tween_property(camera, "position:y", map.global_position.y + focus_height, duration)
 	_tween.chain().tween_callback(_complete)
+
 
 func _complete() -> void:
 	playing = false

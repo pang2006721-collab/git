@@ -18,18 +18,30 @@ var _locked: bool = false
 @onready var camera: Camera2D = get_node(camera_path)
 @onready var map: Node2D = get_node(map_path)
 
+
 func _ready() -> void:
 	process_priority = 100
+
 
 func _left_bound() -> float:
 	return minimum_x - 960.0 + get_viewport().get_visible_rect().size.x / (2.0 * camera.zoom.x)
 
+
 func _right_bound() -> float:
 	return maximum_x + 960.0 - get_viewport().get_visible_rect().size.x / (2.0 * camera.zoom.x)
 
+
 func _clamp_view(point: Vector2) -> Vector2:
 	var half_height: float = get_viewport().get_visible_rect().size.y / (2.0 * camera.zoom.y)
-	return Vector2(clampf(point.x, _left_bound(), _right_bound()), clampf(point.y, map.global_position.y + half_height, map.global_position.y + map_height - half_height))
+	return Vector2(
+		clampf(point.x, _left_bound(), _right_bound()),
+		clampf(
+			point.y,
+			map.global_position.y + half_height,
+			map.global_position.y + map_height - half_height
+		)
+	)
+
 
 func track(actor: Node2D, offset: float, duration: float) -> void:
 	target = actor
@@ -40,8 +52,10 @@ func track(actor: Node2D, offset: float, duration: float) -> void:
 	_locked = false
 	active = true
 
+
 func lock_frame() -> void:
 	_locked = true
+
 
 func _process(delta: float) -> void:
 	if not active or not is_instance_valid(target):
@@ -54,7 +68,9 @@ func _process(delta: float) -> void:
 	_blend = minf(_blend + delta, _duration)
 	var u: float = _blend / _duration
 	var weight: float = u * u * (3.0 - 2.0 * u)
-	var destination: Vector2 = _clamp_view(target.global_position + Vector2(lead, vertical_framing_offset))
+	var destination: Vector2 = _clamp_view(
+		target.global_position + Vector2(lead, vertical_framing_offset)
+	)
 	var desired: Vector2 = _from.lerp(destination, weight)
 	var remaining: float = delta
 	while remaining > 0.0:

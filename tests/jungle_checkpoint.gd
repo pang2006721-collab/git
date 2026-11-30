@@ -25,7 +25,10 @@ func run() -> void:
     game.get_node("WallEntry").reset_for_replay()
     game.get_node("WallEntry").completed=true
     var point=game.get_node("JungleCheckpoint")
-    check(point.global_position.y>23190 and point.global_position.y<23230,"Binding hangs below the main vine underside")
+    var left_vine=point.layout.get_node("InteractiveVines/Vine09")
+    var right_vine=point.layout.get_node("InteractiveVines/Vine08")
+    check(point.global_position.x>left_vine.global_position.x and point.global_position.x<right_vine.global_position.x,"Checkpoint sits between the two entry possession vines")
+    check(point.global_position.y>28930 and point.global_position.y<28990,"Binding hangs below the entry main vine underside")
     var body=point.body
     point.restore_player()
     var branch=point.get_node("Branch")
@@ -40,6 +43,7 @@ func run() -> void:
     await create_timer(.3).timeout
     check(not point.active and point.get_node("Float").position==rest,"Bound diamond stays completely still before touch")
     var attention=point.get_node("Attention")
+    check(attention.scale.x>=.6,"Jungle checkpoint uses the enlarged white attention marker")
     attention._process(.1)
     check(attention.visible and attention.material.shader.resource_path.ends_with("checkpoint_white_ink.gdshader"),"Nearby unactivated jungle checkpoint has the white authored cue")
     body.global_position.x-=1300
@@ -51,6 +55,7 @@ func run() -> void:
     body.global_position=point.get_node("Contact").global_position-Vector2(34,-81.5)
     check(await until(func():return point.active,1),"Touching bound diamond activates checkpoint")
     check(not attention.visible,"Activation immediately hides the cue")
+    check(not point.get_node("Float/Diamond").z_as_relative and point.get_node("Float/Diamond").z_index>point.layout.get_node("DecorativeTrunks").z_index,"Activated diamond renders above the main vine independently of parent layers")
     check(not point.get_node("Binding").visible,"Binding bursts off on contact")
     await create_timer(.2).timeout
     await shot("burst")

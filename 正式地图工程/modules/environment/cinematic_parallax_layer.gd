@@ -6,9 +6,13 @@ extends Node2D
 var _origin: Vector2
 @onready var camera: Camera2D = get_node(camera_path)
 
+
 func _ready() -> void:
 	_origin = position
 	process_priority = 200
 
+
 func _process(_delta: float) -> void:
-	position = _origin + Vector2((camera.position.x - reference_camera_x) * (1.0 - motion_scale), 0.0)
+	position = (
+		_origin + Vector2((camera.position.x - reference_camera_x) * (1.0 - motion_scale), 0.0)
+	)

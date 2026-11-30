@@ -8,6 +8,7 @@ var sfx_volume: float = 1.0
 var music_volume: float = 1.0
 var language_index: int = 0
 
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var config := ConfigFile.new()
@@ -17,17 +18,21 @@ func _ready() -> void:
 		language_index = clampi(int(config.get_value("language", "index", 0)), 0, 3)
 	_apply()
 
+
 func set_sfx(value: float) -> void:
 	sfx_volume = clampf(value, 0.0, 1.0)
 	_store()
+
 
 func set_music(value: float) -> void:
 	music_volume = clampf(value, 0.0, 1.0)
 	_store()
 
+
 func cycle_language(direction: int) -> void:
 	language_index = posmod(language_index + direction, LANGUAGES.size())
 	_store()
+
 
 func _store() -> void:
 	_apply()
@@ -37,6 +42,7 @@ func _store() -> void:
 	config.set_value("language", "index", language_index)
 	config.save(save_path)
 	changed.emit()
+
 
 func _apply() -> void:
 	for entry in [["SFX", sfx_volume], ["BgmMusic", music_volume]]:

@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://c5f8o4chrpmk6"]
 
+[ext_resource type="Shader" path="res://shaders/hell_embedded_step_join.gdshader" id="step_join_shader"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/sky_checkpoint.tscn" id="sky_checkpoint"]
+
+[ext_resource type="Script" path="res://modules/camera/hell_platform_preview.gd" id="platform_preview"]
+
 [ext_resource type="Script" path="res://modules/tutorial/sky_shift_reminder.gd" id="sky_shift_hint"]
 
 [ext_resource type="Script" path="res://modules/tutorial/jungle_shift_reminder.gd" id="jungle_shift_hint"]
@@ -163,6 +169,9 @@ shader_parameter/fill_wall_edge = false
 resource_local_to_scene = true
 shader = ExtResource("breakable_shader")
 shader_parameter/fracture_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="step_wall_join"]
+shader = ExtResource("step_join_shader")
 
 [sub_resource type="ShaderMaterial" id="attach_right"]
 shader = ExtResource("attach_shader")
@@ -963,6 +972,19 @@ position = Vector2(360, 47090)
 collision_layer = 8
 collision_mask = 0
 
+[node name="LeftWallStep" type="StaticBody2D" parent="Terrain"]
+position = Vector2(310, 42318)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="Terrain/LeftWallStep"]
+z_index = 19
+material = SubResource("step_wall_join")
+texture = ExtResource("53_o7s3p")
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/LeftWallStep"]
+polygon = PackedVector2Array(-132,-64,130,-64,122,25,99,51,40,65,-80,57,-122,29)
+
 [node name="Rock09" type="StaticBody2D" parent="Terrain" unique_id=789115887]
 position = Vector2(690, 42065)
 collision_layer = 8
@@ -974,19 +996,6 @@ polygon = PackedVector2Array(-116, -19, 120, -21, 129, 9, 112.23943, 79, -105.11
 [node name="ThornArt1" type="Sprite2D" parent="Terrain/Rock09" unique_id=148239870]
 z_index = 11
 position = Vector2(5, 66)
-texture = ExtResource("spiked_platform")
-
-[node name="Rock10" type="StaticBody2D" parent="Terrain" unique_id=1154894430]
-position = Vector2(1585, 41930)
-collision_layer = 8
-collision_mask = 0
-
-[node name="_CollisionShape2D_125" type="CollisionPolygon2D" parent="Terrain/Rock10" unique_id=1588607601]
-polygon = PackedVector2Array(-120, -38, 109, -42, 105, 56, 103.882355, 58, -108.333336, 58, -120, 49, -123, -27)
-
-[node name="ThornArt2" type="Sprite2D" parent="Terrain/Rock10" unique_id=107232393]
-z_index = 11
-position = Vector2(-7, 45)
 texture = ExtResource("spiked_platform")
 
 [node name="Rock11" type="StaticBody2D" parent="Terrain" unique_id=374816858]
@@ -1152,25 +1161,6 @@ collision_mask = 6
 polygon = PackedVector2Array(-90, 4, 110, -3, 82, 40, -69, 46)
 disabled = true
 
-[node name="Hazard02" type="Area2D" parent="Hazards" unique_id=274033456]
-position = Vector2(1585, 42015)
-collision_layer = 0
-collision_mask = 6
-
-[node name="_CollisionShape2D_127" type="CollisionPolygon2D" parent="Hazards/Hazard02" unique_id=459208216]
-polygon = PackedVector2Array(-90, -17, 98, -13, 75, 27, -81, 13)
-disabled = true
-
-[node name="@CollisionPolygon2D@8" type="CollisionPolygon2D" parent="Hazards/Hazard02" unique_id=1236666709]
-polygon = PackedVector2Array(-1364, 234, -1276, 234, -1242, 252, -1271, 327, -1297, 340, -1368, 366)
-
-[node name="SpikeArt01" type="Sprite2D" parent="Hazards/Hazard02" unique_id=2036355104]
-z_index = 12
-position = Vector2(-1305, 300)
-rotation = 1.5707964
-scale = Vector2(1.0647482, 0.9659864)
-texture = ExtResource("layer_spike")
-
 [node name="Hazard03" type="Area2D" parent="Hazards" unique_id=1510040908]
 position = Vector2(575, 44265)
 collision_layer = 0
@@ -1310,17 +1300,6 @@ collision_mask = 6
 polygon = PackedVector2Array(-65, 34, -30, 42, -44, 66)
 
 [node name="Right" type="CollisionPolygon2D" parent="Hazards/Thorn01" unique_id=409656878]
-polygon = PackedVector2Array(36, 45, 65, 36, 48, 63)
-
-[node name="Thorn02" type="Area2D" parent="Hazards" unique_id=1962374852]
-position = Vector2(1578, 41975)
-collision_layer = 0
-collision_mask = 6
-
-[node name="Left" type="CollisionPolygon2D" parent="Hazards/Thorn02" unique_id=87938865]
-polygon = PackedVector2Array(-65, 34, -30, 42, -44, 66)
-
-[node name="Right" type="CollisionPolygon2D" parent="Hazards/Thorn02" unique_id=2066973466]
 polygon = PackedVector2Array(36, 45, 65, 36, 48, 63)
 
 [node name="Thorn03" type="Area2D" parent="Hazards" unique_id=1129847871]
@@ -1539,7 +1518,11 @@ script = ExtResource("segment_start")
 [node name="FlyingEnemies" parent="." unique_id=382193664 instance=ExtResource("flying_enemies")]
 
 [node name="Checkpoint" parent="." instance=ExtResource("hell_checkpoint")]
-position = Vector2(1190, 44675.5)
+z_index = 8
+position = Vector2(1470, 48088)
+platform_path = NodePath("../Terrain/Rock05")
+surface_polygon_path = NodePath("_CollisionShape2D_113")
+horizontal_offset = -100.0
 
 [node name="CheckpointStep" type="AnimatableBody2D" parent="Platforms"]
 z_index = 11
@@ -1615,3 +1598,8 @@ script = ExtResource("jungle_shift_hint")
 
 [node name="SkyShiftReminder" type="CanvasLayer" parent="."]
 script = ExtResource("sky_shift_hint")
+
+[node name="MovingPlatformPreview" type="Node" parent="."]
+script = ExtResource("platform_preview")
+
+[node name="SkyCheckpoint" parent="." instance=ExtResource("sky_checkpoint")]

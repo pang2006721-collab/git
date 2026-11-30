@@ -40,7 +40,9 @@ func run():
     check(fish.velocity.is_zero_approx(), "Arrival clears previous velocity")
     check(not blink.try_teleport(Vector2.RIGHT), "Cooldown blocks immediate recast")
     await create_timer(.5).timeout
-    check(is_zero_approx(blink.cooldown_remaining), "Blink recovers within 0.6 seconds for a quicker follow-up")
+    check(not blink.try_teleport(Vector2.RIGHT), "Cooldown still blocks recast before 0.7 seconds after arrival")
+    await create_timer(.15).timeout
+    check(is_zero_approx(blink.cooldown_remaining), "Blink recovers after the 0.7 second post-arrival cooldown")
     var wall = StaticBody2D.new()
     wall.collision_layer = 16
     wall.collision_mask = 0

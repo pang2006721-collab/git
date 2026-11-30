@@ -8,6 +8,7 @@ var cycles: int = 0
 var _pages: Array[Node] = []
 var _seed: int
 
+
 func _ready() -> void:
 	_pages = $Pages.get_children()
 	var rng := RandomNumberGenerator.new()
@@ -16,6 +17,7 @@ func _ready() -> void:
 	for i in range(_pages.size()):
 		_pages[i].randomize_layout(_seed + i * 7919)
 	_place_pages()
+
 
 func advance(pixels: float) -> void:
 	phase += maxf(pixels, 0.0)
@@ -26,6 +28,7 @@ func advance(pixels: float) -> void:
 		_pages.push_back(recycled)
 		recycled.randomize_layout(_seed + (cycles + _pages.size() - 1) * 7919)
 	_place_pages()
+
 
 func _place_pages() -> void:
 	for i in range(_pages.size()):

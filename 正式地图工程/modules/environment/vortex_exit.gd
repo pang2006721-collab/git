@@ -37,7 +37,12 @@ func try_capture(body: Node2D) -> bool:
 	capture_started.emit(_body)
 	_visual.set_process(false)
 	_tween = create_tween().set_ignore_time_scale(true)
-	_tween.tween_method(_animate_capture, 0.0, 1.0, capture_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	(
+		_tween
+		. tween_method(_animate_capture, 0.0, 1.0, capture_duration)
+		. set_trans(Tween.TRANS_CUBIC)
+		. set_ease(Tween.EASE_IN)
+	)
 	_tween.tween_callback(func(): capture_finished.emit(_body))
 	return true
 

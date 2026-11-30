@@ -17,14 +17,17 @@ var stage: int = -1
 @onready var actors: Node2D = get_node(actors_path)
 @onready var motion: Node = get_node(camera_motion_path)
 
+
 func _ready() -> void:
 	get_node(prezoom_path).finished.connect(_begin_running)
+
 
 func start() -> void:
 	if active or completed:
 		return
 	active = true
 	get_node(prezoom_path).play()
+
 
 func _begin_running() -> void:
 	stage = 0
@@ -33,6 +36,7 @@ func _begin_running() -> void:
 	actors.get_node("Mob").start()
 	chase_started.emit()
 	motion.track(actors.get_node("Ghost/Focus"), 96.0, 0.65)
+
 
 func _process(delta: float) -> void:
 	if completed:

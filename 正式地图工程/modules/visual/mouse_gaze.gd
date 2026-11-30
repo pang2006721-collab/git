@@ -4,7 +4,13 @@ extends Node2D
 @export var gaze_distance: float = 250.0
 @onready var _eye_origin: Vector2 = $Eyes.position
 @onready var _brow_origin: Vector2 = $Brows.position
+
+
 func _process(delta: float) -> void:
-	var gaze := ((get_local_mouse_position() - _eye_origin) / gaze_distance).limit_length(1.0) * eye_travel
+	var gaze := (
+		((get_local_mouse_position() - _eye_origin) / gaze_distance).limit_length(1.0) * eye_travel
+	)
 	$Eyes.position = $Eyes.position.lerp(_eye_origin + gaze, 1.0 - exp(-15.0 * delta))
-	$Brows.position = $Brows.position.lerp(_brow_origin + Vector2(0, gaze.y * 0.18), 1.0 - exp(-12.0 * delta))
+	$Brows.position = $Brows.position.lerp(
+		_brow_origin + Vector2(0, gaze.y * 0.18), 1.0 - exp(-12.0 * delta)
+	)

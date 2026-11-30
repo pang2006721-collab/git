@@ -19,6 +19,7 @@ var _exit_material: ShaderMaterial
 @onready var start_point: Marker2D = get_node(spawn_path)
 @onready var landing_point: Marker2D = get_node(landing_path)
 
+
 func _ready() -> void:
 	_landing_position = landing_point.position
 	var ground := get_node_or_null(ground_shape_path) as CollisionPolygon2D
@@ -34,6 +35,7 @@ func _ready() -> void:
 	soul.get_node("Movement").enabled = false
 	soul.get_node("Collision").disabled = true
 
+
 func play() -> void:
 	if playing or completed:
 		return
@@ -43,8 +45,12 @@ func play() -> void:
 	_original_material = sprite.material
 	_exit_material = ShaderMaterial.new()
 	_exit_material.shader = preload("res://shaders/soul_cave_exit.gdshader")
-	_exit_material.set_shader_parameter("cave_edge_x", soul.get_parent().to_global(start_point.position + Vector2(cave_edge_offset, 0)).x)
+	_exit_material.set_shader_parameter(
+		"cave_edge_x",
+		soul.get_parent().to_global(start_point.position + Vector2(cave_edge_offset, 0)).x
+	)
 	sprite.material = _exit_material
+
 
 func _process(delta: float) -> void:
 	if not playing:
@@ -70,6 +76,7 @@ func _process(delta: float) -> void:
 		soul.get_node("Movement").enabled = true
 		soul.get_node("Input").enabled = true
 		control_ready.emit()
+
 
 func reset_for_replay() -> void:
 	## 重来只复用洞口入场，不重新播放追逐过场。

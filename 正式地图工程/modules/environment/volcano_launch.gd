@@ -20,12 +20,14 @@ var _body: CharacterBody2D
 var _front_z: int
 var _material: ShaderMaterial
 
+
 func _ready() -> void:
 	_body = get_node(body_path)
 	_front_z = _body.z_index
 	_material = ShaderMaterial.new()
 	_material.shader = preload("res://shaders/volcano_pulse.gdshader")
 	get_node(volcano_art_path).material = _material
+
 
 func start(origin: Vector2) -> void:
 	_origin = origin
@@ -40,6 +42,7 @@ func start(origin: Vector2) -> void:
 	_body.get_node("Input").clear()
 	_body.get_node("Movement").enabled = false
 	_body.get_node("Drowning").set_process(false)
+
 
 func _physics_process(delta: float) -> void:
 	if not active:
@@ -68,7 +71,9 @@ func _physics_process(delta: float) -> void:
 	# A sharp release and a short decaying recoil sell the burst without new artwork.
 	var recoil := exp(-flight * 15.0)
 	_pulse(-24.0 * recoil * cos(flight * 28.0), 1.0 + 0.1 * recoil)
-	_body.position = _origin + launch_velocity * flight + Vector2(0, gravity * flight * flight * 0.5)
+	_body.position = (
+		_origin + launch_velocity * flight + Vector2(0, gravity * flight * flight * 0.5)
+	)
 	_body.velocity = launch_velocity + Vector2(0, gravity * flight)
 	if _body.position.y <= mouth_y:
 		_body.z_index = _front_z
@@ -80,6 +85,7 @@ func _physics_process(delta: float) -> void:
 		_body.get_node("Input").enabled = true
 		_body.get_node("Drowning").set_process(true)
 		finished.emit()
+
 
 func _pulse(offset: float, stretch: float) -> void:
 	_material.set_shader_parameter("pulse_y", offset)

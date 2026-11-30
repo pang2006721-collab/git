@@ -37,6 +37,7 @@ script = ExtResource("1_input")
 
 [node name="Movement" type="Node" parent="."]
 script = ExtResource("2_motor")
+coyote_time = 0.16
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("3_visual")

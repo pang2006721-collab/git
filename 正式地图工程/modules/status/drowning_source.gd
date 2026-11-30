@@ -65,7 +65,12 @@ func _begin_death(from_timeout: bool) -> void:
 	_sprite.texture = dead_texture
 	_death_tween = create_tween().set_ignore_time_scale(true)
 	_death_tween.tween_interval(corpse_hold_time)
-	_death_tween.tween_property(_visual, "modulate:a", 0.0, disappearance_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	(
+		_death_tween
+		. tween_property(_visual, "modulate:a", 0.0, disappearance_duration)
+		. set_trans(Tween.TRANS_SINE)
+		. set_ease(Tween.EASE_IN)
+	)
 	_death_tween.tween_callback(_finish_death.bind(from_timeout))
 
 

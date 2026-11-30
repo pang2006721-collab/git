@@ -25,31 +25,45 @@ var _pan_elapsed: float = 0.0
 @onready var camera: Camera2D = get_node(old_camera_path)
 @onready var chase_motion: Node = get_node(chase_camera_path)
 
+
 func _ready() -> void:
 	process_priority = 110
 
+
 func warmup() -> void:
 	# 玩家按开始后才预载，利用原有下降/加载动画期间准备，不在首页常驻整关。
-	if _scene_requested or is_instance_valid(gameplay): return
-	_scene_requested = ResourceLoader.load_threaded_request(gameplay_scene_path, "PackedScene") == OK
+	if _scene_requested or is_instance_valid(gameplay):
+		return
+	_scene_requested = (
+		ResourceLoader.load_threaded_request(gameplay_scene_path, "PackedScene") == OK
+	)
+
 
 func prepare() -> void:
 	if is_instance_valid(gameplay):
 		return
 	var map: Node2D = get_node(map_path)
-	var gameplay_scene: PackedScene = ResourceLoader.load_threaded_get(gameplay_scene_path) if _scene_requested else load(gameplay_scene_path)
+	var gameplay_scene: PackedScene = (
+		ResourceLoader.load_threaded_get(gameplay_scene_path)
+		if _scene_requested
+		else load(gameplay_scene_path)
+	)
 	gameplay = gameplay_scene.instantiate()
 	gameplay.name = "Gameplay"
 	gameplay.z_index = -60
 	var wall: Sprite2D = map.get_node("FinalSideWall")
 	# 作者柱子右沿与正式地图左沿颜色一致，直接贴边，不重叠、不再额外叠墙。
-	join_x = wall.to_global(Vector2(wall.texture.get_width(),0)).x
+	join_x = wall.to_global(Vector2(wall.texture.get_width(), 0)).x
 	var entry: Marker2D = gameplay.get_node(gameplay_entry_path)
-	var surface: Vector2 = SURFACE.local_top_at(gameplay.get_node("Ground/Collision"),gameplay,entry.position.x)
+	var surface: Vector2 = SURFACE.local_top_at(
+		gameplay.get_node("Ground/Collision"), gameplay, entry.position.x
+	)
 	if is_finite(surface.y):
 		gameplay.get_node("WallSpawn").position.y += surface.y - entry.position.y
 		entry.position.y = surface.y
-	gameplay.position = Vector2(join_x, map.global_position.y + connected_floor_y - entry.position.y)
+	gameplay.position = Vector2(
+		join_x, map.global_position.y + connected_floor_y - entry.position.y
+	)
 	gameplay.visible = false
 	var game_camera: Camera2D = gameplay.get_node("Camera")
 	game_camera.world_bounds.position += gameplay.position
@@ -63,6 +77,7 @@ func prepare() -> void:
 		layer.set_camera(camera)
 	gameplay.get_node("WallEntry").control_ready.connect(_enable_follow)
 
+
 func play() -> void:
 	if playing or switched:
 		return
@@ -70,9 +85,14 @@ func play() -> void:
 	playing = true
 	chase_motion.lock_frame()
 
+
 func _process(delta: float) -> void:
 	# 后台加载好就成为右侧世界的一部分；相机尚未走到那里，前面自然看不到。
-	if is_instance_valid(gameplay) and not gameplay.visible and gameplay.get_node("TextureStreamer").is_view_ready():
+	if (
+		is_instance_valid(gameplay)
+		and not gameplay.visible
+		and gameplay.get_node("TextureStreamer").is_view_ready()
+	):
 		gameplay.visible = true
 	if not playing:
 		return
@@ -90,18 +110,19 @@ func _process(delta: float) -> void:
 	_pan_elapsed = minf(_pan_elapsed + delta, pan_duration)
 	var u: float = _pan_elapsed / pan_duration
 	var eased: float = u * u * (3.0 - 2.0 * u)
-	camera.global_position = _pan_from.lerp(_pan_to,eased)
+	camera.global_position = _pan_from.lerp(_pan_to, eased)
 	if u >= 1.0:
 		playing = false
 		switched = true
 		revealed = true
 		var game_camera: Camera2D = gameplay.get_node("Camera")
-		game_camera.adopt_view(camera.global_position,camera.zoom)
+		game_camera.adopt_view(camera.global_position, camera.zoom)
 		# 不换显示相机；游戏跟随模块接收当前视野，再继续驱动这一台相机。
 		gameplay.get_node("CameraOutput").enabled = true
 		gameplay.get_node("WallEntry").play()
 		gameplay.get_node("MusicRegions").enabled = true
 		finished.emit()
+
 
 func _enable_follow() -> void:
 	if switched:

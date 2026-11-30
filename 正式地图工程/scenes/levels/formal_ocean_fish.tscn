@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://modules/enemies/ocean_height_pressure.gd" id="height_pressure"]
 [ext_resource type="Script" path="res://modules/environment/formal_ocean_fish.gd" id="assembly"]
 [ext_resource type="PackedScene" path="res://scenes/actors/fish.tscn" id="fish"]
 [ext_resource type="Script" path="res://modules/possession/possession_controller.gd" id="possession"]
@@ -147,3 +148,6 @@ script = ExtResource("jungle_handoff")
 
 [node name="Pacing" type="Node" parent="."]
 script = ExtResource("pacing")
+
+[node name="HeightPressure" type="Node2D" parent="."]
+script = ExtResource("height_pressure")

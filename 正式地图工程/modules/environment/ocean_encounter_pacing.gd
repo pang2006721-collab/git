@@ -48,6 +48,7 @@ func can_start_final() -> bool:
     return damage_allowed(true)
 
 func prepare_final() -> void:
+    stage.get_node("HeightPressure").reset()
     shark.cancel_pending_attack()
     for lane in pink.get_children(): lane.reset()
     octopus.enabled=false
@@ -68,6 +69,7 @@ func update(delta: float,can_attack: bool,y: float) -> void:
     var early: bool=y>=pink_zone_top
     var middle: bool=y<pink_zone_top and y>=middle_zone_top
     var late: bool=y<middle_zone_top and fish.position.y>stage.get_node("ShoreExit").surface_y+stage.shark_surface_safe_depth
+    stage.get_node("HeightPressure").update(delta,can_attack and not final_phase and damage_allowed() and not octopus.visitors.any(func(visitor): return visitor.state!=visitor.State.WAITING))
     boss.enabled=can_attack
     # 两段早期横游；离开该段就清理队列，已入场的鲨鱼在短暂停顿时继续游但不伤人。
     var lanes:=pink.get_children()

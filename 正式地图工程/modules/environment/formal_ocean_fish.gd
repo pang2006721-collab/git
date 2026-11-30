@@ -88,6 +88,7 @@ func _on_transfer_finished(chosen_host: PossessableHost) -> void:
 func _on_player_died() -> void:
     fish.get_node("Stun").reset(false)
     if not active: return
+    $HeightPressure.finish_existing()
     $JungleHandoff.cancel()
     $JellyfishBoss.enabled = false
     $BossTentacleNet.finish_existing()
@@ -103,6 +104,7 @@ func _on_player_died() -> void:
     possession.clear_selection()
 
 func reset() -> void:
+    $HeightPressure.reset()
     $Pacing.reset()
     $FinalSharks.reset()
     $JellyfishReveal.reset()

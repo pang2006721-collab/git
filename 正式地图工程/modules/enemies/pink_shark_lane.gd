@@ -1,6 +1,7 @@
 extends Node2D
 ## 固定高度的鲨鱼队列：玩家抵达前从地图侧墙后起游，死亡不重置。
 signal player_hit(direction: Vector2)
+var single_pass: bool = false
 @export var swim_speed: float = 450.0
 @export var approach_distance: float = 1400.0
 @export var following_gap: float = 340.0
@@ -58,6 +59,10 @@ func _physics_process(delta: float) -> void:
     distance += swim_speed*delta
     _clock += delta
     _place_pair()
+    if single_pass and distance>right_edge-left_edge+following_gap*(sharks.size()-1):
+        running=false
+        for shark in sharks:shark.hide()
+        return
     if not damage_enabled or not is_instance_valid(target): return
     var teleport := target.get_node_or_null("Teleport")
     if teleport != null and teleport.is_invulnerable(): return
@@ -73,7 +78,8 @@ func _physics_process(delta: float) -> void:
 func _place_pair() -> void:
     var loop_length := right_edge-left_edge+following_gap*(sharks.size()-1)
     for i in sharks.size():
-        var travel := fposmod(distance-i*following_gap,loop_length)
+        var travel := distance-i*following_gap if single_pass else fposmod(distance-i*following_gap,loop_length)
+        if single_pass:sharks[i].visible=running and travel>=0 and travel<=right_edge-left_edge
         var x := left_edge+travel if direction>0 else right_edge-travel
         sharks[i].position = Vector2(x,sin(TAU*(_clock/bob_period+i*.17))*bob_amplitude)
         sharks[i].scale.x = absf(sharks[i].scale.x)*direction
@@ -96,3 +102,16 @@ func reset() -> void:
         sprite.play(&"mouth")
         sprite.frame = (i*2)%6
         _register_frame(sprite)
+
+func start_pass(at: Vector2, travel_direction: int) -> void:
+    reset()
+    single_pass=true
+    global_position=at
+    direction=travel_direction
+    var edges:Vector2=map_horizontal_bounds
+    if camera is FollowCamera:edges=Vector2(camera.world_bounds.position.x,camera.world_bounds.end.x)
+    left_edge=edges.x-global_position.x-entrance_padding
+    right_edge=edges.y-global_position.x+entrance_padding
+    running=true
+    started=true
+    _place_pair()

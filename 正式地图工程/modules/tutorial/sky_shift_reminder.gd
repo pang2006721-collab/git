@@ -35,8 +35,10 @@ func _is_holding() -> bool:
 
 
 func _eligible() -> bool:
+	var ascent_hint: CanvasLayer = level.get_node_or_null("SkyAscentHint")
 	return (
-		level.visible
+		(ascent_hint == null or not ascent_hint.visible)
+		and level.visible
 		and not level.dead
 		and not level.exit_in_progress
 		and level.player == bird

@@ -53,7 +53,8 @@ func _on_presented() -> void:
 
 func _eligible() -> bool:
 	return (
-		level.visible
+		is_instance_valid(flow)
+		and level.visible
 		and not level.dead
 		and not level.exit_in_progress
 		and level.player == body

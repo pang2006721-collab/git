@@ -31,9 +31,7 @@ func run() -> void:
     check(point.global_position.y>28930 and point.global_position.y<28990,"Binding hangs below the entry main vine underside")
     var body=point.body
     point.restore_player()
-    var branch=point.get_node("Branch")
-    branch.hide()
-    branch.get_node("Collision").disabled=true
+    check(not point.has_node("Branch"),"Temporary branch, art and collision are removed")
     body.get_node("Movement").enabled=false
     point.layout.get_node("BeeEncounter").enabled=false
     body.global_position=point.global_position+Vector2(-270,100)
@@ -43,6 +41,7 @@ func run() -> void:
     await create_timer(.3).timeout
     check(not point.active and point.get_node("Float").position==rest,"Bound diamond stays completely still before touch")
     var attention=point.get_node("Attention")
+    check(not attention.z_as_relative and attention.z_index==30,"Warning uses an absolute foreground layer above the main vine")
     check(attention.scale.x>=.6,"Jungle checkpoint uses the enlarged white attention marker")
     attention._process(.1)
     check(attention.visible and attention.material.shader.resource_path.ends_with("checkpoint_white_ink.gdshader"),"Nearby unactivated jungle checkpoint has the white authored cue")
@@ -70,18 +69,16 @@ func run() -> void:
         check(await until(func():return flow.state==flow.State.PLAYING),"Jungle checkpoint retry completes")
         check(game.player==body and body.get_node("Host").claimed,"Retry restores squirrel control")
         check(body.get_node("Movement").enabled and body.get_node("Input").enabled,"Ground movement and jumping restore")
-        check(body.get_node("VineClimber").vine==null,"Respawn is free on branch instead of attached to old vine")
+        check(body.get_node("VineClimber").vine==null,"Respawn is free on ground instead of attached to old vine")
         check(not point.stage.fish.visible and not game.soul.visible and not game.demon.visible,"Earlier hosts stay hidden")
-        check(branch.visible and not branch.broken,"Every respawn creates a fresh short branch")
-        check(await until(func():return body.is_on_floor(),1),"Squirrel stands on short branch")
-        check(branch.get_node("Art").texture.get_width()*branch.get_node("Art").scale.x<220,"Perch is only squirrel-sized")
+        check(not point.has_node("Branch"),"Retry never recreates a branch")
+        check(await until(func():return body.is_on_floor(),1),"Squirrel lands on existing ground")
+        check(absf(body.global_position.y-point.ground_respawn_position().y)<4,"Respawn matches actual aligned ground")
+        check(not game.dead,"Landing on ground does not cause fall death")
         if attempt==0:
-            await shot("perch")
-            check(await until(func():return branch.broken,4),"Temporary branch breaks after standing grace")
-            check(branch._pieces.size()==4,"Broken branch splits into four falling pieces")
-            await process_frame
-            await shot("broken")
-            check(branch.get_node("Collision").disabled,"Broken ledge releases collision")
+            await shot("ground")
+            await create_timer(point.respawn_grace_seconds+.1).timeout
+            check(body.is_on_floor() and not game.dead,"Ground stays solid after old branch break timing")
         else:
             # Hold jump and grab: actual controller must reach an existing hanging vine.
             var reader=body.get_node("Input")
@@ -92,7 +89,7 @@ func run() -> void:
             await physics_frame
             await physics_frame
             reader.jump_pressed=false
-            check(await until(func():return body.get_node("VineClimber").vine!=null,1.5),"Squirrel can jump and grab nearby existing vine before perch breaks")
+            check(await until(func():return body.get_node("VineClimber").vine!=null,1.5),"Squirrel can jump from ground and grab the existing entry vine")
             Input.action_release(&"possess")
     print("JUNGLE_CHECKPOINT_FAILURES=",failures.size())
     quit(0 if failures.is_empty() else 1)

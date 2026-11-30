@@ -1,8 +1,8 @@
 extends Node2D
-## 六秒未突破本次海底游玩的最高位置后，双向粉鲨巡游。
+## 四秒未突破本次海底游玩的最高位置后，双向粉鲨巡游。
 const LANE = preload("res://scenes/enemies/pink_shark_lane.tscn")
 const WARNING = preload("res://assets/art/ocean/jellyfish/warning.png")
-@export var dwell_seconds: float = 6.0
+@export var dwell_seconds: float = 4.0
 @export var warning_seconds: float = 1.0
 @export var lower_row_offset: float = 240.0
 @export var row_delay: float = .45
@@ -32,7 +32,7 @@ func _ready() -> void:
 		row.single_pass = true
 		add_child(row)
 		row.configure(fish, camera)
-		row.player_hit.connect(stage._on_pink_shark_hit)
+		row.player_hit.connect(stage._on_pink_shark_hit.bind(true))
 		rows.append(row)
 		var warning = Sprite2D.new()
 		warning.texture = WARNING

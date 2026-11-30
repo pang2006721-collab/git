@@ -1,5 +1,13 @@
 [gd_scene format=3 uid="uid://c5f8o4chrpmk6"]
 
+[ext_resource type="Script" path="res://modules/tutorial/sky_ascent_hint.gd" id="sky_ascent_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/ocean_stagnation_hint.gd" id="ocean_stagnation_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/vine_position_hint.gd" id="vine_position_hint"]
+
+[ext_resource type="Script" path="res://modules/tutorial/bee_death_hint.gd" id="bee_death_hint"]
+
 [ext_resource type="Shader" path="res://shaders/hell_embedded_step_join.gdshader" id="step_join_shader"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/sky_checkpoint.tscn" id="sky_checkpoint"]
@@ -1603,3 +1611,17 @@ script = ExtResource("sky_shift_hint")
 script = ExtResource("platform_preview")
 
 [node name="SkyCheckpoint" parent="." instance=ExtResource("sky_checkpoint")]
+
+[node name="BeeDeathHint" type="CanvasLayer" parent="."]
+script = ExtResource("bee_death_hint")
+
+[node name="VinePositionHint" type="CanvasLayer" parent="."]
+script = ExtResource("vine_position_hint")
+
+[node name="OceanStagnationHint" type="CanvasLayer" parent="."]
+script = ExtResource("ocean_stagnation_hint")
+body_path = NodePath("OceanLink/FishStage/Fish")
+
+[node name="SkyAscentHint" type="CanvasLayer" parent="."]
+script = ExtResource("sky_ascent_hint")
+body_path = NodePath("OceanLink/FishStage/JungleLayout/Bird")

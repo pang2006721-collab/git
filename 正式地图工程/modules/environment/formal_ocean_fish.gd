@@ -2,6 +2,7 @@ extends Node2D
 ## 仅装配旧鱼角色、附身和游泳程序；原海图与地形仍由正式场景提供。
 @export var shark_surface_safe_depth: float = 1200.0
 var active: bool = false
+var stagnation_hit: bool = false
 var _spawn: Vector2
 @onready var level: Node2D = get_parent().get_parent()
 @onready var fish: CharacterBody2D = $Fish
@@ -79,11 +80,13 @@ func _on_final_shark_hit(direction: Vector2) -> void:
 	level.die(&"shark")
 
 
-func _on_pink_shark_hit(direction: Vector2) -> void:
+func _on_pink_shark_hit(direction: Vector2, from_height_pressure: bool = false) -> void:
 	if not $Pacing.damage_allowed():
 		return
 	$SharkKnockback.impact_direction = direction
+	stagnation_hit = from_height_pressure
 	level.die(&"pink_shark")
+	stagnation_hit = false
 
 
 func _on_boss_net_hit(direction: Vector2) -> void:

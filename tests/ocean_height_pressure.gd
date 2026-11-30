@@ -15,10 +15,10 @@ func run():
     var pressure=stage.get_node("HeightPressure")
     var fish=stage.fish
     fish.global_position=game.to_global(Vector2(960,37000))
-    for i in 59:pressure.update(.1,true)
-    check(pressure.warning_remaining==0,"No attack before six seconds")
+    for i in 39:pressure.update(.1,true)
+    check(pressure.warning_remaining==0,"No attack before four seconds")
     pressure.update(.11,true)
-    check(pressure.warning_remaining>0 and pressure.warnings[0].visible,"Six seconds starts visible warning")
+    check(pressure.warning_remaining>0 and pressure.warnings[0].visible,"Four seconds starts visible warning")
     var fixed_y=fish.global_position.y
     fish.global_position.y-=200
     pressure.update(1.01,true)
@@ -39,27 +39,27 @@ func run():
     pressure.reset()
     fish.global_position.y=37000
     pressure.update(.1,true)
-    for i in 59:
+    for i in 39:
         fish.global_position.y=37000+200*(1+i%2)
         pressure.update(.1,true)
     pressure.update(.11,true)
-    check(pressure.warning_remaining>0,"Moving down and oscillating below the record cannot reset six seconds")
+    check(pressure.warning_remaining>0,"Moving down and oscillating below the record cannot reset four seconds")
     pressure.reset()
     fish.global_position.y=37000
-    pressure.update(5,true)
+    pressure.update(3,true)
     fish.global_position.y=36990
     pressure.update(.1,true)
-    pressure.update(5.8,true)
-    check(pressure.warning_remaining==0,"A genuine new highest point restarts the six second timer")
+    pressure.update(3.8,true)
+    check(pressure.warning_remaining==0,"A genuine new highest point restarts the four second timer")
     pressure.update(.11,true)
-    check(pressure.warning_remaining>0,"Six seconds without another record triggers warning")
+    check(pressure.warning_remaining>0,"Four seconds without another record triggers warning")
     pressure.reset()
-    pressure.update(5,true)
+    pressure.update(3,true)
     pressure.update(.1,false)
     pressure.update(1.1,true)
     check(pressure.warning_remaining==0,"Protection clears accumulated dwell")
     pressure.reset()
-    pressure.update(6.1,true)
+    pressure.update(4.1,true)
     pressure.update(.1,false)
     check(not pressure.warnings[0].visible and not pressure.wave_active,"Transition cancels pending warning")
     print("OCEAN_HEIGHT_PRESSURE_FAILURES=",failures.size())

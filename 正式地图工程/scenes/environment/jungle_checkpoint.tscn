@@ -1,9 +1,8 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://modules/environment/jungle_checkpoint.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/art/jungle/checkpoint/diamond.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/art/jungle/checkpoint/binding.png" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/environment/checkpoint_branch.tscn" id="4"]
 
 [ext_resource type="Shader" path="res://shaders/jungle_binding_outline.gdshader" id="outline"]
 
@@ -44,11 +43,11 @@ texture = SubResource("Binding")
 [node name="Contact" type="Marker2D" parent="."]
 position = Vector2(0,23)
 
-[node name="Branch" parent="." instance=ExtResource("4")]
 
 [node name="Attention" type="Sprite2D" parent="."]
 visible = false
-z_index = 20
+z_index = 30
+z_as_relative = false
 position = Vector2(-70, -65)
 scale = Vector2(0.6, 0.6)
 material = SubResource("WhiteInk")

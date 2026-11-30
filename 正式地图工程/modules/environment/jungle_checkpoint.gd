@@ -1,10 +1,10 @@
 extends Node2D
-## 主藤蔓上的静止绑钻；碰触崩开绑藤，复活落在短暂承重的小树枝上。
+## 主藤蔓上的静止绑钻；碰触崩开绑藤，复活回到下方现有地面。
 signal activated
 @export var map_position: Vector2 = Vector2(1080, 28962)
 @export var trigger_radius: float = 105.0
 @export var float_lift: float = 90.0
-@export var branch_offset: Vector2 = Vector2(-200, 250)
+@export var respawn_x: float = 880.0
 @export var respawn_grace_seconds: float = 1.5
 var active: bool = false
 var grace_remaining: float = 0.0
@@ -19,7 +19,6 @@ var _motion: Tween
 
 func _ready() -> void:
 	global_position = level.to_global(map_position)
-	$Branch.position = branch_offset
 
 
 func _physics_process(_delta: float) -> void:
@@ -124,15 +123,20 @@ func restore_player() -> void:
 	body.get_node("Input").clear()
 	body.get_node("Movement").enabled = true
 	body.get_node("Movement").reset()
-	body.global_position = $Branch.global_position + Vector2(0, -8)
+	body.global_position = ground_respawn_position()
 	body.reset_physics_interpolation()
 	body.show()
 	level.player = body
-	$Branch.prepare(body)
 	level.camera.set_follow_target(body, true)
 	layout._update_nearby()
 
 
 func finish_return() -> void:
 	grace_remaining = respawn_grace_seconds
-	$Branch.arm()
+
+
+func ground_respawn_position() -> Vector2:
+	# 地面会按现有岸线对齐，读取真实碰撞上沿，避免重生埋地或回到水里。
+	var floor_shape: CollisionShape2D = layout.get_node("JungleFloor/Collision")
+	var top: Vector2 = floor_shape.to_global(Vector2(0, -floor_shape.shape.size.y * .5))
+	return Vector2(layout.to_global(Vector2(respawn_x, 0)).x, top.y - 2.0)

@@ -26,6 +26,9 @@ func _ready() -> void:
 	layer = 80
 	art = Sprite2D.new()
 	art.name = "OffenseHint"
+	var outline := ShaderMaterial.new()
+	outline.shader = preload("res://shaders/bee_hint_outline.gdshader")
+	art.material = outline
 	add_child(art)
 	level.died.connect(_on_death)
 	flow.retry_finished.connect(_on_retry_finished)

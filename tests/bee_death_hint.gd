@@ -48,6 +48,14 @@ func run():
         await create_timer(.6).timeout
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png("C:/Users/14930/Documents/Codex/2026-11-18/m/bee-offense-hint.png")
+        settings.language_index=3
+        settings.changed.emit()
+        hint.sample(hint.age)
+        await RenderingServer.frame_post_draw
+        root.get_texture().get_image().save_png("C:/Users/14930/Documents/Codex/2026-11-18/m/bee-offense-hint-es.png")
+        settings.language_index=0
+        settings.changed.emit()
+        hint.sample(hint.age)
     hint._process(4.8)
     check(hint.visible,"Tip remains visible while the five second reading interval continues")
     hint._process(.5)

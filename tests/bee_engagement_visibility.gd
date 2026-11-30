@@ -35,13 +35,17 @@ func run():
   var warned:=false
   var attacked:=false
   var shot_before:int=shots[0]
-  for tick in 600:
+  var visible_circling:float=0.0
+  for tick in 1000:
    await physics_frame
    body.global_position+=Vector2(0,-350.0/120)
    game.camera.global_position=body.global_position
+   if bee.mode==bee.Mode.FLYING and encounter.is_on_screen(bee.global_position) and bee.global_position.distance_to(encounter.target_position())<650:
+    visible_circling+=1.0/120
    bee._physics_process(1.0/120)
    if bee.is_queued_for_deletion():break
    if bee.mode==bee.Mode.WINDUP:
+    check(visible_circling>=2.99,"Three visible circling seconds precede either bee warning")
     warned=true
     check(encounter.is_on_screen(bee.global_position),"Bee warning happens visibly")
    if bee.mode==bee.Mode.DARTING or shots[0]>shot_before:
@@ -63,6 +67,16 @@ func run():
  bee.global_position=game.camera.global_position+Vector2(-200,-120)
  bee._physics_process(.01)
  check(is_zero_approx(bee._offscreen_elapsed),"Returning visibly resets offscreen lifetime")
+ var lost_position:Vector2
+ bee.velocity=Vector2.ZERO
+ for tick in 10:
+  bee.global_position=game.camera.global_position+Vector2(0,-1200)
+  lost_position=bee.global_position
+  bee._physics_process(.1)
+  check(bee.global_position.distance_to(lost_position)<.01,"A previously seen bee loses target instead of chasing the descending player offscreen")
+ bee.global_position=game.camera.global_position+Vector2(-200,-120)
+ bee._physics_process(.01)
+ check(is_zero_approx(bee._offscreen_elapsed),"Reentering before timeout restores the bee")
  for tick in 29:
   bee.global_position=game.camera.global_position+Vector2(2500,0)
   bee._physics_process(.1)

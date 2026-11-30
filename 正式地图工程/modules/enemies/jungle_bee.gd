@@ -8,7 +8,7 @@ const ART2 = preload("res://assets/art/jungle/formal/bee2.png")
 var art_scale: float = .52
 const ART = preload("res://assets/art/jungle/formal/bee.png")
 enum Mode { EMERGING, FLYING, WINDUP, DARTING, RECOVERING, DEFLECTED }
-@export var attack_interval: float = 3.5
+@export var attack_interval: float = 3.0
 @export var warning_seconds: float = .55
 @export var dart_tracking_seconds: float = .82
 @export var dart_turn_rate: float = 6.0
@@ -19,14 +19,16 @@ var encounter: Node
 var mode: Mode = Mode.EMERGING
 var elapsed: float = 0
 var lifetime: float = 0
-var cooldown: float = .65
+var cooldown: float = 3.0
 var _offscreen_elapsed: float = 0.0
+var _has_been_seen: bool = false
 var flight: Node
 var visual: Sprite2D
 var _aim := Vector2.ZERO
 var _dart_velocity := Vector2.ZERO
 var _hit: bool = false
 func _ready() -> void:
+    cooldown=attack_interval
     collision_layer=0
     collision_mask=32
     motion_mode=MOTION_MODE_FLOATING
@@ -66,12 +68,30 @@ func _physics_process(delta: float) -> void:
     var last_target: Vector2 = target if not _previous_target.is_finite() or _previous_target.distance_to(target)>500 else _previous_target
     _previous_target=target
     if encounter.is_visible_in_view(global_position):
+        _has_been_seen=true
         _offscreen_elapsed=0.0
     else:
         _offscreen_elapsed+=delta
         if _offscreen_elapsed>=encounter.offscreen_despawn_seconds:
             queue_free()
             return
+    if _has_been_seen and _offscreen_elapsed>0.0 and mode!=Mode.DEFLECTED:
+        if _offscreen_elapsed<=delta+.0001: cooldown=attack_interval
+        # 玩家甩开后不再隔着屏幕追踪；已发出的冲刺完成原方向，其他状态停留退场。
+        if mode==Mode.DARTING:
+            velocity=_dart_velocity
+            move_and_slide()
+            if elapsed>=dart_seconds:
+                cooldown=attack_interval
+                _set_mode(Mode.FLYING)
+        else:
+            if mode!=Mode.FLYING:
+                cooldown=attack_interval
+                _set_mode(Mode.FLYING)
+            velocity=velocity.move_toward(Vector2.ZERO,delta*600)
+            move_and_slide()
+        _pose(delta)
+        return
     if mode==Mode.DEFLECTED:
         _tick_deflection(delta)
         return
@@ -94,11 +114,12 @@ func _physics_process(delta: float) -> void:
         if elapsed>=.45: _set_mode(Mode.FLYING)
     elif mode==Mode.FLYING:
         # 落后于玩家或离屏时先追到画面内的出手位置，避免慢速绕飞一直追不上。
-        if not encounter.is_on_screen(global_position) or global_position.distance_to(target)>650:
+        var circling: bool=encounter.is_on_screen(global_position) and global_position.distance_to(target)<650
+        if not circling:
             flight.enter_tick(self,encounter.approach_position(global_position),delta)
         else:
             flight.tick(self,target,encounter.flight_bounds(),delta,encounter.enemies())
-        cooldown-=delta
+            cooldown-=delta
         if cooldown<=0 and global_position.distance_to(target)<650 and encounter.is_on_screen(global_position):
             _aim=target
             _set_mode(Mode.WINDUP)
@@ -109,7 +130,7 @@ func _physics_process(delta: float) -> void:
         velocity=velocity.move_toward(Vector2.ZERO,delta*1100)
         move_and_slide()
         if not encounter.is_on_screen(global_position):
-            cooldown=.6
+            cooldown=attack_interval
             _set_mode(Mode.FLYING)
         elif elapsed>=warning_seconds:
             if ranged:

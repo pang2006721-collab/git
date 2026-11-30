@@ -13,25 +13,36 @@ var _jungle: Node2D
 var _entry_time := 0.0
 var _start := Vector2.ZERO
 var _travel: VerticalSceneTransition
-var sky:Node2D
+var sky: Node2D
+
+
 func _ready() -> void:
 	_jungle = get_parent()
-	sky=$Sky
+	sky = $Sky
 	_travel = VerticalSceneTransition.new()
 	add_child(_travel)
-	_travel.finished.connect(func():
-		active = false
-		completed = true
-		$CanopyOccluder.hide()
-		sky.set_camera(camera)
-		sky.begin(_jungle.squirrel,_start.x)
-		arrived.emit())
+	_travel.finished.connect(
+		func():
+			active = false
+			completed = true
+			$CanopyOccluder.hide()
+			sky.set_camera(camera)
+			sky.begin(_jungle.squirrel, _start.x)
+			arrived.emit()
+	)
+
+
 func _physics_process(delta: float) -> void:
 	if camera == null or completed:
 		return
 	var body: CharacterBody2D = _jungle.squirrel
 	if not active:
-		if not _jungle.host.claimed or body.position.y > entry_y or body.position.x < entry_region.x or body.position.x > entry_region.y:
+		if (
+			not _jungle.host.claimed
+			or body.position.y > entry_y
+			or body.position.x < entry_region.x
+			or body.position.x > entry_region.y
+		):
 			return
 		active = true
 		_start = body.position
@@ -47,7 +58,9 @@ func _physics_process(delta: float) -> void:
 	elif not _travel.active:
 		body.hide()
 		sky.set_camera(camera)
-		_travel.travel(camera, sky.to_global(Vector2(960,sky.canopy_y(_start.x)-170)))
+		_travel.travel(camera, sky.to_global(Vector2(960, sky.canopy_y(_start.x) - 170)))
+
+
 func reset() -> void:
 	_travel.cancel()
 	sky.reset()

@@ -5,8 +5,10 @@ var output_camera: Camera2D
 var enabled: bool = false
 @onready var source: Camera2D = get_node(source_path)
 
+
 func _ready() -> void:
 	process_priority = 50
+
 
 func _process(_delta: float) -> void:
 	if enabled and is_instance_valid(output_camera):

@@ -35,14 +35,16 @@ func _process(delta: float) -> void:
 	var remaining := minf(delta, 0.1)
 	while remaining > 0.0:
 		var step := minf(remaining, 1.0 / 120.0)
-		_spring_velocity += ((Vector2.ONE - _spring_position) * 180.0 - _spring_velocity * 14.0) * step
+		_spring_velocity += (
+			((Vector2.ONE - _spring_position) * 180.0 - _spring_velocity * 14.0) * step
+		)
 		_spring_position += _spring_velocity * step
 		remaining -= step
 	scale = _spring_position
 	var direction := _reader.get_visual_direction()
 	if _reader.external_control and _reader.use_analog_thrust:
 		# 巡游根据实际速度摆身；刹车推力的正负不应使鱼来回翻面。
-		direction = _body.velocity/90.0
+		direction = _body.velocity / 90.0
 	var axis := direction.x
 	if absf(axis) > 0.05:
 		_facing = signf(axis)
@@ -52,7 +54,9 @@ func _process(delta: float) -> void:
 	var angle := atan2(vertical_input, maxf(absf(axis), 0.6)) * _facing
 	angle = clampf(angle, -deg_to_rad(max_bank_degrees), deg_to_rad(max_bank_degrees))
 	if _reader.external_control and _reader.use_analog_thrust:
-		rotation = rotate_toward(rotation,angle,deg_to_rad(patrol_bank_speed_degrees)*minf(delta,1.0/30.0))
+		rotation = rotate_toward(
+			rotation, angle, deg_to_rad(patrol_bank_speed_degrees) * minf(delta, 1.0 / 30.0)
+		)
 	else:
 		rotation = lerp_angle(rotation, angle, 1.0 - exp(-turn_response * delta))
 

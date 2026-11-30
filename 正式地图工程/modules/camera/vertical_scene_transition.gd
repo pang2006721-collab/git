@@ -16,12 +16,14 @@ var _end: Vector2
 var _entry_zoom: Vector2
 var _prepare_time: float = 0.0
 
+
 func prepare(shared_camera: FollowCamera, normal_zoom: Vector2 = Vector2.ONE) -> void:
 	camera = shared_camera
 	rest_zoom = normal_zoom
 	_entry_zoom = camera.zoom
 	_prepare_time = 0.0
 	preparing = true
+
 
 func travel(shared_camera: FollowCamera, destination: Vector2) -> void:
 	camera = shared_camera
@@ -36,6 +38,7 @@ func travel(shared_camera: FollowCamera, destination: Vector2) -> void:
 	camera.clear_impulse()
 	camera.set_process(false)
 
+
 func cancel() -> void:
 	active = false
 	if is_instance_valid(camera):
@@ -43,6 +46,7 @@ func cancel() -> void:
 			camera.zoom = rest_zoom
 		camera.set_process(true)
 	preparing = false
+
 
 func _process(delta: float) -> void:
 	if preparing:

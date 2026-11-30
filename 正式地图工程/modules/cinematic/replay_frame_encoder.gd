@@ -3,9 +3,11 @@ extends RefCounted
 var image: Image
 var jpeg := PackedByteArray()
 
+
 func _init(frame: Image) -> void:
-    image = frame
+	image = frame
+
 
 func encode() -> void:
-    jpeg = image.save_jpg_to_buffer(.76)
-    image = null
+	jpeg = image.save_jpg_to_buffer(.76)
+	image = null

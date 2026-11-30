@@ -19,12 +19,14 @@ var _brake_travelled: float = 0.0
 @onready var strata: Node2D = get_node(strata_path)
 @onready var opening_map: Node2D = get_node(map_path)
 
+
 func _ready() -> void:
 	_map_origin = strata.loop_origin + maxf(loop_pages_before_exit, 1) * strata.page_height
 	# StopFrame 决定最终构图，地图左边缘始终在屏幕左侧。
 	var frame: Marker2D = opening_map.get_node("StopFrame")
 	_target_distance = _map_origin + frame.position.y - (strata.loop_origin + 540.0)
 	_place_map()
+
 
 func advance(pixels: float, incoming_speed: float, delta: float) -> float:
 	if finished:
@@ -53,11 +55,13 @@ func advance(pixels: float, incoming_speed: float, delta: float) -> float:
 		arrived.emit()
 	return current_speed
 
+
 func _move(pixels: float) -> void:
 	var step := maxf(pixels, 0.0)
 	_travelled += step
 	strata.advance(step)
 	_place_map()
+
 
 func _place_map() -> void:
 	opening_map.position = Vector2(0, _map_origin - _travelled)

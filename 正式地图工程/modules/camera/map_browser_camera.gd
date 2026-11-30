@@ -7,6 +7,7 @@ signal view_moved(center: Vector2)
 @export var start_at_bottom: bool = true
 var target_y: float
 
+
 func _ready() -> void:
 	process_priority = -20
 	position_smoothing_enabled = false
@@ -20,25 +21,32 @@ func _ready() -> void:
 	make_current()
 	force_update_scroll()
 
+
 func _half_height() -> float:
 	return get_viewport_rect().size.y * 0.5 / zoom.y
+
 
 func _top() -> float:
 	return map_bounds.position.y + _half_height()
 
+
 func _bottom() -> float:
 	return maxf(_top(), map_bounds.end.y - _half_height())
+
 
 func scroll_by(pixels: float) -> void:
 	target_y = clampf(target_y + pixels, _top(), _bottom())
 
+
 func go_to_edge(to_top: bool) -> void:
 	target_y = _top() if to_top else _bottom()
+
 
 func jump_to(y: float) -> void:
 	target_y = clampf(y, _top(), _bottom())
 	position.y = target_y
 	force_update_scroll()
+
 
 func _process(delta: float) -> void:
 	target_y = clampf(target_y, _top(), _bottom())

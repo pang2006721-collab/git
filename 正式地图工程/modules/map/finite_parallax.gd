@@ -10,9 +10,11 @@ extends Node2D
 @export var enabled: bool = true
 var camera: Camera2D
 
+
 func _ready() -> void:
 	process_priority = 220
 	camera = get_node_or_null(camera_path) as Camera2D
+
 
 func offset_at(camera_y: float) -> float:
 	if not enabled:
@@ -21,11 +23,16 @@ func offset_at(camera_y: float) -> float:
 	var blend := minf(boundary_blend, (region_bottom - region_top) * 0.25)
 	var weight := smoothstep(region_top, region_top + blend, camera_y)
 	weight *= 1.0 - smoothstep(region_bottom - blend, region_bottom, camera_y)
-	return clampf((camera_y - anchor) * (1.0 - scroll_ratio), -maximum_offset, maximum_offset) * weight
+	return (
+		clampf((camera_y - anchor) * (1.0 - scroll_ratio), -maximum_offset, maximum_offset) * weight
+	)
+
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(camera):
-		position.y = offset_at(camera.global_position.y - get_parent().get_parent().global_position.y)
+		position.y = offset_at(
+			camera.global_position.y - get_parent().get_parent().global_position.y
+		)
 
 
 func set_camera(display_camera: Camera2D) -> void:

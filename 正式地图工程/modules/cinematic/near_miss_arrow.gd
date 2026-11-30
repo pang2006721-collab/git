@@ -15,14 +15,17 @@ var _rest_angle: float = 0.0
 var surface_target: Node2D
 var attached_z_index: int = 1
 
+
 func aim_at_surface(target: Node2D, landing_z_index: int) -> void:
 	surface_target = target
 	attached_z_index = landing_z_index
 	# 柱子在视差更新后才确定本帧位置，箭在它之后更新。
 	process_priority = 230
 
+
 func _ready() -> void:
 	process_priority = 6
+
 
 func launch(from: Vector2, to: Vector2) -> void:
 	start_point = from
@@ -30,6 +33,7 @@ func launch(from: Vector2, to: Vector2) -> void:
 	global_position = from
 	flying = true
 	_apply_flight(0.0)
+
 
 func _process(delta: float) -> void:
 	if flying:
@@ -54,9 +58,10 @@ func _process(delta: float) -> void:
 		if rest_time >= rest_duration + 0.3:
 			queue_free()
 
+
 func _apply_flight(u: float) -> void:
 	if is_instance_valid(surface_target):
 		end_point = surface_target.global_position
-	global_position = start_point.lerp(end_point,u) - Vector2(0,4.0 * arc_height * u * (1.0-u))
-	var tangent: Vector2 = end_point - start_point - Vector2(0,4.0 * arc_height * (1.0-2.0*u))
+	global_position = start_point.lerp(end_point, u) - Vector2(0, 4.0 * arc_height * u * (1.0 - u))
+	var tangent: Vector2 = end_point - start_point - Vector2(0, 4.0 * arc_height * (1.0 - 2.0 * u))
 	rotation = tangent.angle() - deg_to_rad(artwork_angle_degrees)

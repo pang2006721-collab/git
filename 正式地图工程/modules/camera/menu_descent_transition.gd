@@ -19,11 +19,13 @@ var _launch_time: float = 0.0
 @onready var strata: Node2D = get_node(strata_path)
 @onready var arrival: Node = get_node_or_null(arrival_path)
 
+
 func start() -> void:
 	if state != State.IDLE:
 		return
 	state = State.CHARGE
 	elapsed = 0.0
+
 
 func _process(delta: float) -> void:
 	if state == State.IDLE or state == State.ARRIVED:
@@ -57,6 +59,7 @@ func _process(delta: float) -> void:
 	else:
 		camera.position.y = y
 
+
 func _advance_loop(pixels: float, delta: float) -> void:
 	if is_instance_valid(arrival):
 		current_speed = arrival.advance(pixels, current_speed, delta)
@@ -65,12 +68,16 @@ func _advance_loop(pixels: float, delta: float) -> void:
 	else:
 		strata.advance(pixels)
 
+
 func _speed_at(time: float) -> float:
 	var duration := maxf(acceleration_duration, 0.001)
 	if time < duration:
 		return descent_speed * smoothstep(0.0, duration, time)
-	return minf(maxf(maximum_speed, descent_speed),
-		descent_speed + maxf(ongoing_acceleration, 0.0) * (time - duration))
+	return minf(
+		maxf(maximum_speed, descent_speed),
+		descent_speed + maxf(ongoing_acceleration, 0.0) * (time - duration)
+	)
+
 
 func _distance_at(time: float) -> float:
 	# 统一用解析积分计算全程距离，进入循环和达到最高速度时都不重置运动。
@@ -83,4 +90,9 @@ func _distance_at(time: float) -> float:
 		return distance + descent_speed * tail
 	var cap := maxf(maximum_speed, descent_speed)
 	var accelerating := minf(tail, (cap - descent_speed) / acceleration)
-	return distance + descent_speed * accelerating + 0.5 * acceleration * accelerating * accelerating + cap * (tail - accelerating)
+	return (
+		distance
+		+ descent_speed * accelerating
+		+ 0.5 * acceleration * accelerating * accelerating
+		+ cap * (tail - accelerating)
+	)

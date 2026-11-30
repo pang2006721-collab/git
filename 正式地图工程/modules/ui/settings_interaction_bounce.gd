@@ -4,17 +4,21 @@ var _motions: Dictionary = {}
 var _last_pulse: Dictionary = {}
 var pulse_count: int = 0
 
+
 func pulse(art: Control, strength: float = 0.14, interval: float = 0.0) -> void:
 	var now := Time.get_ticks_msec() * 0.001
-	if now - float(_last_pulse.get(art, -100.0)) < interval: return
+	if now - float(_last_pulse.get(art, -100.0)) < interval:
+		return
 	_last_pulse[art] = now
 	art.pivot_offset = art.size * 0.5
 	_motions[art] = {"shape": 1.0 - strength, "speed": 0.0}
 	pulse_count += 1
 	_apply(art, 1.0 - strength)
 
+
 func _apply(art: Control, shape: float) -> void:
 	art.scale = Vector2(1.0 / shape, shape)
+
 
 func _process(delta: float) -> void:
 	for art in _motions.keys():
@@ -34,8 +38,10 @@ func _process(delta: float) -> void:
 			art.scale = Vector2.ONE
 			_motions.erase(art)
 
+
 func reset() -> void:
 	for art in _motions:
-		if is_instance_valid(art): art.scale = Vector2.ONE
+		if is_instance_valid(art):
+			art.scale = Vector2.ONE
 	_motions.clear()
 	_last_pulse.clear()

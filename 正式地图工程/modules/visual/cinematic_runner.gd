@@ -11,9 +11,11 @@ var running: bool = false
 var elapsed: float = 0.0
 @onready var visual: Node2D = $Visual
 
+
 func start() -> void:
 	running = true
 	visible = true
+
 
 func _process(delta: float) -> void:
 	if not running:
@@ -28,5 +30,7 @@ func _process(delta: float) -> void:
 	var since_landing: float = fmod(phase + 1.0 - flight, 1.0)
 	var contact: float = exp(-since_landing * 22.0)
 	visual.position.y = -hop_height * hop
-	visual.scale = Vector2(1.0 + squash * contact - squash * 0.35 * hop, 1.0 - squash * contact + squash * 0.35 * hop)
+	visual.scale = Vector2(
+		1.0 + squash * contact - squash * 0.35 * hop, 1.0 - squash * contact + squash * 0.35 * hop
+	)
 	visual.rotation = -0.025 * sin(phase * TAU)

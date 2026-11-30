@@ -6,13 +6,20 @@ extends Node
 @export var shot_follow_rate: float = 2.4
 var _center := Vector2.ZERO
 var _clock: float = 0.0
+
+
 func reset(anchor: Vector2) -> void:
-    _center = anchor
-    _clock = 0.0
+	_center = anchor
+	_clock = 0.0
+
+
 func advance(delta: float, anchor: Vector2) -> Vector2:
-    _clock += delta
-    # Camera changes guide the flight area gradually, never pin the eagle to a pixel.
-    _center = _center.lerp(anchor, 1.0 - exp(-shot_follow_rate * delta))
-    var phase := _clock * TAU / maxf(cycle_seconds, 2.0)
-    var entrance := smoothstep(0.0, 1.5, _clock)
-    return _center + Vector2(sin(phase) * horizontal_radius, sin(phase * 2.0) * vertical_radius) * entrance
+	_clock += delta
+	# Camera changes guide the flight area gradually, never pin the eagle to a pixel.
+	_center = _center.lerp(anchor, 1.0 - exp(-shot_follow_rate * delta))
+	var phase := _clock * TAU / maxf(cycle_seconds, 2.0)
+	var entrance := smoothstep(0.0, 1.5, _clock)
+	return (
+		_center
+		+ Vector2(sin(phase) * horizontal_radius, sin(phase * 2.0) * vertical_radius) * entrance
+	)

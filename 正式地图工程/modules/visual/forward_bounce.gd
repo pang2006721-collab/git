@@ -9,8 +9,10 @@ var _shape: Vector2 = Vector2.ONE
 var _shape_velocity: Vector2 = Vector2.ZERO
 @onready var runner: Node2D = get_node(runner_path)
 
+
 func _ready() -> void:
 	process_priority = 1
+
 
 func _process(delta: float) -> void:
 	if not runner.running:

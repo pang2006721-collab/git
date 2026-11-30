@@ -10,8 +10,10 @@ var enabled: bool = false
 @onready var camera: Camera2D = get_node(camera_path)
 @onready var map: Node2D = get_node(map_path)
 
+
 func _ready() -> void:
 	enabled = get_parent().get_parent() == get_tree().root
+
 
 func _process(_delta: float) -> void:
 	if not enabled:

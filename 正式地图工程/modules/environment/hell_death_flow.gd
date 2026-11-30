@@ -22,6 +22,7 @@ var _return_tween: Tween
 @onready var streamer: Node = get_node("../TextureStreamer")
 @onready var entry: Node = get_node("../WallEntry")
 
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = 20
@@ -41,12 +42,14 @@ func _ready() -> void:
 	overlay.home_requested.connect(_home)
 	entry.control_ready.connect(_entry_finished)
 
+
 func _on_death() -> void:
 	if state != State.PLAYING:
 		return
 	_death_stage = _stage_at_death()
 	state = State.DEAD
 	_freeze.call_deferred()
+
 
 func _stage_at_death() -> StringName:
 	var record: Node = level.get_node("RunRetrospective")
@@ -57,6 +60,7 @@ func _stage_at_death() -> StringName:
 		return &"ocean"
 	return result
 
+
 func _freeze() -> void:
 	_saved_mode = level.process_mode
 	_saved_output_mode = output.process_mode
@@ -66,7 +70,10 @@ func _freeze() -> void:
 	output.process_mode = Node.PROCESS_MODE_ALWAYS
 	streamer.process_mode = Node.PROCESS_MODE_ALWAYS
 	impact_shake.play(camera, level.death_reason == &"fall")
-	if level.death_reason == &"hail" and level.player == level.get_node("OceanLink/FishStage/JungleLayout/Bird"):
+	if (
+		level.death_reason == &"hail"
+		and level.player == level.get_node("OceanLink/FishStage/JungleLayout/Bird")
+	):
 		await bird_death.play(level.player, camera)
 	elif level.death_reason == &"stranded":
 		await level.get_node("OceanLink/FishStage/ShoreExit").play_death()
@@ -74,15 +81,17 @@ func _freeze() -> void:
 		await level.get_node("OceanLink/Breath").play_death()
 	elif level.death_reason == &"tentacle":
 		await level.get_node("OceanLink/FishStage/SideTentacle").play_death()
-	elif level.death_reason in [&"shark",&"pink_shark",&"jellyfish_net"]:
+	elif level.death_reason in [&"shark", &"pink_shark", &"jellyfish_net"]:
 		var knockback = level.get_node("OceanLink/FishStage/SharkKnockback")
 		await knockback.play(level.player, camera, knockback.impact_direction)
 	elif level.player == level.get_node("OceanLink/FishStage/JungleLayout/Squirrel"):
-		var squirrel_defeat=level.player.get_node("Defeat")
-		if squirrel_defeat.falling: await squirrel_defeat.finished
+		var squirrel_defeat = level.player.get_node("Defeat")
+		if squirrel_defeat.falling:
+			await squirrel_defeat.finished
 	elif level.player == level.demon:
 		await death_animation.play(level.demon, camera, level.get_node("Fork").held)
 	overlay.show_death(_death_stage)
+
 
 func _retry() -> void:
 	if state != State.DEAD:
@@ -108,17 +117,31 @@ func _retry() -> void:
 	var to: Vector2 = camera.global_position
 	var to_zoom: Vector2 = camera.zoom
 	camera.adopt_view(from, from_zoom)
-	var seconds := clampf(from.distance_to(to) / return_pixels_per_second, return_min_seconds, return_max_seconds)
+	var seconds := clampf(
+		from.distance_to(to) / return_pixels_per_second, return_min_seconds, return_max_seconds
+	)
 	_return_tween = create_tween().set_ignore_time_scale(true)
-	_return_tween.tween_method(func(u: float): camera.adopt_view(from.lerp(to, u), from_zoom.lerp(to_zoom, u)), 0.0, 1.0, seconds).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN_OUT)
+	(
+		_return_tween
+		. tween_method(
+			func(u: float): camera.adopt_view(from.lerp(to, u), from_zoom.lerp(to_zoom, u)),
+			0.0,
+			1.0,
+			seconds
+		)
+		. set_trans(Tween.TRANS_QUINT)
+		. set_ease(Tween.EASE_IN_OUT)
+	)
 	await _return_tween.finished
 	# 保留轻量预览作后备；最多等高清两秒，载入异常也不会卡死重来。
 	var waited := 0.0
 	while not streamer.is_view_ready() and waited < 2.0:
 		await get_tree().create_timer(0.05, true, false, true).timeout
 		waited += 0.05
-	if use_checkpoint: level.player.show()
-	else: level.demon.show()
+	if use_checkpoint:
+		level.player.show()
+	else:
+		level.demon.show()
 	state = State.ENTERING
 	level.process_mode = _saved_mode
 	output.process_mode = _saved_output_mode
@@ -133,6 +156,7 @@ func _retry() -> void:
 	else:
 		entry.play()
 
+
 func _entry_finished() -> void:
 	if state != State.ENTERING:
 		return
@@ -141,6 +165,7 @@ func _entry_finished() -> void:
 	camera.resume_follow_from_current_position(level.soul)
 	camera.set_process(true)
 	retry_finished.emit()
+
 
 func _home() -> void:
 	if state != State.DEAD:
@@ -154,11 +179,21 @@ func _home() -> void:
 	get_tree().root.add_child(transition)
 	transition.start()
 
+
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and (event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6] or event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6]):
+	if (
+		event is InputEventKey
+		and (
+			event.physical_keycode in [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6]
+			or event.keycode in [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6]
+		)
+	):
 		# 分段试玩入口由全局处理，死亡和回程阶段也允许直接切换。
 		return
 	if state != State.PLAYING and event is InputEventKey:
 		# 界面关闭后的回程也不允许首页 R/ESC 重载整段开场。
-		if state in [State.RETURNING, State.ENTERING, State.HOME] or (state == State.DEAD and not overlay.visible):
+		if (
+			state in [State.RETURNING, State.ENTERING, State.HOME]
+			or (state == State.DEAD and not overlay.visible)
+		):
 			get_viewport().set_input_as_handled()

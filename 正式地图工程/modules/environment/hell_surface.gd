@@ -1,4 +1,6 @@
 extends RefCounted
+
+
 ## 从编辑器保存的多边形求上表面，不修改多边形或碰撞节点。
 static func top_at(polygon: CollisionPolygon2D, world_x: float) -> Vector2:
 	var points := polygon.polygon
@@ -13,10 +15,11 @@ static func top_at(polygon: CollisionPolygon2D, world_x: float) -> Vector2:
 	for index in range(points.size()):
 		var a := polygon.to_global(points[index])
 		var b := polygon.to_global(points[(index + 1) % points.size()])
-		if is_equal_approx(a.x, b.x) or x < minf(a.x,b.x) or x > maxf(a.x,b.x):
+		if is_equal_approx(a.x, b.x) or x < minf(a.x, b.x) or x > maxf(a.x, b.x):
 			continue
-		top = minf(top, lerpf(a.y,b.y,(x-a.x)/(b.x-a.x)))
+		top = minf(top, lerpf(a.y, b.y, (x - a.x) / (b.x - a.x)))
 	return Vector2(world_x, top)
+
 
 static func landing_on(body: Node2D) -> Vector2:
 	var best := Vector2(INF, INF)
@@ -24,28 +27,38 @@ static func landing_on(body: Node2D) -> Vector2:
 		if not child is CollisionPolygon2D or child.disabled:
 			continue
 		var points: PackedVector2Array = child.polygon
-		if points.is_empty(): continue
+		if points.is_empty():
+			continue
 		var transform: Transform2D = child.global_transform
 		var cached: Dictionary = child.get_meta(&"landing_surface_cache", {})
 		var point: Vector2
 		if cached.get("points") == points and cached.get("transform") == transform:
 			point = cached.point
-		elif cached.get("points") == points and cached.transform.x == transform.x and cached.transform.y == transform.y:
+		elif (
+			cached.get("points") == points
+			and cached.transform.x == transform.x
+			and cached.transform.y == transform.y
+		):
 			# Pure platform travel preserves the surface shape; translate its landing point.
 			point = cached.point + transform.origin - cached.transform.origin
 			cached.point = point
 			cached.transform = transform
 		else:
 			var bounds := Rect2(transform * points[0], Vector2.ZERO)
-			for vertex in points: bounds = bounds.expand(transform * vertex)
+			for vertex in points:
+				bounds = bounds.expand(transform * vertex)
 			point = Vector2(INF, INF)
 			if bounds.size.x >= 90 and bounds.size.y <= 1500:
-				point = top_at(child, bounds.get_center().x) + Vector2(0,-3)
+				point = top_at(child, bounds.get_center().x) + Vector2(0, -3)
 			# Stored on the polygon, so freeing a level also frees its cache.
 			# Transform and geometry changes invalidate it, including moving platforms.
-			child.set_meta(&"landing_surface_cache", {"points":points,"transform":transform,"point":point})
-		if point.y < best.y: best = point
+			child.set_meta(
+				&"landing_surface_cache", {"points": points, "transform": transform, "point": point}
+			)
+		if point.y < best.y:
+			best = point
 	return best
+
 
 static func local_top_at(polygon: CollisionPolygon2D, level: Node2D, x: float) -> Vector2:
 	# 拼接准备阶段场景尚未入树，使用节点的局部变换链读取编辑后的地面。
@@ -58,8 +71,8 @@ static func local_top_at(polygon: CollisionPolygon2D, level: Node2D, x: float) -
 	var top := INF
 	for index in range(polygon.polygon.size()):
 		var a: Vector2 = transform * polygon.polygon[index]
-		var b: Vector2 = transform * polygon.polygon[(index+1)%polygon.polygon.size()]
-		if is_equal_approx(a.x,b.x) or x < minf(a.x,b.x) or x > maxf(a.x,b.x):
+		var b: Vector2 = transform * polygon.polygon[(index + 1) % polygon.polygon.size()]
+		if is_equal_approx(a.x, b.x) or x < minf(a.x, b.x) or x > maxf(a.x, b.x):
 			continue
-		top = minf(top,lerpf(a.y,b.y,(x-a.x)/(b.x-a.x)))
-	return Vector2(x,top)
+		top = minf(top, lerpf(a.y, b.y, (x - a.x) / (b.x - a.x)))
+	return Vector2(x, top)

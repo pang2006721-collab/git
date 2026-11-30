@@ -36,7 +36,13 @@ func _process(delta: float) -> void:
 	var remaining := minf(delta, 0.1)
 	while remaining > 0.0:
 		var step := minf(remaining, 1.0 / 120.0)
-		_spring_velocity += ((Vector2.ONE - _spring_position) * spring_stiffness - _spring_velocity * spring_damping) * step
+		_spring_velocity += (
+			(
+				(Vector2.ONE - _spring_position) * spring_stiffness
+				- _spring_velocity * spring_damping
+			)
+			* step
+		)
 		_spring_position += _spring_velocity * step
 		remaining -= step
 	var speed_ratio := clampf(absf(_motor.body.velocity.x) / _motor.move_speed, 0.0, 1.0)
@@ -82,6 +88,7 @@ func reset() -> void:
 	rotation = 0.0
 	_on_facing_changed(_motor.facing)
 
+
 func play_fork_recall_pulse() -> void:
-	_spring_position = Vector2(1.18,0.84)
-	_spring_velocity = Vector2(1.3,-1.3)
+	_spring_position = Vector2(1.18, 0.84)
+	_spring_velocity = Vector2(1.3, -1.3)

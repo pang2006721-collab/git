@@ -27,7 +27,9 @@ func _process(_delta: float) -> void:
 	if is_instance_valid(_camera):
 		var travel := _camera.global_position - _camera_origin
 		if align_vertical_edges and _camera is FollowCamera:
-			travel.y = _edge_aligned_y(_camera.global_position.y) - _edge_aligned_y(_camera_origin.y)
+			travel.y = (
+				_edge_aligned_y(_camera.global_position.y) - _edge_aligned_y(_camera_origin.y)
+			)
 		position = _origin + travel * motion_factor / global_scale
 
 
@@ -51,7 +53,9 @@ func reset_reference() -> void:
 	var art := get_node_or_null("Art") as Sprite2D
 	if art != null:
 		var rect := art.get_rect()
-		var start: Vector2 = get_parent().to_global(_origin + art.position + rect.position * art.scale)
+		var start: Vector2 = get_parent().to_global(
+			_origin + art.position + rect.position * art.scale
+		)
 		_art_world_bounds = Rect2(start, rect.size * art.scale * global_scale)
 	elif _camera is FollowCamera:
 		_art_world_bounds = _camera.world_bounds

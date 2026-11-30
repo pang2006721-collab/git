@@ -4,6 +4,7 @@ extends Node2D
 @export var page_size := Vector2(1920, 1745.454545)
 var layout_seed: int = 0
 
+
 func randomize_layout(seed_value: int) -> void:
 	layout_seed = seed_value
 	var rng := RandomNumberGenerator.new()
@@ -23,5 +24,7 @@ func randomize_layout(seed_value: int) -> void:
 		fossil.rotation = rng.randf_range(-0.16, 0.16)
 		fossil.flip_h = rng.randf() > 0.5
 		var margin := fossil.texture.get_width() * size * 0.5 + 100.0
-		fossil.position = Vector2(rng.randf_range(margin, page_size.x - margin),
-			(i + 0.5) * page_size.y / slots.size() + rng.randf_range(-60.0, 60.0))
+		fossil.position = Vector2(
+			rng.randf_range(margin, page_size.x - margin),
+			(i + 0.5) * page_size.y / slots.size() + rng.randf_range(-60.0, 60.0)
+		)

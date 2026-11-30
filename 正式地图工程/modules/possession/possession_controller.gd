@@ -47,7 +47,9 @@ func _ready() -> void:
 	_ghost_motor = soul.get_node("Movement") as PlatformerMotor
 	_ghost_reader = soul.get_node("Input") as PlatformerInput
 	_soul_visual = soul.get_node("Visual") as Node2D
-	_source_body = soul if source_body_path.is_empty() else get_node(source_body_path) as CharacterBody2D
+	_source_body = (
+		soul if source_body_path.is_empty() else get_node(source_body_path) as CharacterBody2D
+	)
 	if center_soul_artwork:
 		_art_anchor = -(_soul_visual.get_node("Sprite") as Sprite2D).position
 	if soul_initially_hidden:
@@ -97,7 +99,11 @@ func request_possession() -> bool:
 	_ghost_reader.clear()
 	_soul_visual.set_process(false)
 	soul.velocity = Vector2.ZERO
-	_start = _source_body.global_position + source_focus_offset if center_soul_artwork else soul.global_position
+	_start = (
+		_source_body.global_position + source_focus_offset
+		if center_soul_artwork
+		else soul.global_position
+	)
 	_end = _transfer_host.focus_position()
 	if center_soul_artwork:
 		soul.global_position = _start + _art_anchor
@@ -118,7 +124,9 @@ func _update_selection() -> void:
 		var host := node as PossessableHost
 		if host.claimed:
 			continue
-		var distance := (_source_body.global_position + source_focus_offset).distance_squared_to(host.focus_position())
+		var distance := (_source_body.global_position + source_focus_offset).distance_squared_to(
+			host.focus_position()
+		)
 		if distance <= nearest_distance:
 			nearest_distance = distance
 			nearest = host

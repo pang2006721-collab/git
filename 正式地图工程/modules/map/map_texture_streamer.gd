@@ -14,9 +14,11 @@ var _preview: Dictionary = {}
 var _resident: Dictionary = {}
 var _pending: Dictionary = {}
 
+
 func _ready() -> void:
 	_camera = get_node(camera_path)
 	_collect(get_node(map_root_path))
+
 
 func _collect(node: Node) -> void:
 	if node is Sprite2D and node.has_meta("full_texture"):
@@ -25,22 +27,35 @@ func _collect(node: Node) -> void:
 	for child in node.get_children():
 		_collect(child)
 
+
 func _near(chunk: Sprite2D, extra_margin: float = 0.0) -> bool:
 	var half := _camera.get_viewport_rect().size.y * 0.5 / _camera.zoom.y
 	var top := chunk.global_position.y
 	var height := float(chunk.get_meta("pixel_height"))
-	return top < _camera.global_position.y + half + preload_margin + extra_margin and top + height > _camera.global_position.y - half - preload_margin - extra_margin
+	return (
+		top < _camera.global_position.y + half + preload_margin + extra_margin
+		and top + height > _camera.global_position.y - half - preload_margin - extra_margin
+	)
+
 
 func _process(delta: float) -> void:
 	_scan_clock += delta
-	var view := Vector3(_camera.global_position.y, _camera.zoom.y, _camera.get_viewport_rect().size.y)
+	var view := Vector3(
+		_camera.global_position.y, _camera.zoom.y, _camera.get_viewport_rect().size.y
+	)
 	# A teleport/zoom scans immediately. Ordinary movement scans at 10 Hz;
 	# existing 1800px prefetch margin covers travel between scans.
-	if _scan_clock >= scan_interval or absf(view.x-_last_view.x)>preload_margin*.5 or view.y != _last_view.y or view.z != _last_view.z:
+	if (
+		_scan_clock >= scan_interval
+		or absf(view.x - _last_view.x) > preload_margin * .5
+		or view.y != _last_view.y
+		or view.z != _last_view.z
+	):
 		_scan_clock = 0.0
 		_last_view = view
 		_scan_chunks()
 	_poll_pending()
+
 
 func _scan_chunks() -> void:
 	for chunk in _chunks:
@@ -48,13 +63,15 @@ func _scan_chunks() -> void:
 			if not _resident.has(chunk) and not _pending.has(chunk):
 				var path: String = chunk.get_meta("runtime_texture", chunk.get_meta("full_texture"))
 				var error := ResourceLoader.load_threaded_request(path, "Texture2D")
-				if error == OK: _pending[chunk] = path
+				if error == OK:
+					_pending[chunk] = path
 		elif _resident.has(chunk) and not _near(chunk, retention_margin):
 			# Hysteresis prevents repeatedly releasing/reloading a tile at a boundary.
 			chunk.texture = _preview[chunk].texture
 			chunk.scale = _preview[chunk].scale
 			chunk.region_enabled = false
 			_resident.erase(chunk)
+
 
 func _poll_pending() -> void:
 	for chunk in _pending.keys():
@@ -70,7 +87,10 @@ func _poll_pending() -> void:
 				chunk.region_filter_clip_enabled = true
 				_resident[chunk] = true
 			_pending.erase(chunk)
-		elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		elif (
+			status == ResourceLoader.THREAD_LOAD_FAILED
+			or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE
+		):
 			push_error("地图高清切片载入失败：" + path)
 			_pending.erase(chunk)
 

@@ -19,6 +19,7 @@ var _speed_change: Tween
 var _pitch_shift: AudioEffectPitchShift
 var _bus_name: StringName
 
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var bus_index := AudioServer.bus_count
@@ -32,8 +33,10 @@ func _ready() -> void:
 	_player.bus = _bus_name
 	add_child(_player)
 
+
 func _exit_tree() -> void:
 	AudioServer.remove_bus(AudioServer.get_bus_index(_bus_name))
+
 
 func play_track(track: int) -> void:
 	if current_track == track:
@@ -49,6 +52,7 @@ func play_track(track: int) -> void:
 	_fade.tween_callback(_start_track.bind(track))
 	_fade.tween_property(_player, "volume_linear", db_to_linear(volume_db), fade_in_seconds)
 
+
 func _start_track(track: int) -> void:
 	var stream := load(TRACK_PATHS[track]).duplicate() as AudioStreamMP3
 	stream.loop = true
@@ -61,6 +65,7 @@ func _start_track(track: int) -> void:
 		_speed_change = create_tween()
 		_speed_change.tween_interval(10.0)
 		_speed_change.tween_method(_set_playback_speed, 1.2, 1.1, 1.0)
+
 
 func _set_playback_speed(speed: float) -> void:
 	_player.pitch_scale = speed

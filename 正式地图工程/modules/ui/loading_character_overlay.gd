@@ -17,6 +17,7 @@ var _finish_requested: bool = false
 var _dim_done: bool = false
 var _fade: Tween
 
+
 func _ready() -> void:
 	_actors = $Layout/Corner.get_children()
 	for actor in _actors:
@@ -24,6 +25,7 @@ func _ready() -> void:
 		actor.exited.connect(_actor_exited)
 	$Layout/Dim.color.a = 0.0
 	visible = false
+
 
 func begin_loading() -> void:
 	if state != State.IDLE:
@@ -42,15 +44,18 @@ func begin_loading() -> void:
 	for i in range(_actors.size()):
 		_actors[i].enter(i * stagger)
 
+
 func finish_loading() -> void:
 	if state == State.IDLE or state == State.EXITING:
 		return
 	_finish_requested = true
 
+
 func _actor_entered() -> void:
 	_entered_count += 1
 	if _entered_count == _actors.size():
 		state = State.LOADING
+
 
 func _process(delta: float) -> void:
 	if state == State.ENTERING or state == State.LOADING:
@@ -61,6 +66,7 @@ func _process(delta: float) -> void:
 			_actors[i].wave(_wave_time - i * wave_delay, maxf(wave_period, 0.8))
 		if _finish_requested and _elapsed >= minimum_loading_time:
 			_start_exit()
+
 
 func _start_exit() -> void:
 	state = State.EXITING
@@ -74,13 +80,16 @@ func _start_exit() -> void:
 	_fade.tween_property($Layout/Dim, "color:a", 0.0, maxf(0.55, stagger * (_actors.size() - 1)))
 	_fade.tween_callback(_dim_finished)
 
+
 func _actor_exited() -> void:
 	_exited_count += 1
 	_try_finish()
 
+
 func _dim_finished() -> void:
 	_dim_done = true
 	_try_finish()
+
 
 func _try_finish() -> void:
 	if not _dim_done or _exited_count != _actors.size():

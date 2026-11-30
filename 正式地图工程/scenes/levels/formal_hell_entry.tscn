@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c5f8o4chrpmk6"]
 
+[ext_resource type="Script" path="res://modules/tutorial/bee_death_hint.gd" id="bee_death_hint"]
+
 [ext_resource type="Shader" path="res://shaders/hell_embedded_step_join.gdshader" id="step_join_shader"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/sky_checkpoint.tscn" id="sky_checkpoint"]
@@ -1603,3 +1605,6 @@ script = ExtResource("sky_shift_hint")
 script = ExtResource("platform_preview")
 
 [node name="SkyCheckpoint" parent="." instance=ExtResource("sky_checkpoint")]
+
+[node name="BeeDeathHint" type="CanvasLayer" parent="."]
+script = ExtResource("bee_death_hint")

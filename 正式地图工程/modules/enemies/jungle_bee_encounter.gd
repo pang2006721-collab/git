@@ -1,6 +1,7 @@
 extends Node2D
 signal bee_spawned(bee: CharacterBody2D)
 signal stinger_fired
+signal defense_succeeded
 ## 蜂巢脱落信号只生成一只蜜蜂；蜜蜂留在世界坐标，不跟随落下的蜂巢。
 @export var enabled: bool = true
 @export var offscreen_despawn_seconds: float = 3.0
@@ -40,6 +41,7 @@ func _on_player_defeated() -> void:
 
 
 func bee_deflected() -> void:
+	defense_succeeded.emit()
 	body.get_node("AirSpin").play_deflect_pulse()
 
 

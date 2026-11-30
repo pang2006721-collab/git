@@ -3,7 +3,8 @@ extends Node
 signal teleported(from: Vector2, destination: Vector2)
 const BURST = preload("res://assets/art/characters/fish/abilities/teleport.png")
 @export var distance: float = 320.0
-@export var cooldown_seconds: float = 0.6
+# 从发动计时，包含 0.04 秒准备；瞬移结束后约 0.7 秒可再次使用。
+@export var cooldown_seconds: float = 0.74
 @export var anticipation_seconds: float = 0.04
 @export var minimum_distance: float = 12.0
 @export var camera_blend_seconds: float = 0.16

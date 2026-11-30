@@ -11,7 +11,7 @@ const REGIONS = {
 @export var thanks_center := Vector2(960, 10800)
 @export var logo_center := Vector2(960, 10970)
 @export var thanks_box := Vector2(920, 120)
-@export var logo_width: float = 420.0
+@export var logo_width: float = 320.0
 var thanks: Sprite2D
 var logo: Sprite2D
 var locale: String = ""
@@ -21,6 +21,9 @@ func _ready() -> void:
 	thanks = Sprite2D.new()
 	thanks.name = "Thanks"
 	thanks.position = thanks_center
+	var white_ink := ShaderMaterial.new()
+	white_ink.shader = preload("res://shaders/white_silhouette.gdshader")
+	thanks.material = white_ink
 	add_child(thanks)
 	logo = Sprite2D.new()
 	logo.name = "TeamLogo"

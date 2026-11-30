@@ -1,8 +1,9 @@
 shader_type canvas_item;
 uniform float phase=0.0;
+uniform vec2 texture_origin=vec2(0.0);
 void fragment() {
     vec4 c=texture(TEXTURE,UV);
-    vec2 p=UV/TEXTURE_PIXEL_SIZE-vec2(47.0,48.0);
+    vec2 p=UV/TEXTURE_PIXEL_SIZE-texture_origin-vec2(47.0,48.0);
     float patch=1.0-smoothstep(.9,1.0,length(p/vec2(8.5,11.0)));
     if(patch>0.0) {
         c.rgb=mix(c.rgb,vec3(1.0,196.0/255.0,156.0/255.0),patch);

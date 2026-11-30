@@ -41,8 +41,12 @@ func run():
  check(not point.active and point.visual.parachute.visible and not point.visual.wings.visible,"Untriggered diamond floats beneath the supplied parachute")
  bird.global_position=point.global_position+Vector2(-280,0)
  var before:Vector2=point.visual.rig.position
+ game.exit_in_progress=true
  await create_timer(.45).timeout
- check(point.visual.rig.position.distance_to(before)>1 and point.visual.rig.position.length()<20,"Parachute drifts gently near its anchor")
+ check(point.visual.rig.position.distance_to(before)>10 and point.visual.rig.position.length()<110,"Parachute and diamond drift widely even during the transition")
+ check(not point.active,"Transition drift does not activate the checkpoint")
+ game.exit_in_progress=false
+ check(point.visual.diamond.z_index>point.visual.parachute.z_index,"Diamond remains in front of the parachute")
  await shot("inactive")
  game.player=game.soul
  bird.global_position=point.global_position

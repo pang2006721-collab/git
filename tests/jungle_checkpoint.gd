@@ -41,6 +41,7 @@ func run() -> void:
     await create_timer(.3).timeout
     check(not point.active and point.get_node("Float").position==rest,"Bound diamond stays completely still before touch")
     var attention=point.get_node("Attention")
+    check(not attention.z_as_relative and attention.z_index==30,"Warning uses an absolute foreground layer above the main vine")
     check(attention.scale.x>=.6,"Jungle checkpoint uses the enlarged white attention marker")
     attention._process(.1)
     check(attention.visible and attention.material.shader.resource_path.ends_with("checkpoint_white_ink.gdshader"),"Nearby unactivated jungle checkpoint has the white authored cue")

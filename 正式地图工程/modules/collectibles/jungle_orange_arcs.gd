@@ -4,7 +4,8 @@ extends "res://modules/collectibles/orange_collection_group.gd"
 
 
 func _ready() -> void:
-	z_index = 15
+	z_as_relative = false
+	z_index = 24
 	var data: Dictionary = JSON.parse_string(
 		FileAccess.get_file_as_string("res://assets/art/jungle/formal/orange_arcs.json")
 	)

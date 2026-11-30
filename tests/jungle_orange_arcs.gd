@@ -16,6 +16,7 @@ func run():
     game.get_node("WallEntry").completed=true
     game.get_node("RunRetrospective").recording_enabled=false
     var trail=game.get_node("JungleOranges")
+    check(not trail.z_as_relative and trail.z_index==24,"Jungle oranges use a foreground layer above main vines")
     var ledger=game.get_node("HellOranges")
     var body=trail.body
     body.get_node("Host").take_control()

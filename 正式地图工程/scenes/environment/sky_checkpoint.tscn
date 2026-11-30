@@ -31,7 +31,7 @@ sprite_frames = SubResource("Wings")
 animation = &"flap"
 
 [node name="Diamond" type="Sprite2D" parent="Visual/Rig"]
-z_index = 1
+z_index = 3
 texture = SubResource("Diamond")
 
 [node name="Parachute" type="Sprite2D" parent="Visual/Rig"]

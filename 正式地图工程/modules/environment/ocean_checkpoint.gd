@@ -43,6 +43,7 @@ func activate() -> void:
     _motion.tween_property($Float/Diamond,"rotation",0.0,0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
     _motion.tween_property($Float/Bubble,"scale",Vector2.ONE,0.55).set_delay(0.12).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
     _motion.chain().tween_callback(func(): _opening=false)
+    Sfx.play(&"orange_eat")
     activated.emit()
 
 func _process(delta: float) -> void:

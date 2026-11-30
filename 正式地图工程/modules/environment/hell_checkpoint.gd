@@ -31,6 +31,7 @@ func _on_touch(body: Node2D) -> void:
     if body != level.player or body != level.demon or not body.get_node("Host").claimed: return
     active = true
     _elapsed = 0.0
+    Sfx.play(&"orange_eat")
     activated.emit()
 
 func _process(delta: float) -> void:

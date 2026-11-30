@@ -37,6 +37,7 @@ func activate() -> void:
     _motion=create_tween()
     _motion.tween_property($Float,"position",Vector2(0,-float_lift),.48).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
     _motion.tween_callback(func(): _opening=false)
+    Sfx.play(&"orange_eat")
     activated.emit()
 
 func _burst_binding() -> void:

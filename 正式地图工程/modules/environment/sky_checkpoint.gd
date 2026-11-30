@@ -24,6 +24,7 @@ func activate() -> void:
     if active:return
     active=true
     visual.activate()
+    Sfx.play(&"orange_eat")
     activated.emit()
 func _process(delta: float) -> void:
     grace_remaining=maxf(0.0,grace_remaining-delta)

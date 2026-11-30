@@ -79,6 +79,7 @@ var _review_time: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"idle_cursor_gameplay")
 	world = Node2D.new()
 	add_child(world)
 	for i in 6:

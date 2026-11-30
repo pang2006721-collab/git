@@ -7,7 +7,8 @@ extends "res://modules/collectibles/orange_collection_group.gd"
 @export_range(3,12) var oranges_per_ring: int = 6
 @onready var bird: CharacterBody2D = level.get_node("OceanLink/FishStage/JungleLayout/Bird")
 func _ready() -> void:
-    z_index = 15
+    z_as_relative = false
+    z_index = 24
     ring_centers[0]=level.to_local(bird.global_position)-Vector2(0,first_ring_above_spawn)
     # 在原先三圈之间补四圈，保留第一圈、中段及穿云前的位置。
     for index in [1,2]:

@@ -1,5 +1,7 @@
 extends CanvasLayer
-## 丛林文字提示共用的中心回弹、语言显示和安全时机；子类只判断何时需要教学。
+## 局内文字提示共用的中心回弹、语言显示和安全时机；子类判断何时需要教学。
+@export_node_path("CharacterBody2D")
+var body_path: NodePath = ^"OceanLink/FishStage/JungleLayout/Squirrel"
 @export var retry_delay: float = .5
 @export var enter_seconds: float = .38
 @export var hold_seconds: float = 5.0
@@ -10,7 +12,7 @@ var _delay: float = 0.0
 var art: Sprite2D
 @onready var level: Node2D = get_parent()
 @onready var flow: Node = level.get_node("DeathFlow")
-@onready var body: CharacterBody2D = level.get_node("OceanLink/FishStage/JungleLayout/Squirrel")
+@onready var body: CharacterBody2D = level.get_node(body_path)
 
 
 func _ready() -> void:

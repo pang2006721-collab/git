@@ -1,4 +1,4 @@
-extends "res://modules/tutorial/jungle_text_notice.gd"
+extends "res://modules/tutorial/gameplay_text_notice.gd"
 ## 换藤失败才计数；下一次抓稳时教 W/S，学会后本局不再提示。
 const ART = {
 	"en": preload("res://assets/art/ui/vine_position_hint/en.png"),

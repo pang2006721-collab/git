@@ -1,4 +1,4 @@
-extends "res://modules/tutorial/jungle_text_notice.gd"
+extends "res://modules/tutorial/gameplay_text_notice.gd"
 ## 连续蜂蛰失败后的短提示；计数跨重试保留，不改变伤害和玩家控制。
 const ART = {
 	"en": preload("res://assets/art/ui/bee_offense_hint/en.png"),

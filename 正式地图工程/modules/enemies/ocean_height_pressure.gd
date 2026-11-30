@@ -32,7 +32,7 @@ func _ready() -> void:
 		row.single_pass = true
 		add_child(row)
 		row.configure(fish, camera)
-		row.player_hit.connect(stage._on_pink_shark_hit)
+		row.player_hit.connect(stage._on_pink_shark_hit.bind(true))
 		rows.append(row)
 		var warning = Sprite2D.new()
 		warning.texture = WARNING

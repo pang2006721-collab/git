@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c5f8o4chrpmk6"]
 
+[ext_resource type="Script" path="res://modules/tutorial/ocean_stagnation_hint.gd" id="ocean_stagnation_hint"]
+
 [ext_resource type="Script" path="res://modules/tutorial/vine_position_hint.gd" id="vine_position_hint"]
 
 [ext_resource type="Script" path="res://modules/tutorial/bee_death_hint.gd" id="bee_death_hint"]
@@ -1613,3 +1615,7 @@ script = ExtResource("bee_death_hint")
 
 [node name="VinePositionHint" type="CanvasLayer" parent="."]
 script = ExtResource("vine_position_hint")
+
+[node name="OceanStagnationHint" type="CanvasLayer" parent="."]
+script = ExtResource("ocean_stagnation_hint")
+body_path = NodePath("OceanLink/FishStage/Fish")

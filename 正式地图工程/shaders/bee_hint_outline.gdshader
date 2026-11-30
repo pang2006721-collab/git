@@ -1,17 +1,19 @@
 shader_type canvas_item;
 uniform float outline_pixels = 2.0;
 uniform vec4 outline_color : source_color = vec4(0.12, 0.18, 0.025, 1.0);
+uniform vec4 art_uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
 varying vec4 vertex_tint;
 void vertex() {
     vertex_tint = COLOR;
-    VERTEX += (UV - vec2(0.5)) * outline_pixels * 2.0;
+    VERTEX += sign(VERTEX) * outline_pixels;
 }
 float inside_art(vec2 uv) {
-    if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 0.0;
+    if (any(lessThan(uv, art_uv_rect.xy)) || any(greaterThan(uv, art_uv_rect.xy + art_uv_rect.zw))) return 0.0;
     return 1.0;
 }
 void fragment() {
-    vec2 uv = (UV - vec2(0.5)) * (vec2(1.0) + TEXTURE_PIXEL_SIZE * outline_pixels * 2.0) + vec2(0.5);
+    vec2 local_uv = (UV - art_uv_rect.xy) / art_uv_rect.zw;
+    vec2 uv = art_uv_rect.xy + ((local_uv - vec2(0.5)) * (vec2(1.0) + TEXTURE_PIXEL_SIZE / art_uv_rect.zw * outline_pixels * 2.0) + vec2(0.5)) * art_uv_rect.zw;
     vec4 ink = texture(TEXTURE, clamp(uv, vec2(0.0), vec2(1.0)));
     ink.a *= inside_art(uv);
     float edge = ink.a;

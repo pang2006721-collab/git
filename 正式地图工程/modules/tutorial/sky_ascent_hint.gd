@@ -1,6 +1,8 @@
 extends "res://modules/tutorial/gameplay_text_notice.gd"
 ## 观察冰雹致死前的真实操作，避免把正常拍翅或认真躲避误判为只顾上冲。
 const ART = {
+	"zh": preload("res://assets/art/ui/sky_ascent_hint/zh.tres"),
+	"ko": preload("res://assets/art/ui/sky_ascent_hint/ko.tres"),
 	"en": preload("res://assets/art/ui/sky_ascent_hint/en.png"),
 	"es": preload("res://assets/art/ui/sky_ascent_hint/es.png"),
 }

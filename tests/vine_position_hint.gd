@@ -82,7 +82,6 @@ func run():
     hint._process(.51)
     check(hint.visible and not bee.visible,"Vine hint begins after bee text finishes")
     hint.sample(.6)
-    check(hint.key_labels[0].text=="W" and hint.key_labels[1].text=="S","Visible keycaps show both actual controls")
     if DisplayServer.get_name()!="headless":
         game.camera.adopt_view(body.global_position+Vector2(0,-150),Vector2.ONE*1.35)
         game.camera.make_current()

@@ -35,6 +35,14 @@ func _update_language() -> void:
 	var locale: String = GameSettings.LANGUAGES[GameSettings.language_index]
 	var textures: Dictionary = _textures()
 	art.texture = textures.get(locale, textures.en)
+	# 本批中文、韩文原画左右镜像，使用显示翻转保留源图。
+	art.flip_h = locale in ["zh", "ko"]
+	var uv_rect := Vector4(0, 0, 1, 1)
+	if art.texture is AtlasTexture:
+		var atlas := art.texture as AtlasTexture
+		var atlas_size := atlas.atlas.get_size()
+		uv_rect = Vector4(atlas.region.position.x / atlas_size.x, atlas.region.position.y / atlas_size.y, atlas.region.size.x / atlas_size.x, atlas.region.size.y / atlas_size.y)
+	art.material.set_shader_parameter("art_uv_rect", uv_rect)
 
 
 func cancel_notice() -> void:
@@ -90,6 +98,7 @@ func sample(time: float) -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
 	art.position = Vector2(size.x * .5, size.y * .12)
 	var fit: float = minf(1220.0, size.x * .72) / art.texture.get_width()
+	fit = minf(fit, size.y * .15 / art.texture.get_height())
 	var pop: float = 1.0
 	if time < enter_seconds:
 		var u: float = clampf(time / enter_seconds, 0.0, 1.0)

@@ -1,6 +1,8 @@
 extends "res://modules/tutorial/gameplay_text_notice.gd"
 ## 仅停滞粉鲨致死后提醒；不改变普通粉鲨伤害、本局只显示一次。
 const ART = {
+	"zh": preload("res://assets/art/ui/ocean_stagnation_hint/zh.tres"),
+	"ko": preload("res://assets/art/ui/ocean_stagnation_hint/ko.tres"),
 	"en": preload("res://assets/art/ui/ocean_stagnation_hint/en.png"),
 	"es": preload("res://assets/art/ui/ocean_stagnation_hint/es.png"),
 }

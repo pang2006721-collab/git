@@ -1,6 +1,8 @@
 extends "res://modules/tutorial/gameplay_text_notice.gd"
 ## 换藤失败才计数；下一次抓稳时教 W/S，学会后本局不再提示。
 const ART = {
+	"zh": preload("res://assets/art/ui/vine_position_hint/zh.tres"),
+	"ko": preload("res://assets/art/ui/vine_position_hint/ko.tres"),
 	"en": preload("res://assets/art/ui/vine_position_hint/en.png"),
 	"es": preload("res://assets/art/ui/vine_position_hint/es.png"),
 }
@@ -14,8 +16,6 @@ var _release_vine: int = 0
 var _last_vine: int = 0
 var _last_grip: float = 0.0
 var _climbed: float = 0.0
-var keys: Node2D
-var key_labels: Array[Label] = []
 @onready var climber: VineClimber = body.get_node("VineClimber")
 @onready var reader: PlatformerInput = body.get_node("Input")
 
@@ -26,7 +26,6 @@ func _ready() -> void:
 	climber.grabbed.connect(_on_grabbed)
 	climber.released.connect(_on_released)
 	level.died.connect(_on_death)
-	_build_keys()
 
 
 func _textures() -> Dictionary:
@@ -107,39 +106,3 @@ func _process(delta: float) -> void:
 	if not get_tree().paused:
 		_observe()
 	super._process(delta)
-
-
-func _build_keys() -> void:
-	keys = Node2D.new()
-	add_child(keys)
-	for i in 2:
-		var key := Label.new()
-		key.text = ["W", "S"][i]
-		key.size = Vector2(64, 64)
-		key.position = Vector2(-76 + i * 88, -32)
-		key.pivot_offset = key.size * .5
-		key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		key.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		key.add_theme_font_size_override("font_size", 42)
-		key.add_theme_color_override("font_color", Color.BLACK)
-		var cap := StyleBoxFlat.new()
-		cap.bg_color = Color.WHITE
-		cap.set_border_width_all(4)
-		cap.border_color = Color.BLACK
-		cap.set_corner_radius_all(10)
-		key.add_theme_stylebox_override("normal", cap)
-		keys.add_child(key)
-		key_labels.append(key)
-
-
-func sample(time: float) -> void:
-	super.sample(time)
-	var size: Vector2 = get_viewport().get_visible_rect().size
-	var fit: float = minf(1220.0, size.x * .72) / art.texture.get_width()
-	keys.position = art.position + Vector2(0, 135)
-	keys.scale = Vector2.ONE * art.scale.x / fit
-	for i in 2:
-		var phase: float = fposmod(time - enter_seconds - i * 1.1, 2.2)
-		var press: float = sin(phase / .75 * PI) if phase < .75 else 0.0
-		key_labels[i].scale = Vector2(1.0 + press * .08, 1.0 - press * .18)

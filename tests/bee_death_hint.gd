@@ -48,8 +48,10 @@ func run():
         await create_timer(.6).timeout
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png("C:/Users/14930/Documents/Codex/2026-11-18/m/bee-offense-hint.png")
-    hint._process(3.4)
-    check(not hint.visible,"Tip bounces away automatically")
+    hint._process(4.8)
+    check(hint.visible,"Tip remains visible while the five second reading interval continues")
+    hint._process(.5)
+    check(not hint.visible,"Tip bounces away after five seconds of holding")
     for i in 2:
         die_by(game,&"bee")
         retry(game)

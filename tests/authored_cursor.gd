@@ -35,6 +35,7 @@ func run():
     paused=false
     var level=FakeLevel.new()
     level.scene_file_path="res://scenes/levels/formal_hell_entry.tscn"
+    level.add_to_group(&"idle_cursor_gameplay")
     root.add_child(level)
     current_scene=level
     driver._reset_for_scene()
@@ -62,6 +63,29 @@ func run():
     driver._reset_for_scene()
     driver._update_pose()
     assert(not driver.art.visible)
+    var menu=Node2D.new()
+    menu.scene_file_path="res://scenes/ui/main_menu.tscn"
+    root.add_child(menu)
+    level.reparent(menu)
+    current_scene=menu
+    driver._reset_for_scene()
+    driver._update_pose()
+    assert(driver._gameplay() and not driver.art.visible,"Normal menu-to-game handoff recognizes a nested gameplay scene")
+    level.scene_file_path="res://.godot/exported/123/export-formal_hell_entry.scn"
+    assert(driver._gameplay(),"Exported scene path cannot disable cursor hiding")
+    movement.position+=Vector2(10,0)
+    root.push_input(movement,true)
+    await create_timer(.1).timeout
+    assert(driver.art.visible,"Nested gameplay movement reveals the cursor")
+    await create_timer(1.1).timeout
+    assert(not driver.art.visible,"Nested gameplay hides the idle cursor")
+    level.dead=true
+    await create_timer(.2).timeout
+    assert(driver.art.visible,"Nested death UI keeps its cursor")
+    level.dead=false
+    level.hide()
+    assert(not driver._gameplay(),"Hidden preloaded gameplay cannot hide the menu cursor")
+    level.remove_from_group(&"idle_cursor_gameplay")
     level.scene_file_path="res://scenes/ui/main_menu.tscn"
     driver._reset_for_scene()
     driver._update_pose()

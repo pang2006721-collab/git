@@ -24,6 +24,7 @@ var player: CharacterBody2D
 
 
 func _ready() -> void:
+	add_to_group(&"idle_cursor_gameplay")
 	preload("res://modules/ui/authored_cursor.gd").apply()
 	player = soul
 	_demon_spawn = demon.position

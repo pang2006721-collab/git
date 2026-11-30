@@ -1,9 +1,6 @@
 extends CanvasLayer
 const CURSOR = preload("res://modules/ui/authored_cursor.gd")
 @export var idle_seconds: float = .9
-const GAMEPLAY_SCENES = [
-	"res://scenes/levels/formal_hell_entry.tscn", "res://scenes/previews/settlement_descent.tscn"
-]
 var _idle: float = 10.0
 var _reveal_age: float = 1.0
 var _visibility: float = 1.0
@@ -44,9 +41,15 @@ func _gameplay() -> bool:
 	var scene = get_tree().current_scene
 	if scene == null or get_tree().paused:
 		return false
-	if scene.scene_file_path not in GAMEPLAY_SCENES:
-		return false
-	return scene.get("dead") != true
+	# 正式流程把关卡嵌在首页内；使用场景组，不依赖根场景或导出后的资源路径。
+	for gameplay in get_tree().get_nodes_in_group(&"idle_cursor_gameplay"):
+		if (
+			gameplay is CanvasItem
+			and gameplay.is_visible_in_tree()
+			and (scene == gameplay or scene.is_ancestor_of(gameplay))
+		):
+			return gameplay.get("dead") != true
+	return false
 
 
 func _reset_for_scene():

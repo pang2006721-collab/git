@@ -66,6 +66,7 @@ var screens: Array[Sprite2D] = []
 var _decoded: Array[ImageTexture] = []
 var _frame_indices := [-1, -1, -1, -1]
 var _digit_textures: Array[Texture2D] = []
+var footer: Node2D
 var localization: Node
 var _titles: Array[Sprite2D] = []
 var flight: Node
@@ -126,6 +127,9 @@ func _ready() -> void:
 		number.position = NUMBER_CENTERS[i]
 		world.add_child(number)
 		numbers.append(number)
+	footer = preload("res://modules/cinematic/settlement_footer.gd").new()
+	footer.name = "SettlementFooter"
+	world.add_child(footer)
 	localization = preload("res://modules/cinematic/settlement_localization.gd").new()
 	add_child(localization)
 	localization.configure(self, _titles)

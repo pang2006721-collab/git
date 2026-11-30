@@ -37,6 +37,23 @@ func run():
         pressure.update(.1,true)
     check(pressure.warning_remaining==0,"Steady upward progress never triggers pressure")
     pressure.reset()
+    fish.global_position.y=37000
+    pressure.update(.1,true)
+    for i in 59:
+        fish.global_position.y=37000+200*(1+i%2)
+        pressure.update(.1,true)
+    pressure.update(.11,true)
+    check(pressure.warning_remaining>0,"Moving down and oscillating below the record cannot reset six seconds")
+    pressure.reset()
+    fish.global_position.y=37000
+    pressure.update(5,true)
+    fish.global_position.y=36990
+    pressure.update(.1,true)
+    pressure.update(5.8,true)
+    check(pressure.warning_remaining==0,"A genuine new highest point restarts the six second timer")
+    pressure.update(.11,true)
+    check(pressure.warning_remaining>0,"Six seconds without another record triggers warning")
+    pressure.reset()
     pressure.update(5,true)
     pressure.update(.1,false)
     pressure.update(1.1,true)
